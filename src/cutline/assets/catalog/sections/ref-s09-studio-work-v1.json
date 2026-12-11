@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s09-studio-work-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s09-studio-work",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "gallery",
+  "audience": [
+    "prospective clients",
+    "curators"
+  ],
+  "question": "Is the work any good, and what is each project?",
+  "purpose": [
+    "static"
+  ],
+  "composition": [
+    "full-bleed",
+    "modular-grid"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "atelier",
+    "svg"
+  ],
+  "type": [
+    "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+    "\"Helvetica Neue\", Helvetica, Arial, sans-serif"
+  ],
+  "feeling": [
+    "luxurious",
+    "contemplative"
+  ],
+  "mechanism": "The work leads, and every caption remains visible without hover.",
+  "lesson": "Each original poster has a title, caption and visible index number.",
+  "avoid_when": "A full-screen slideshow with the project name in the last frame.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": null,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "A single image with a visible caption and index control. Never require hover to learn the project name. Alternate a captioned list when imagery is unavailable.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Uncaptioned image grid becomes Captioned index. Each original poster has a title, caption and visible index number.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the image-led idea only when the story has this shape: Open a studio portfolio with captioned work rather than hover-only cards.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s09-studio-work",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "luxurious",
+      "intimate"
+    ]
+  }
+}

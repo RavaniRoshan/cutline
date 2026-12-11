@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewReport",
+  "$defs": {
+    "BrowserContext": {
+      "additionalProperties": false,
+      "properties": {
+        "browser": {
+          "title": "Browser",
+          "type": "string"
+        },
+        "browser_version": {
+          "title": "Browser Version",
+          "type": "string"
+        },
+        "device_scale": {
+          "default": 1.0,
+          "title": "Device Scale",
+          "type": "number"
+        },
+        "color_scheme": {
+          "default": "light",
+          "enum": [
+            "light",
+            "dark"
+          ],
+          "title": "Color Scheme",
+          "type": "string"
+        },
+        "locale": {
+          "default": "en-US",
+          "title": "Locale",
+          "type": "string"
+        },
+        "motion": {
+          "default": "no-preference",
+          "enum": [
+            "no-preference",
+            "reduce"
+          ],
+          "title": "Motion",
+          "type": "string"
+        },
+        "viewports": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Viewports",
+          "type": "array"
+        },
+        "route": {
+          "default": "/",
+          "title": "Route",
+          "type": "string"
+        }
+      },
+      "required": [
+        "browser",
+        "browser_version"
+      ],
+      "title": "BrowserContext",
+      "type": "object"
+    },
+    "EvidenceBasis": {
+      "enum": [
+        "authored",
+        "observed_dom",
+        "observed_event",
+        "sampled_frames",
+        "inferred",
+        "unknown"
+      ],
+      "title": "EvidenceBasis",
+      "type": "string"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "pattern": "^[A-Z]+\\.[A-Z_]+$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/FindingStatus"
+        },
+        "severity": {
+          "default": "major",
+          "enum": [
+            "blocker",
+            "major",
+            "minor",
+            "advisory",
+            "info"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "scope": {
+          "additionalProperties": true,
+          "title": "Scope",
+          "type": "object"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "expected": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Expected",
+          "type": "string"
+        },
+        "observed": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Observed",
+          "type": "string"
+        },
+        "units": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Units"
+        },
+        "basis": {
+          "$ref": "#/$defs/EvidenceBasis"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "fix": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fix"
+        },
+        "retest": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retest"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "rule",
+        "status",
+        "expected",
+        "observed",
+        "basis"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "FindingStatus": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown",
+        "not_applicable"
+      ],
+      "title": "FindingStatus",
+      "type": "string"
+    },
+    "SubjectiveCritique": {
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "title": "Topic",
+          "type": "string"
+        },
+        "note": {
+          "title": "Note",
+          "type": "string"
+        },
+        "reviewer": {
+          "default": "host-agent",
+          "title": "Reviewer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "topic",
+        "note"
+      ],
+      "title": "SubjectiveCritique",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "job_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "build_digest": {
+      "maxLength": 80,
+      "title": "Build Digest",
+      "type": "string"
+    },
+    "plan_digest": {
+      "maxLength": 80,
+      "title": "Plan Digest",
+      "type": "string"
+    },
+    "context": {
+      "$ref": "#/$defs/BrowserContext"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "complete",
+        "partial",
+        "blocked"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/Finding"
+      },
+      "maxItems": 200,
+      "title": "Findings",
+      "type": "array"
+    },
+    "subjective": {
+      "items": {
+        "$ref": "#/$defs/SubjectiveCritique"
+      },
+      "maxItems": 40,
+      "title": "Subjective",
+      "type": "array"
+    },
+    "notes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 40,
+      "title": "Notes",
+      "type": "array"
+    }
+  },
+  "required": [
+    "job_id",
+    "project_id",
+    "revision",
+    "build_digest",
+    "plan_digest",
+    "context",
+    "generated_at",
+    "status"
+  ],
+  "type": "object"
+}

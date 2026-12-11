@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-aligned-diff",
+  "purpose": "compare",
+  "treatment": "aligned-diff",
+  "name": "Aligned line diff",
+  "mechanism": "Two code states share line numbers; one changed line is highlighted and its check named.",
+  "slots": [
+    "before-lines",
+    "after-lines",
+    "check-name"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Show both panels with the changed line marked in text.",
+  "cost": "low",
+  "incompatible_with": [
+    "paired-columns"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

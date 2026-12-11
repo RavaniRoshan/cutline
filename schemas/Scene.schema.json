@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scene",
+  "$defs": {
+    "EvidenceBasis": {
+      "enum": [
+        "authored",
+        "observed_dom",
+        "observed_event",
+        "sampled_frames",
+        "inferred",
+        "unknown"
+      ],
+      "title": "EvidenceBasis",
+      "type": "string"
+    },
+    "MobileAdjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "route_count": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route Count"
+        },
+        "travel_scale": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Travel Scale",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "MobileAdjustment",
+      "type": "object"
+    },
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "ReducedMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "settled",
+          "enum": [
+            "settled",
+            "hidden"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "travel_px": {
+          "default": 0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Travel Px",
+          "type": "integer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "ReducedMotion",
+      "type": "object"
+    },
+    "SceneTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "enter",
+            "manual",
+            "hover",
+            "focus",
+            "pressed",
+            "scroll",
+            "success",
+            "error"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "visible_fraction": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visible Fraction"
+        },
+        "once": {
+          "default": true,
+          "title": "Once",
+          "type": "boolean"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "SceneTrigger",
+      "type": "object"
+    },
+    "Track": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "property": {
+          "enum": [
+            "path_progress",
+            "opacity",
+            "translate_x",
+            "translate_y",
+            "scale",
+            "rotate",
+            "emphasis",
+            "stroke_width",
+            "width"
+          ],
+          "title": "Property",
+          "type": "string"
+        },
+        "from": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "From",
+          "type": "number"
+        },
+        "to": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "To",
+          "type": "number"
+        },
+        "start_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "ease": {
+          "default": "out_cubic",
+          "enum": [
+            "linear",
+            "out_cubic",
+            "in_out_cosine",
+            "out_quad",
+            "in_out_cubic"
+          ],
+          "title": "Ease",
+          "type": "string"
+        },
+        "focus": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focus"
+        },
+        "property_unit": {
+          "default": "unit",
+          "enum": [
+            "unit",
+            "px",
+            "deg"
+          ],
+          "title": "Property Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "property",
+        "from",
+        "to",
+        "start_ms",
+        "duration_ms"
+      ],
+      "title": "Track",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "section_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Section Id",
+      "type": "string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/Purpose"
+    },
+    "basis": {
+      "$ref": "#/$defs/EvidenceBasis",
+      "default": "authored"
+    },
+    "trigger": {
+      "$ref": "#/$defs/SceneTrigger"
+    },
+    "clock": {
+      "default": "time_ms",
+      "enum": [
+        "time_ms",
+        "scroll_progress"
+      ],
+      "title": "Clock",
+      "type": "string"
+    },
+    "duration_ms": {
+      "exclusiveMinimum": 0,
+      "maximum": 120000,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "tracks": {
+      "items": {
+        "$ref": "#/$defs/Track"
+      },
+      "maxItems": 40,
+      "minItems": 0,
+      "title": "Tracks",
+      "type": "array"
+    },
+    "persistent": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Persistent",
+      "type": "array"
+    },
+    "reduced": {
+      "$ref": "#/$defs/ReducedMotion"
+    },
+    "mobile": {
+      "$ref": "#/$defs/MobileAdjustment"
+    },
+    "interruption": {
+      "default": "settle_on_exit",
+      "enum": [
+        "settle_on_exit",
+        "complete",
+        "stop"
+      ],
+      "title": "Interruption",
+      "type": "string"
+    },
+    "replay": {
+      "default": "explicit",
+      "enum": [
+        "explicit",
+        "none",
+        "auto"
+      ],
+      "title": "Replay",
+      "type": "string"
+    },
+    "sample_ms": {
+      "items": {
+        "maximum": 120000,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 12,
+      "title": "Sample Ms",
+      "type": "array"
+    },
+    "reason": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Reason",
+      "type": "string"
+    },
+    "description": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "section_id",
+    "purpose",
+    "trigger",
+    "duration_ms",
+    "tracks",
+    "reason",
+    "description"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,1123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResolvedPlan",
+  "$defs": {
+    "AssetDirection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "job": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Job",
+          "type": "string"
+        },
+        "subject": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Subject",
+          "type": "string"
+        },
+        "medium": {
+          "enum": [
+            "original-svg",
+            "original-illustration",
+            "photography",
+            "interface",
+            "typography",
+            "diagram"
+          ],
+          "title": "Medium",
+          "type": "string"
+        },
+        "crop": {
+          "maxLength": 200,
+          "title": "Crop",
+          "type": "string"
+        },
+        "focal_point": {
+          "maxLength": 200,
+          "title": "Focal Point",
+          "type": "string"
+        },
+        "alt": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Alt",
+          "type": "string"
+        },
+        "ratios": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Ratios",
+          "type": "object"
+        },
+        "fallback": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Fallback",
+          "type": "string"
+        },
+        "rights": {
+          "maxLength": 200,
+          "title": "Rights",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "job",
+        "subject",
+        "medium",
+        "crop",
+        "focal_point",
+        "alt",
+        "fallback",
+        "rights"
+      ],
+      "title": "AssetDirection",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "text",
+        "source_kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "DirectionId": {
+      "enum": [
+        "signal",
+        "plate",
+        "press",
+        "atelier",
+        "workbench",
+        "story"
+      ],
+      "title": "DirectionId",
+      "type": "string"
+    },
+    "EvidenceBasis": {
+      "enum": [
+        "authored",
+        "observed_dom",
+        "observed_event",
+        "sampled_frames",
+        "inferred",
+        "unknown"
+      ],
+      "title": "EvidenceBasis",
+      "type": "string"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "user",
+        "repo",
+        "measured",
+        "illustrative",
+        "unknown"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "MeasurementRule": {
+      "additionalProperties": false,
+      "properties": {
+        "rule": {
+          "pattern": "^[A-Z]+\\.[A-Z_]+$",
+          "title": "Rule",
+          "type": "string"
+        },
+        "selector": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Selector"
+        },
+        "expected": {
+          "maxLength": 300,
+          "title": "Expected",
+          "type": "string"
+        },
+        "severity": {
+          "default": "major",
+          "enum": [
+            "blocker",
+            "major",
+            "minor",
+            "advisory"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "tolerance": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tolerance"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "ms",
+                "px",
+                "count",
+                "boolean",
+                "text"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        }
+      },
+      "required": [
+        "rule",
+        "expected"
+      ],
+      "title": "MeasurementRule",
+      "type": "object"
+    },
+    "MobileAdjustment": {
+      "additionalProperties": false,
+      "properties": {
+        "route_count": {
+          "anyOf": [
+            {
+              "maximum": 20,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route Count"
+        },
+        "travel_scale": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Travel Scale",
+          "type": "number"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "MobileAdjustment",
+      "type": "object"
+    },
+    "PageSection": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "$ref": "#/$defs/SectionRole"
+        },
+        "question": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "proof": {
+          "maxLength": 300,
+          "title": "Proof",
+          "type": "string"
+        },
+        "content": {
+          "additionalProperties": true,
+          "title": "Content",
+          "type": "object"
+        },
+        "layout": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "mobile",
+              "tablet",
+              "desktop"
+            ]
+          },
+          "title": "Layout",
+          "type": "object"
+        },
+        "visual": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Visual",
+          "type": "string"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PrimaryAction"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "root_selector": {
+          "pattern": "^#[a-z0-9][a-z0-9-]*$",
+          "title": "Root Selector",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "acceptance": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Acceptance",
+          "type": "array"
+        },
+        "renderer": {
+          "default": "prose",
+          "maxLength": 64,
+          "title": "Renderer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "question",
+        "proof",
+        "visual",
+        "root_selector"
+      ],
+      "title": "PageSection",
+      "type": "object"
+    },
+    "PrimaryAction": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "href": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Href",
+          "type": "string"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label",
+        "href"
+      ],
+      "title": "PrimaryAction",
+      "type": "object"
+    },
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "ReducedMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "default": "settled",
+          "enum": [
+            "settled",
+            "hidden"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "travel_px": {
+          "default": 0,
+          "maximum": 0,
+          "minimum": 0,
+          "title": "Travel Px",
+          "type": "integer"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "title": "ReducedMotion",
+      "type": "object"
+    },
+    "ReferenceUse": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Role",
+          "type": "string"
+        },
+        "principle": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Principle",
+          "type": "string"
+        },
+        "scope": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Scope",
+          "type": "string"
+        },
+        "rejected": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Rejected",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/SourceKind"
+        },
+        "inspected": {
+          "default": false,
+          "title": "Inspected",
+          "type": "boolean"
+        },
+        "evidence": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "principle",
+        "scope",
+        "rejected",
+        "source_kind"
+      ],
+      "title": "ReferenceUse",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "section_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Section Id",
+          "type": "string"
+        },
+        "purpose": {
+          "$ref": "#/$defs/Purpose"
+        },
+        "basis": {
+          "$ref": "#/$defs/EvidenceBasis",
+          "default": "authored"
+        },
+        "trigger": {
+          "$ref": "#/$defs/SceneTrigger"
+        },
+        "clock": {
+          "default": "time_ms",
+          "enum": [
+            "time_ms",
+            "scroll_progress"
+          ],
+          "title": "Clock",
+          "type": "string"
+        },
+        "duration_ms": {
+          "exclusiveMinimum": 0,
+          "maximum": 120000,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "tracks": {
+          "items": {
+            "$ref": "#/$defs/Track"
+          },
+          "maxItems": 40,
+          "minItems": 0,
+          "title": "Tracks",
+          "type": "array"
+        },
+        "persistent": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Persistent",
+          "type": "array"
+        },
+        "reduced": {
+          "$ref": "#/$defs/ReducedMotion"
+        },
+        "mobile": {
+          "$ref": "#/$defs/MobileAdjustment"
+        },
+        "interruption": {
+          "default": "settle_on_exit",
+          "enum": [
+            "settle_on_exit",
+            "complete",
+            "stop"
+          ],
+          "title": "Interruption",
+          "type": "string"
+        },
+        "replay": {
+          "default": "explicit",
+          "enum": [
+            "explicit",
+            "none",
+            "auto"
+          ],
+          "title": "Replay",
+          "type": "string"
+        },
+        "sample_ms": {
+          "items": {
+            "maximum": 120000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 12,
+          "title": "Sample Ms",
+          "type": "array"
+        },
+        "reason": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "section_id",
+        "purpose",
+        "trigger",
+        "duration_ms",
+        "tracks",
+        "reason",
+        "description"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "SceneTrigger": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "enter",
+            "manual",
+            "hover",
+            "focus",
+            "pressed",
+            "scroll",
+            "success",
+            "error"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "visible_fraction": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visible Fraction"
+        },
+        "once": {
+          "default": true,
+          "title": "Once",
+          "type": "boolean"
+        },
+        "start": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "SceneTrigger",
+      "type": "object"
+    },
+    "SectionRole": {
+      "enum": [
+        "navigation",
+        "hero",
+        "walkthrough",
+        "feature",
+        "comparison",
+        "proof",
+        "use_case",
+        "gallery",
+        "documentation",
+        "pricing",
+        "faq",
+        "cta",
+        "footer"
+      ],
+      "title": "SectionRole",
+      "type": "string"
+    },
+    "Selection": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "project_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Project Id",
+          "type": "string"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "candidate_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Candidate Id",
+          "type": "string"
+        },
+        "direction_id": {
+          "$ref": "#/$defs/DirectionId"
+        },
+        "treatment_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Treatment Id",
+          "type": "string"
+        },
+        "palette_id": {
+          "maxLength": 64,
+          "title": "Palette Id",
+          "type": "string"
+        },
+        "type_id": {
+          "maxLength": 64,
+          "title": "Type Id",
+          "type": "string"
+        },
+        "timing_profile": {
+          "maxLength": 64,
+          "title": "Timing Profile",
+          "type": "string"
+        },
+        "motion_mode": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "static",
+            "reduced"
+          ],
+          "title": "Motion Mode",
+          "type": "string"
+        },
+        "method": {
+          "default": "guided",
+          "enum": [
+            "guided",
+            "autonomous",
+            "mixed"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "plan_hash": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Plan Hash",
+          "type": "string"
+        },
+        "compatibility_notes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Compatibility Notes",
+          "type": "array"
+        },
+        "edits": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Edits",
+          "type": "object"
+        }
+      },
+      "required": [
+        "project_id",
+        "revision",
+        "candidate_id",
+        "direction_id",
+        "treatment_id",
+        "palette_id",
+        "type_id",
+        "timing_profile",
+        "plan_hash"
+      ],
+      "title": "Selection",
+      "type": "object"
+    },
+    "SourceKind": {
+      "enum": [
+        "original_fixture",
+        "original",
+        "live_link",
+        "user_supplied",
+        "provider_record"
+      ],
+      "title": "SourceKind",
+      "type": "string"
+    },
+    "Track": {
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "property": {
+          "enum": [
+            "path_progress",
+            "opacity",
+            "translate_x",
+            "translate_y",
+            "scale",
+            "rotate",
+            "emphasis",
+            "stroke_width",
+            "width"
+          ],
+          "title": "Property",
+          "type": "string"
+        },
+        "from": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "From",
+          "type": "number"
+        },
+        "to": {
+          "maximum": 10000,
+          "minimum": -10000,
+          "title": "To",
+          "type": "number"
+        },
+        "start_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Start Ms",
+          "type": "integer"
+        },
+        "duration_ms": {
+          "maximum": 120000,
+          "minimum": 0,
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "ease": {
+          "default": "out_cubic",
+          "enum": [
+            "linear",
+            "out_cubic",
+            "in_out_cosine",
+            "out_quad",
+            "in_out_cubic"
+          ],
+          "title": "Ease",
+          "type": "string"
+        },
+        "focus": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Focus"
+        },
+        "property_unit": {
+          "default": "unit",
+          "enum": [
+            "unit",
+            "px",
+            "deg"
+          ],
+          "title": "Property Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "target",
+        "property",
+        "from",
+        "to",
+        "start_ms",
+        "duration_ms"
+      ],
+      "title": "Track",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "plan_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Plan Version",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "brief_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Brief Hash",
+      "type": "string"
+    },
+    "catalog_version": {
+      "maxLength": 64,
+      "title": "Catalog Version",
+      "type": "string"
+    },
+    "direction_id": {
+      "$ref": "#/$defs/DirectionId"
+    },
+    "selection": {
+      "$ref": "#/$defs/Selection"
+    },
+    "rationale": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Rationale",
+      "type": "array"
+    },
+    "references": {
+      "items": {
+        "$ref": "#/$defs/ReferenceUse"
+      },
+      "maxItems": 8,
+      "title": "References",
+      "type": "array"
+    },
+    "tokens": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "minProperties": 1,
+      "title": "Tokens",
+      "type": "object"
+    },
+    "breakpoints": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Breakpoints",
+      "type": "object"
+    },
+    "sections": {
+      "items": {
+        "$ref": "#/$defs/PageSection"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Sections",
+      "type": "array"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 20,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetDirection"
+      },
+      "maxItems": 20,
+      "title": "Assets",
+      "type": "array"
+    },
+    "measurement_rules": {
+      "items": {
+        "$ref": "#/$defs/MeasurementRule"
+      },
+      "maxItems": 40,
+      "title": "Measurement Rules",
+      "type": "array"
+    },
+    "unverified_claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "maxItems": 40,
+      "title": "Unverified Claims",
+      "type": "array"
+    },
+    "fallbacks": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Fallbacks",
+      "type": "array"
+    },
+    "generated_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Generated At"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "project_id",
+    "revision",
+    "brief_hash",
+    "catalog_version",
+    "direction_id",
+    "selection",
+    "rationale",
+    "tokens",
+    "sections"
+  ],
+  "type": "object"
+}

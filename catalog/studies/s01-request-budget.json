@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s01-request-budget",
+  "product": "Backstop",
+  "summary": "Set an AI spending cap and explain when requests stop.",
+  "headline": "Put a ceiling on AI spend.",
+  "audience": [
+    "backend engineers",
+    "platform teams"
+  ],
+  "visitor_doubt": "Will another request cross the budget boundary?",
+  "before": "Agent requests",
+  "after": "Budget reached",
+  "purpose": "limit",
+  "disclosure": "Illustrative request sequence with a 10-unit budget.",
+  "primary_action": {
+    "label": "Read the example",
+    "href": "#example"
+  },
+  "desired_feeling": [
+    "precise",
+    "dependable"
+  ],
+  "avoid": [
+    "hype",
+    "ambient movement"
+  ],
+  "candidates": [
+    {
+      "id": "c-signal-trace",
+      "direction_id": "signal",
+      "treatment_id": "boundary-trace",
+      "label": "Trace ending at the stop",
+      "rationale": "A fixed boundary and parallel routes make the stopping rule visible at a glance.",
+      "reject_when": "The product only reports spending after it occurs."
+    },
+    {
+      "id": "c-plate-instrument",
+      "direction_id": "plate",
+      "treatment_id": "instrument-scale",
+      "label": "Instrument reaching its limit",
+      "rationale": "The slower instrument explains how the remaining budget is measured before the stop.",
+      "reject_when": "The visitor needs to compare many simultaneous requests."
+    }
+  ],
+  "captions": [
+    "Nine illustrative requests share one 10-unit budget.",
+    "The boundary stays fixed before any route moves."
+  ],
+  "rejected_pattern": "A generic dashboard with a spend-after-the-fact chart.",
+  "fixture": {
+    "limit": 10,
+    "costs": [
+      3,
+      4,
+      5
+    ],
+    "spent": 7,
+    "routes": 9,
+    "unit": "units"
+  }
+}

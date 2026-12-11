@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-paired-columns",
+  "purpose": "compare",
+  "treatment": "paired-columns",
+  "name": "Paired columns",
+  "mechanism": "Two states share a baseline, with an annotation connecting the change to its consequence.",
+  "slots": [
+    "before-copy",
+    "after-copy",
+    "annotation"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Stack the two states with visible labels and no annotation line.",
+  "cost": "low",
+  "incompatible_with": [
+    "aligned-diff"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

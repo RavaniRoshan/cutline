@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s11-learning-feedback-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s11-learning-feedback",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "feature",
+  "audience": [
+    "learners",
+    "teachers"
+  ],
+  "question": "Will I understand why my answer was wrong?",
+  "purpose": [
+    "transform"
+  ],
+  "composition": [
+    "editorial-column",
+    "annotated-object"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "story",
+    "svg"
+  ],
+  "type": [
+    "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+    "\"Trebuchet MS\", Verdana, sans-serif"
+  ],
+  "feeling": [
+    "curious",
+    "calm"
+  ],
+  "mechanism": "The explanation replaces the wrong answer in place while the question stays visible.",
+  "lesson": "The explanation names the step that was missed.",
+  "avoid_when": "A score animation that never explains the mistake.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "One chapter at a time. Numbered progress, plain-language labels, and a static illustration that changes only when the reader asks.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Answer marked wrong becomes Worked step revealed. The explanation names the step that was missed.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the anchored-edit idea only when the story has this shape: Turn a wrong answer into a worked explanation the learner can revisit.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s11-learning-feedback",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "calm",
+      "intimate",
+      "curious"
+    ]
+  }
+}

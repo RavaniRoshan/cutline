@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "story",
+  "name": "Story",
+  "feeling": "Warm, human and approachable.",
+  "intent": "Carry the reader through one clear change.",
+  "uses": "An education product, a service with a process, or a story where a persistent illustrated object helps the reader retain the mechanism.",
+  "avoid": "Do not use illustration to hide missing facts. Do not simulate a dashboard for a workshop. Do not autoplay a chapter sequence.",
+  "composition_desktop": "Alternating chapters: a persistent illustrated object on one side and a short explanatory step on the other. Numbered progress is visible.",
+  "composition_mobile": "One chapter at a time. Numbered progress, plain-language labels, and a static illustration that changes only when the reader asks.",
+  "interaction": "Numbered chapter controls with fixed illustration positions. No scroll capture. Every step can be revisited without losing input.",
+  "incompatibilities": [
+    "A high-frequency trading dashboard",
+    "An urgent outage page",
+    "A terse command-line reference"
+  ],
+  "colors": {
+    "surface": "#F5EEE3",
+    "raised_surface": "#FFF9F0",
+    "body": "#2B251D",
+    "muted": "#6E6152",
+    "link": "#A1431F",
+    "focus": "#A1431F",
+    "border": "#DCCEB9",
+    "action": "#2B4A3B",
+    "on_action": "#FFF9F0",
+    "error": "#A32C2C",
+    "success": "#356A4A",
+    "explanatory_accent": "#A1431F"
+  },
+  "typography": {
+    "display": {
+      "font_family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+      "font_size": "clamp(2.3rem, 1.1rem + 3.4vw, 4.2rem)",
+      "font_weight": 400,
+      "line_height": "1.03",
+      "letter_spacing": "-0.035em"
+    },
+    "body": {
+      "font_family": "\"Trebuchet MS\", Verdana, sans-serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.65",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "\"Trebuchet MS\", Verdana, sans-serif",
+      "font_size": "0.75rem",
+      "font_weight": 700,
+      "line_height": "1.4",
+      "letter_spacing": "0.08em"
+    },
+    "mono": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.5",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "999px",
+    "surface": "16px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 32,
+    "gutter_desktop": 64,
+    "section": 104
+  },
+  "motion_speed": 1.3,
+  "tags": [
+    "warm",
+    "human",
+    "education",
+    "learning",
+    "onboarding",
+    "service",
+    "process",
+    "illustration",
+    "approachable",
+    "calm",
+    "intimate",
+    "curious",
+    "story",
+    "sequence",
+    "transform"
+  ],
+  "fallback": "Render one settled chapter with its illustration and a plain-text list of all steps.",
+  "example_study_id": "s10-local-workshop"
+}

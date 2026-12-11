@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "press",
+  "name": "Energetic",
+  "feeling": "Confident, physical and quick.",
+  "intent": "Give the result a physical rhythm.",
+  "uses": "A launch, a playful consumer product, or a consequence that becomes memorable when objects land and lock into place.",
+  "avoid": "Do not bounce every button. Do not use continuous movement near long text. Reserve the strongest accent for the result, not the decoration.",
+  "composition_desktop": "A 50/50 split. Heavy uppercase display type sits beside a stable base that receives a bounded stack of sheets. Flat color, sharp edges.",
+  "composition_mobile": "A compact brand row, a two-to-three-line display headline, one action, then the full-width stack. Keep type outside the moving silhouette.",
+  "interaction": "A deliberate action compresses the active sheet by 2 px for 90 ms and restores it in 130 ms. Keyboard focus gets a persistent outline. Never replay on hover.",
+  "incompatibilities": [
+    "A long-form editorial essay",
+    "A low-bandwidth page with no JS",
+    "A calm compliance disclosure as the main event"
+  ],
+  "colors": {
+    "surface": "#4822BC",
+    "raised_surface": "#3C1AA6",
+    "body": "#FFF5E7",
+    "muted": "#C7BAF4",
+    "link": "#FFBB86",
+    "focus": "#FFE08A",
+    "border": "#7A5EE0",
+    "action": "#FFBB86",
+    "on_action": "#2A0F6A",
+    "error": "#FFB0A3",
+    "success": "#B7F0C0",
+    "explanatory_accent": "#FFBB86"
+  },
+  "typography": {
+    "display": {
+      "font_family": "Arial, Helvetica, sans-serif",
+      "font_size": "clamp(2.7rem, 1.2rem + 4.2vw, 5.2rem)",
+      "font_weight": 800,
+      "line_height": "0.9",
+      "letter_spacing": "-0.07em"
+    },
+    "body": {
+      "font_family": "Arial, Helvetica, sans-serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.55",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.75rem",
+      "font_weight": 700,
+      "line_height": "1.4",
+      "letter_spacing": "0.08em"
+    },
+    "mono": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.5",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "0px",
+    "surface": "0px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 32,
+    "gutter_desktop": 56,
+    "section": 112
+  },
+  "motion_speed": 0.8,
+  "tags": [
+    "playful",
+    "confident",
+    "bold",
+    "creative",
+    "consumer",
+    "productivity",
+    "studio",
+    "brand",
+    "expressive",
+    "launch",
+    "portfolio",
+    "maker",
+    "creator",
+    "marketing",
+    "energetic",
+    "punchy",
+    "kinetic",
+    "colorful",
+    "action",
+    "press",
+    "sequence"
+  ],
+  "fallback": "Render the final locked stack as a still illustration with a visible caption. No sheets move.",
+  "example_study_id": "s07-build-pipeline"
+}

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s02-storage-capacity",
+  "product": "Vaultline",
+  "summary": "Show how much object storage remains before a planned upload.",
+  "headline": "See the space before it runs out.",
+  "audience": [
+    "platform engineers",
+    "operations leads"
+  ],
+  "visitor_doubt": "How much capacity remains after the planned upload?",
+  "before": "Capacity reserved",
+  "after": "Remaining space marked",
+  "purpose": "limit",
+  "disclosure": "Illustrative 128 GiB capacity model. No live system was measured.",
+  "primary_action": {
+    "label": "Inspect the capacity rule",
+    "href": "#rule"
+  },
+  "desired_feeling": [
+    "calm",
+    "precise"
+  ],
+  "avoid": [
+    "autoplay",
+    "alarm red everywhere"
+  ],
+  "candidates": [
+    {
+      "id": "c-plate-capacity",
+      "direction_id": "plate",
+      "treatment_id": "instrument-scale",
+      "label": "Annotated capacity scale",
+      "rationale": "A marked scale keeps the consumed and remaining portions legible without motion.",
+      "reject_when": "The storage model has no declared capacity."
+    },
+    {
+      "id": "c-signal-capacity",
+      "direction_id": "signal",
+      "treatment_id": "boundary-trace",
+      "label": "Bounded storage traces",
+      "rationale": "Routes stop at a visible capacity line, making the reserve explicit.",
+      "reject_when": "There is no per-object allocation to show."
+    }
+  ],
+  "captions": [
+    "Consumed and planned capacity are separate labeled regions.",
+    "The remaining figure is readable in the initial HTML."
+  ],
+  "rejected_pattern": "A pie chart without labels or units.",
+  "fixture": {
+    "capacity_gib": 128,
+    "used_gib": 96,
+    "planned_gib": 24,
+    "unit": "GiB",
+    "segments": [
+      "used",
+      "planned",
+      "free"
+    ]
+  }
+}

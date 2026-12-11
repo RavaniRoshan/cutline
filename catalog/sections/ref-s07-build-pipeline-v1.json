@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s07-build-pipeline-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s07-build-pipeline",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "walkthrough",
+  "audience": [
+    "platform engineers",
+    "release managers"
+  ],
+  "question": "Do later stages run after a test fails?",
+  "purpose": [
+    "sequence"
+  ],
+  "composition": [
+    "horizontal-bands",
+    "modular-grid"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "press",
+    "svg"
+  ],
+  "type": [
+    "Arial, Helvetica, sans-serif",
+    "\"Courier New\", Courier, monospace"
+  ],
+  "feeling": [
+    "urgent",
+    "dependable"
+  ],
+  "mechanism": "Each stage is a physical block; the failed test leaves the last two shut.",
+  "lesson": "A failure at Test blocks Package and Deploy.",
+  "avoid_when": "A looping animation of green checks that never resolves.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "A compact brand row, a two-to-three-line display headline, one action, then the full-width stack. Keep type outside the moving silhouette.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Tests running becomes Deploy blocked. A failure at Test blocks Package and Deploy.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the step-flow idea only when the story has this shape: Show a failing test halting every later deployment stage.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s07-build-pipeline",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "playful",
+      "bold"
+    ]
+  }
+}

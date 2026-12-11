@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-instrument-scale",
+  "purpose": "limit",
+  "treatment": "instrument-scale",
+  "name": "Instrument scale",
+  "mechanism": "A pointer turns from a resting position to a threshold; an annotation is drawn at the stop.",
+  "slots": [
+    "scale",
+    "pointer",
+    "annotation"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Render the complete scale with the pointer at the limit.",
+  "cost": "low",
+  "incompatible_with": [
+    "boundary-trace"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

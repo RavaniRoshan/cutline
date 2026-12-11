@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s10-local-workshop-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s10-local-workshop",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "use_case",
+  "audience": [
+    "homeowners",
+    "local customers"
+  ],
+  "question": "What happens after I ask for a shelf?",
+  "purpose": [
+    "static"
+  ],
+  "composition": [
+    "full-bleed",
+    "modular-grid"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "story",
+    "svg"
+  ],
+  "type": [
+    "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+    "\"Trebuchet MS\", Verdana, sans-serif"
+  ],
+  "feeling": [
+    "intimate",
+    "crafted"
+  ],
+  "mechanism": "A workshop object carries the explanation and a static step list names the process.",
+  "lesson": "The step list and contact route remain visible without motion.",
+  "avoid_when": "A simulated booking dashboard with invented slots.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": null,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "One chapter at a time. Numbered progress, plain-language labels, and a static illustration that changes only when the reader asks.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Inspection notes becomes Fitted shelf. The step list and contact route remain visible without motion.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the image-led idea only when the story has this shape: Explain a local workshop process and how to start a conversation.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s10-local-workshop",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "calm",
+      "intimate",
+      "curious"
+    ]
+  }
+}

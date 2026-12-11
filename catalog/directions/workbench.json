@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "workbench",
+  "name": "Workbench",
+  "feeling": "Clear, practical and usable.",
+  "intent": "Show the product doing the job.",
+  "uses": "A developer tool, a calculator or a service with a concrete input and result. A list-detail layout where focus follows the user.",
+  "avoid": "Do not wrap every line in a card. Do not decorate an inert panel with hover elevation. Do not invent interface states or metrics.",
+  "composition_desktop": "A compact navigation row, a two-column work area with task list left and one shared detail view right. Code-sized labels and a single ink-blue action.",
+  "composition_mobile": "Navigation row, the active task label, then one shared detail view. Details become native disclosures. Touch targets stay at least 44 px.",
+  "interaction": "Keyboard-operable tabs or native buttons switch the active task. A 180 ms local crossfade keeps the outer height stable. Active state persists.",
+  "incompatibilities": [
+    "A purely image-led portfolio",
+    "A luxury editorial spread",
+    "An emotional brand campaign with no task"
+  ],
+  "colors": {
+    "surface": "#F7F8F6",
+    "raised_surface": "#FFFFFF",
+    "body": "#14201C",
+    "muted": "#5A6661",
+    "link": "#1C4D8A",
+    "focus": "#1C4D8A",
+    "border": "#D6DEDA",
+    "action": "#1C4D8A",
+    "on_action": "#FFFFFF",
+    "error": "#A32A2A",
+    "success": "#2F6B4A",
+    "explanatory_accent": "#1C4D8A"
+  },
+  "typography": {
+    "display": {
+      "font_family": "\"Segoe UI\", system-ui, Helvetica, Arial, sans-serif",
+      "font_size": "clamp(2.2rem, 1.1rem + 3vw, 4rem)",
+      "font_weight": 650,
+      "line_height": "1.04",
+      "letter_spacing": "-0.045em"
+    },
+    "body": {
+      "font_family": "\"Segoe UI\", system-ui, Helvetica, Arial, sans-serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.6",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "Consolas, \"Courier New\", monospace",
+      "font_size": "0.75rem",
+      "font_weight": 500,
+      "line_height": "1.4",
+      "letter_spacing": "0.04em"
+    },
+    "mono": {
+      "font_family": "Consolas, \"Courier New\", monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.55",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "6px",
+    "surface": "8px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 32,
+    "gutter_desktop": 56,
+    "section": 88
+  },
+  "motion_speed": 0.9,
+  "tags": [
+    "developer",
+    "tool",
+    "interface",
+    "product",
+    "workbench",
+    "code",
+    "compare",
+    "diff",
+    "calculator",
+    "transparent",
+    "practical",
+    "keyboard",
+    "fast",
+    "clean",
+    "light",
+    "saas",
+    "technical",
+    "try",
+    "workbench"
+  ],
+  "fallback": "Render the default input and its result as static labeled text with all controls visible.",
+  "example_study_id": "s03-code-review"
+}

@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Selection",
+  "$defs": {
+    "DirectionId": {
+      "enum": [
+        "signal",
+        "plate",
+        "press",
+        "atelier",
+        "workbench",
+        "story"
+      ],
+      "title": "DirectionId",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "candidate_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "direction_id": {
+      "$ref": "#/$defs/DirectionId"
+    },
+    "treatment_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Treatment Id",
+      "type": "string"
+    },
+    "palette_id": {
+      "maxLength": 64,
+      "title": "Palette Id",
+      "type": "string"
+    },
+    "type_id": {
+      "maxLength": 64,
+      "title": "Type Id",
+      "type": "string"
+    },
+    "timing_profile": {
+      "maxLength": 64,
+      "title": "Timing Profile",
+      "type": "string"
+    },
+    "motion_mode": {
+      "default": "auto",
+      "enum": [
+        "auto",
+        "static",
+        "reduced"
+      ],
+      "title": "Motion Mode",
+      "type": "string"
+    },
+    "method": {
+      "default": "guided",
+      "enum": [
+        "guided",
+        "autonomous",
+        "mixed"
+      ],
+      "title": "Method",
+      "type": "string"
+    },
+    "reason": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reason"
+    },
+    "plan_hash": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Plan Hash",
+      "type": "string"
+    },
+    "compatibility_notes": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Compatibility Notes",
+      "type": "array"
+    },
+    "edits": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Edits",
+      "type": "object"
+    }
+  },
+  "required": [
+    "project_id",
+    "revision",
+    "candidate_id",
+    "direction_id",
+    "treatment_id",
+    "palette_id",
+    "type_id",
+    "timing_profile",
+    "plan_hash"
+  ],
+  "type": "object"
+}

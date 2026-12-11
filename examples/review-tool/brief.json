@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "review-tool-example",
+  "revision": 1,
+  "product": "Patchline",
+  "summary": "Point a reviewer at the one changed line that can fail a test.",
+  "audience": [
+    "backend engineers",
+    "reviewers"
+  ],
+  "visitor_doubt": "Which line changed, and which check fails?",
+  "primary_action": {
+    "label": "Walk through the diff",
+    "href": "#diff"
+  },
+  "headline": "One risky line, before review.",
+  "desired_feeling": [
+    "precise",
+    "dependable"
+  ],
+  "avoid": [
+    "editable-looking fake IDE",
+    "confetti"
+  ],
+  "story": {
+    "purpose": "compare",
+    "before": "assert total == 10",
+    "after": "assert total == 12",
+    "evidence_kind": "illustrative",
+    "disclosure": "Illustrative diff. No repository was inspected.",
+    "extensions": {}
+  },
+  "evidence_claims": [],
+  "assets": [],
+  "brand_locks": {},
+  "constraints": {
+    "language": "en",
+    "motion": "auto",
+    "existing_stack": "html",
+    "remote_research": false,
+    "max_extra_js_kib": 40,
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "extensions": {}
+  },
+  "assumptions": [
+    "Authored study fixture. Not evidence about a real product."
+  ],
+  "extensions": {}
+}

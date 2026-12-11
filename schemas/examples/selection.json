@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "project_id": "backstop-example",
+  "revision": 1,
+  "candidate_id": "c-signal-trace",
+  "direction_id": "signal",
+  "treatment_id": "boundary-trace",
+  "palette_id": "signal",
+  "type_id": "signal",
+  "timing_profile": "authored",
+  "motion_mode": "auto",
+  "method": "guided",
+  "reason": "A fixed boundary and parallel routes make the stopping rule visible at a glance.",
+  "plan_hash": "318089300972c2622bf6cb098a563467724073427f777aa62a7016d04a55da7b",
+  "compatibility_notes": [],
+  "edits": {}
+}

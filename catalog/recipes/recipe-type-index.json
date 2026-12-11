@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-type-index",
+  "purpose": "static",
+  "treatment": "type-index",
+  "name": "Type-led index",
+  "mechanism": "A strong typographic index carries titles, captions or a table without imagery.",
+  "slots": [
+    "rows",
+    "index-numbers",
+    "source-line"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Use a plain definition list with the same rows.",
+  "cost": "low",
+  "incompatible_with": [
+    "image-led"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

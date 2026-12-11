@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PublicQuery",
+  "$defs": {
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "SectionRole": {
+      "enum": [
+        "navigation",
+        "hero",
+        "walkthrough",
+        "feature",
+        "comparison",
+        "proof",
+        "use_case",
+        "gallery",
+        "documentation",
+        "pricing",
+        "faq",
+        "cta",
+        "footer"
+      ],
+      "title": "SectionRole",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Only normalized values may cross a provider boundary.",
+  "properties": {
+    "query": {
+      "maxLength": 300,
+      "title": "Query",
+      "type": "string"
+    },
+    "section": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/SectionRole"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "purpose": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Purpose"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "style": {
+      "items": {
+        "maxLength": 40,
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Style",
+      "type": "array"
+    },
+    "language": {
+      "default": "en",
+      "title": "Language",
+      "type": "string"
+    }
+  },
+  "required": [
+    "query"
+  ],
+  "type": "object"
+}

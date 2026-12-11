@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StudyDefinition",
+  "$defs": {
+    "DirectionId": {
+      "enum": [
+        "signal",
+        "plate",
+        "press",
+        "atelier",
+        "workbench",
+        "story"
+      ],
+      "title": "DirectionId",
+      "type": "string"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "user",
+        "repo",
+        "measured",
+        "illustrative",
+        "unknown"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "PrimaryAction": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "href": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Href",
+          "type": "string"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label",
+        "href"
+      ],
+      "title": "PrimaryAction",
+      "type": "object"
+    },
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "StudyCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "direction_id": {
+          "$ref": "#/$defs/DirectionId"
+        },
+        "treatment_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Treatment Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "rationale": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Rationale",
+          "type": "string"
+        },
+        "reject_when": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Reject When",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "direction_id",
+        "treatment_id",
+        "label",
+        "rationale",
+        "reject_when"
+      ],
+      "title": "StudyCandidate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "product": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Product",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 600,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "headline": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Headline",
+      "type": "string"
+    },
+    "audience": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Audience",
+      "type": "array"
+    },
+    "visitor_doubt": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Visitor Doubt",
+      "type": "string"
+    },
+    "before": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Before",
+      "type": "string"
+    },
+    "after": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "After",
+      "type": "string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/Purpose"
+    },
+    "evidence_kind": {
+      "$ref": "#/$defs/EvidenceKind"
+    },
+    "disclosure": {
+      "anyOf": [
+        {
+          "maxLength": 240,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Disclosure"
+    },
+    "primary_action": {
+      "$ref": "#/$defs/PrimaryAction"
+    },
+    "desired_feeling": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Desired Feeling",
+      "type": "array"
+    },
+    "avoid": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Avoid",
+      "type": "array"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/StudyCandidate"
+      },
+      "maxItems": 4,
+      "minItems": 2,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "captions": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Captions",
+      "type": "array"
+    },
+    "rejected_pattern": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Rejected Pattern",
+      "type": "string"
+    },
+    "fixture": {
+      "additionalProperties": true,
+      "title": "Fixture",
+      "type": "object"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "product",
+    "summary",
+    "headline",
+    "audience",
+    "visitor_doubt",
+    "before",
+    "after",
+    "purpose",
+    "evidence_kind",
+    "primary_action",
+    "desired_feeling",
+    "avoid",
+    "candidates",
+    "captions",
+    "rejected_pattern"
+  ],
+  "type": "object"
+}

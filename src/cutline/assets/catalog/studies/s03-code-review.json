@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s03-code-review",
+  "product": "Patchline",
+  "summary": "Point a reviewer at the one changed line that can fail a test.",
+  "headline": "One risky line, before review.",
+  "audience": [
+    "backend engineers",
+    "reviewers"
+  ],
+  "visitor_doubt": "Which line changed, and which check fails?",
+  "before": "assert total == 10",
+  "after": "assert total == 12",
+  "purpose": "compare",
+  "disclosure": "Illustrative diff. No repository was inspected.",
+  "primary_action": {
+    "label": "Walk through the diff",
+    "href": "#diff"
+  },
+  "desired_feeling": [
+    "precise",
+    "dependable"
+  ],
+  "avoid": [
+    "editable-looking fake IDE",
+    "confetti"
+  ],
+  "candidates": [
+    {
+      "id": "c-workbench-diff",
+      "direction_id": "workbench",
+      "treatment_id": "aligned-diff",
+      "label": "Aligned line diff",
+      "rationale": "Both states sit on one baseline so the changed assertion stays identifiable.",
+      "reject_when": "The change spans more lines than a compact review can show."
+    },
+    {
+      "id": "c-plate-columns",
+      "direction_id": "plate",
+      "treatment_id": "paired-columns",
+      "label": "Paired annotations",
+      "rationale": "The edited line and its failing check are explained side by side.",
+      "reject_when": "The visitor needs to inspect a long code block."
+    }
+  ],
+  "captions": [
+    "Both columns use the same line numbers and check name.",
+    "The changed assertion is highlighted, not color-only labeled."
+  ],
+  "rejected_pattern": "A floating toast that hides the line that failed.",
+  "fixture": {
+    "rows": [
+      "subtotal = items_total()",
+      "refund = 4",
+      "assert total == 10",
+      "return total"
+    ],
+    "changed_index": 2,
+    "check_name": "test_refund_total",
+    "corrected": "assert total == 12",
+    "before_line": "assert total == 10",
+    "after_line": "assert total == 12"
+  }
+}

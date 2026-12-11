@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s01-request-budget-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s01-request-budget",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "hero",
+  "audience": [
+    "backend engineers",
+    "platform teams"
+  ],
+  "question": "Will another request cross the budget boundary?",
+  "purpose": [
+    "limit"
+  ],
+  "composition": [
+    "split",
+    "annotated-object",
+    "single-focus"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "signal",
+    "svg"
+  ],
+  "type": [
+    "Arial, Helvetica, sans-serif",
+    "\"Courier New\", Courier, monospace"
+  ],
+  "feeling": [
+    "precise",
+    "dependable"
+  ],
+  "mechanism": "A fixed boundary and parallel routes make the stopping rule visible at a glance.",
+  "lesson": "Nine illustrative requests share one 10-unit budget.",
+  "avoid_when": "A generic dashboard with a spend-after-the-fact chart.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "Headline, one short explanation, the primary action, then a full-width diagram with four routes. The action is reachable before the motion begins.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Agent requests becomes Budget reached. Nine illustrative requests share one 10-unit budget.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the boundary-trace idea only when the story has this shape: Set an AI spending cap and explain when requests stop.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s01-request-budget",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "precise",
+      "calm",
+      "dependable"
+    ]
+  }
+}

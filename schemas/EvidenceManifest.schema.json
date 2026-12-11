@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceManifest",
+  "$defs": {
+    "EvidenceFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Path",
+          "type": "string"
+        },
+        "timestamp_ms": {
+          "maximum": 600000,
+          "minimum": 0,
+          "title": "Timestamp Ms",
+          "type": "integer"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Caption"
+        }
+      },
+      "required": [
+        "path",
+        "timestamp_ms"
+      ],
+      "title": "EvidenceFrame",
+      "type": "object"
+    },
+    "RightsRecord": {
+      "additionalProperties": false,
+      "properties": {
+        "metadata": {
+          "enum": [
+            "original",
+            "permitted",
+            "link-only",
+            "unknown",
+            "restricted"
+          ],
+          "title": "Metadata",
+          "type": "string"
+        },
+        "media": {
+          "enum": [
+            "original",
+            "permitted",
+            "link-only",
+            "unknown",
+            "restricted"
+          ],
+          "title": "Media",
+          "type": "string"
+        },
+        "credit": {
+          "maxLength": 200,
+          "title": "Credit",
+          "type": "string"
+        },
+        "license": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "License"
+        },
+        "permitted_uses": {
+          "items": {
+            "enum": [
+              "inspect",
+              "cache",
+              "display",
+              "redistribute",
+              "derive"
+            ],
+            "type": "string"
+          },
+          "title": "Permitted Uses",
+          "type": "array"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        }
+      },
+      "required": [
+        "metadata",
+        "media",
+        "credit"
+      ],
+      "title": "RightsRecord",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "source_kind": {
+      "enum": [
+        "frame_sequence",
+        "recording",
+        "user_supplied"
+      ],
+      "title": "Source Kind",
+      "type": "string"
+    },
+    "duration_ms": {
+      "exclusiveMinimum": 0,
+      "maximum": 600000,
+      "title": "Duration Ms",
+      "type": "integer"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/EvidenceFrame"
+      },
+      "maxItems": 120,
+      "minItems": 1,
+      "title": "Frames",
+      "type": "array"
+    },
+    "rights": {
+      "$ref": "#/$defs/RightsRecord"
+    },
+    "notes": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Notes",
+      "type": "string"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "project_id",
+    "source_kind",
+    "duration_ms",
+    "frames",
+    "rights"
+  ],
+  "type": "object"
+}

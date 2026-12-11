@@ -1,0 +1,62 @@
+/* Reference catalogue. Neutral shell; study previews use their own tokens. */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #e9e8e2; color: #1b1a17; font: 15px/1.55 "Segoe UI", system-ui, Arial, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1f5c8b; outline-offset: 2px; }
+.catalog-shell { max-width: 1240px; margin: 0 auto; padding: 0 24px 48px; }
+.catalog-header { display: flex; align-items: center; gap: 18px; min-height: 68px; border-bottom: 1px solid #cfccc2; }
+.catalog-wordmark { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; letter-spacing: -.04em; text-decoration: none; }
+.catalog-wordmark i { width: 24px; height: 18px; transform: skew(-20deg); background: repeating-linear-gradient(90deg, currentColor 0 5px, transparent 5px 8px); }
+.catalog-header .back { margin-left: auto; font: 11px/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .06em; color: #67645c; text-decoration: none; }
+.catalog-header .back:hover { color: #1b1a17; text-decoration: underline; }
+.catalog-intro { padding: 30px 0 20px; display: flex; justify-content: space-between; gap: 24px; align-items: end; flex-wrap: wrap; }
+.catalog-intro h1 { margin: 0; font: 400 clamp(2rem, 1.2rem + 2.4vw, 3.2rem)/1.02 Georgia, serif; letter-spacing: -.04em; }
+.catalog-intro p { margin: 6px 0 0; color: #67645c; max-width: 62ch; }
+.count-badge { font: 11px/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .06em; border: 1px solid #b8b3a7; padding: 6px 9px; background: #f7f6f1; }
+.filters { display: grid; grid-template-columns: minmax(180px, 1.4fr) repeat(4, minmax(120px, .7fr)) auto; gap: 8px; align-items: end; background: #f7f6f1; border: 1px solid #cfccc2; padding: 12px; margin-bottom: 18px; }
+.filters .field { display: grid; gap: 4px; min-width: 0; }
+.filters label { font: 10px/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .06em; color: #67645c; }
+.filters input, .filters select { min-height: 42px; width: 100%; border: 1px solid #b8b3a7; background: #fff; padding: 7px 9px; font: inherit; }
+.filters button { min-height: 42px; padding: 7px 12px; border: 1px solid #1b1a17; background: #1b1a17; color: #fff; font-weight: 700; cursor: pointer; }
+.catalog-count { font: 11px/1.5 "Courier New", monospace; color: #67645c; margin: 0 0 10px; }
+.catalog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.catalog-card { background: #f7f6f1; border: 1px solid #cfccc2; min-width: 0; }
+.catalog-card > a { display: grid; height: 100%; text-decoration: none; padding: 14px; gap: 7px; align-content: start; }
+.catalog-card > a:hover { background: #fff; }
+.catalog-card .spine { height: 4px; width: 38px; background: var(--spine, #1b1a17); }
+.catalog-card .eyebrow { font: 10px/1.4 "Courier New", monospace; letter-spacing: .06em; text-transform: uppercase; color: #67645c; margin: 0; }
+.catalog-card h2 { font: 400 19px/1.15 Georgia, serif; letter-spacing: -.02em; margin: 0; }
+.catalog-card p { margin: 0; font-size: 12.5px; color: #5a5851; }
+.catalog-card .meta { margin-top: auto; border-top: 1px solid #ddd8cc; padding-top: 7px; font: 10px/1.4 "Courier New", monospace; text-transform: uppercase; color: #67645c; }
+.empty-state { border: 1px dashed #b8b3a7; padding: 20px; color: #67645c; }
+.catalog-footer { border-top: 1px solid #cfccc2; margin-top: 28px; padding-top: 14px; color: #67645c; font: 10.5px/1.6 "Courier New", monospace; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+/* Detail */
+.detail-header { padding: 28px 0 14px; }
+.detail-header .eyebrow { font: 11px/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .07em; color: #67645c; margin: 0 0 8px; }
+.detail-header h1 { margin: 0 0 10px; font: 400 clamp(2rem, 1.3rem + 2.2vw, 3.2rem)/1.04 Georgia, serif; letter-spacing: -.035em; max-width: 26ch; }
+.detail-header .lede { color: #5a5851; max-width: 66ch; margin: 0; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 22px; align-items: start; margin: 20px 0; }
+.detail-block { background: #f7f6f1; border: 1px solid #cfccc2; padding: 16px; }
+.detail-block h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: -.01em; }
+.detail-block h3 { margin: 14px 0 3px; font: 10px/1.4 "Courier New", monospace; text-transform: uppercase; letter-spacing: .06em; color: #67645c; }
+.detail-block p { margin: 0 0 6px; font-size: 13.5px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 0; }
+.facts div { border-top: 1px solid #ddd8cc; padding-top: 6px; }
+.facts dt { font: 9.5px/1.4 "Courier New", monospace; text-transform: uppercase; color: #67645c; }
+.facts dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.tag { display: inline-block; border: 1px solid currentColor; padding: 1px 5px; font: 9px/1.3 "Courier New", monospace; text-transform: uppercase; letter-spacing: .05em; margin-right: 5px; }
+.tag.warn { color: #8a3d22; }
+.study-preview { --preview-padding: 22px; background: var(--ct-surface); color: var(--ct-body); border-radius: var(--ct-radius); padding: var(--preview-padding); font-family: var(--ct-font); container-type: inline-size; }
+.study-preview .top { display: flex; justify-content: space-between; gap: 10px; font: 10px/1.4 var(--ct-font-label); text-transform: uppercase; letter-spacing: .08em; color: var(--ct-muted); }
+.study-preview h2 { font-family: var(--ct-font-display); font-size: clamp(1.6rem, 5.6cqw, 2.8rem); line-height: 1.02; margin: 18px 0 12px; letter-spacing: -.04em; font-weight: 400; }
+.study-preview svg { display: block; width: 100%; height: auto; }
+.study-preview .caption { color: var(--ct-muted); font: 10px/1.5 var(--ct-font-label); border-top: 1px solid var(--ct-border); padding-top: 8px; margin: 10px 0 0; }
+.rights-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; font-size: 12.5px; }
+.rights-list li { display: flex; justify-content: space-between; gap: 10px; border-top: 1px solid #ddd8cc; padding-top: 5px; }
+.rights-list span:first-child { color: #67645c; }
+.route { font-family: "Courier New", monospace; font-size: 11px; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filters { grid-template-columns: 1fr 1fr; } .detail-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .catalog-shell { padding: 0 14px 32px; } .catalog-grid { grid-template-columns: 1fr; } .filters { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr; } .catalog-header { flex-wrap: wrap; } }
+@media (forced-colors: active) { .catalog-card, .detail-block, .filters { border: 1px solid CanvasText; } }

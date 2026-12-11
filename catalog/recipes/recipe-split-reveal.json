@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-split-reveal",
+  "purpose": "transform",
+  "treatment": "split-reveal",
+  "name": "Split reveal",
+  "mechanism": "Source and result sit side by side with a connector drawn between them.",
+  "slots": [
+    "source",
+    "result",
+    "connector"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Show the two panels without the connector animation.",
+  "cost": "low",
+  "incompatible_with": [
+    "anchored-edit"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

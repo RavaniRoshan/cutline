@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutline / Direction studies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#ecece9;color:#191a1b;font:15px/1.45 Arial,sans-serif}
+main{max-width:1230px;margin:auto;padding:0 4vw 55px}
+header,.row,.player,.top,.actions{display:flex;align-items:center;gap:12px}
+header,.top,.row{justify-content:space-between}
+header{padding:24px 0 20px;border-bottom:1px solid #c2c3c0}
+.logo{font:bold 24px Arial;letter-spacing:-1.4px}
+.logo i{display:inline-block;width:22px;height:18px;transform:skew(-22deg);margin-right:9px;background:repeating-linear-gradient(90deg,#181919 0 5px,transparent 5px 8px)}
+small,summary,output,label,.kicker,.idx{font:12px/1.45 'Courier New',monospace;letter-spacing:.05em;text-transform:uppercase}
+h1{font:normal clamp(32px,4vw,56px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:25px 0 22px}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid #b8bbb9;background:transparent;padding:10px 15px;border-radius:6px}
+button:hover,summary:hover{background:#dcdcda}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #527cec;outline-offset:3px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+nav button{text-align:left;font-weight:600;padding:13px 16px;display:flex;align-items:center;gap:12px}
+nav b{height:11px;width:11px;background:var(--chip);border-radius:50%;box-shadow:0 0 0 1px #1112}
+nav button[aria-pressed=true],.solid{background:#1b1d1d;color:white;border-color:#1b1d1d}
+.solid:hover{background:#414441}
+.idx{margin-left:auto;opacity:.67}
+details{margin-bottom:12px}
+summary{padding:6px 0}
+.fields{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;gap:10px;margin:8px 0 16px}
+.fields input{margin-top:4px;background:white;border:1px solid #c7c8c7;padding:10px;border-radius:4px;width:100%;font:15px Arial}
+#scene{container-type:inline-size;background:#101414;color:#edf3ee;border-radius:9px;overflow:hidden;--accent:#c1fc77;position:relative}
+.top{padding:2.6cqw 4cqw 0;font:bold 2.05cqw Arial;letter-spacing:-.05em}
+.mark{display:inline-block;border:solid .35em currentColor;border-right-color:transparent;transform:rotate(-45deg);margin:0 .45em 0 0;border-radius:50%}
+.kicker{font-size:1.02cqw;letter-spacing:.1em;font-weight:normal}
+.stage{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:34cqw;padding:1.6cqw 4cqw 3.6cqw;gap:0}
+h2{font:600 5.25cqw/.99 Arial;letter-spacing:-.065em;margin:0;overflow-wrap:anywhere;text-wrap:balance}
+#brand{overflow-wrap:anywhere}
+.cue{font:1.16cqw monospace;color:var(--accent);display:flex;align-items:center;gap:1cqw;margin-top:3.2cqw;overflow-wrap:anywhere}
+.cue i{display:block;width:2.8cqw;border-top:1px solid currentColor;flex-shrink:0}
+svg{display:block;width:100%;overflow:visible}
+[data-id=plate]#scene{background:#faf6e9;color:#2a261d;--accent:#ac3818}
+[data-id=plate] .top{font-family:Georgia,serif;border-bottom:1px solid #2a261d66;margin:0 4cqw;padding:2.6cqw 0 1.6cqw}
+[data-id=plate] h2{font:normal 5.2cqw/1.02 Georgia,serif;letter-spacing:-.055em}
+[data-id=plate] .stage{grid-template-columns:53% 47%;min-height:32.3cqw}
+[data-id=plate] .copy{order:2;padding-left:3cqw}
+[data-id=press]#scene{background:#4822bc;color:#fff5e7;--accent:#ffbb86}
+[data-id=press] h2{font:bold 5.6cqw/.93 Arial;letter-spacing:-.075em;text-transform:uppercase}
+[data-id=press] .stage{grid-template-columns:50% 50%}
+[data-id=press] .mark{border-radius:0}
+.player{padding:12px 0 18px;border-bottom:1px solid #b8bbb9}
+.player button{min-width:95px}
+#seek{min-width:30px;flex:1;accent-color:#242625;cursor:ew-resize}
+output{min-width:67px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:4vw;margin:22px 0}
+h3{margin:6px 0;font:normal 25px/1.15 Georgia;letter-spacing:-.025em}
+p{margin:8px 0;max-width:60ch}
+#beats p{display:grid;grid-template-columns:78px 1fr;gap:9px;border-top:1px solid #c3c4c1;padding:9px 0 2px;margin:5px 0}
+#beats small{padding-top:3px}
+a{color:inherit}
+#brief{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+footer{border-top:1px solid #c3c4c1;padding-top:18px;margin-top:28px;color:#555}
+@media(max-width:680px){
+main{padding:0 16px 30px}
+header{padding:16px 0}
+header small{font-size:10px}
+nav button{gap:6px;padding:12px 5px;justify-content:center;font-size:13px}
+.idx{display:none}
+.notes,.fields{grid-template-columns:1fr}
+.player{gap:6px;flex-wrap:wrap}
+.player button{padding:8px;min-width:68px;font-size:13px}
+output{font-size:11px;min-width:54px}
+.actions{flex-wrap:wrap}
+.top{font-size:5cqw;padding:5cqw 6cqw 0}
+.kicker{font-size:2.3cqw}
+#scene .stage{grid-template-columns:1fr;min-height:0;padding:6cqw 6cqw 3cqw}
+#scene h2{font-size:10cqw;max-width:16ch}
+#scene .copy{order:0;padding:0}
+.cue{font-size:3cqw;margin:4cqw 0 1cqw}
+#scene svg{width:90%;margin:auto}
+[data-id=plate] .top{padding:5cqw 0 3cqw;margin:0 6cqw}
+}
+</style>
+<main>
+<header><div class="logo"><i></i>Cutline</div><small>Motion studies &nbsp; / &nbsp; 01</small></header>
+<h1>How should it feel?</h1>
+<details id="edit"><summary>Edit the example</summary><div class="fields">
+<label>Product<input id="product" maxlength="32" value="Backstop"></label>
+<label>Headline<input id="headline" maxlength="62" value="Put a ceiling on AI spend."></label>
+<label>Start state<input id="start" maxlength="24" value="Agent requests"></label>
+<label>End state<input id="end" maxlength="24" value="Budget reached"></label>
+</div></details>
+<nav aria-label="Art direction"></nav>
+<section id="scene" aria-label="Hero preview">
+<div class="top"><div><i class="mark"></i><span id="brand"></span></div><div class="kicker" id="figure"></div></div>
+<div class="stage"><div class="copy"><h2></h2><div class="cue"><span id="from"></span><i></i><span id="to"></span></div></div>
+<svg viewBox="0 0 560 340" aria-hidden="true" id="art"></svg></div>
+</section>
+<div class="player">
+<button id="play">Replay</button><input type="range" id="seek" min="0" max="2000" step="1" value="2000" aria-label="Preview time in milliseconds"><output id="time"></output>
+<button id="still" aria-pressed="false">Still frame</button>
+</div>
+<section class="notes"><div><small>Art direction</small><h3 id="intent"></h3><p id="fit"></p><p id="avoid"></p><p id="links"></p></div>
+<div><small>Choreography</small><div id="beats"></div></div></section>
+<div class="actions"><button class="solid" id="save">Download agent brief ↓</button><button id="read">Read brief</button></div>
+<pre id="brief" hidden></pre>
+<footer>These are illustrative diagrams. Edit the labels to study another product with a limit or checkpoint. The brief gives your coding agent instructions for the rest of the page.</footer>
+</main>
+<script id="catalog" type="application/json">
+{
+ "signal":{
+ "name":"Precise","chip":"#c1fc77","figure":"01 / Request trace",
+ "tags":"devtools api developer technical ai infrastructure observability security budget cost cap precise control calm reliable automation performance launch terminal dark trust b2b saas software",
+ "intent":"Make the stopping point obvious.",
+ "fit":"Show parallel requests converging on a single hard limit. Use this when a developer needs to understand what the system enforces.",
+ "design":"Use a near-black #101414 field with off-white #edf3ee text. Set a bold sans heading left at 5.25% of container width and use tabular monospace labels. Allocate 54% of the width to a ruled trace diagram. Reserve lime #c1fc77 for the active path and stop.",
+ "sections":"After the hero, pair a configuration snippet with its observed output. Let the reader change one parameter and highlight only the changed row. Follow with an edge case and a docs link.",
+ "avoid":"Skip animated typing and ambient particles. They compete with the instant the request stops.",
+ "beats":[[0,"Keep the headline and limit visible. Start with a faint routing diagram."],[180,"Advance the paths in parallel for 900 ms, slowing into the boundary with cubic ease-out."],[1080,"Brighten the stop marker over 180 ms. Hold the blocked path in place."]],
+ "interaction":"On focus or hover, highlight one path in 120 ms. Restore it on blur or exit. On touch, tap to toggle. Never imply a request crosses the line.",
+ "refs":[["Resend","https://resend.com/","hero developer onboarding","Pair a developer promise with a direct setup action."],["Raycast","https://www.raycast.com/","feature interaction keyboard","Turn a familiar input device into a feature explanation."],["Linear","https://linear.app/","product workflow demo","Use real work states to explain the product."]]},
+ "plate":{
+ "name":"Considered","chip":"#df7045","figure":"Fig. 02 / Mechanism",
+ "tags":"editorial developer thoughtful education explanation technical documentation science narrative diagram paper warm human refined trustworthy calm serious finance fintech analytics data report publication storytelling trust",
+ "intent":"Let the reader see how it works.",
+ "fit":"Give a complex mechanism the pace of an illustrated field guide. Let the eye move from a scale to the point where the rule takes effect.",
+ "design":"Use warm paper #faf6e9 with ink #2a261d and a single red #ac3818 annotation. Set a regular serif headline at 5.2% of container width. Place a large instrument drawing left and the explanation right. Use fine rules and numbered captions.",
+ "sections":"Continue with a numbered explanation in the margin of each diagram. Reuse one diagram across successive states. End with a worked example and a short reference list.",
+ "avoid":"Avoid an autoplay carousel. A reader may need to compare the drawing with the explanation twice.",
+ "beats":[[0,"Show the complete engraved scale and the headline."],[280,"Rotate the pointer through 216 degrees for 1150 ms with cosine ease-in-out."],[1430,"Draw the red annotation from the stop outward over 350 ms. Hold for inspection."]],
+ "interaction":"Provide keyboard-operable previous and next controls for multiple steps. Crossfade annotations over 180 ms and leave the diagram anchored. Never capture scroll.",
+ "refs":[["Mechanical Watch","https://ciechanow.ski/mechanical-watch/","feature interactive diagram explainer","Connect one manipulation to one mechanical insight."],["The Pudding","https://pudding.cool/","index editorial storytelling","Label each story by its subject so the visual has a clear purpose."],["Stripe","https://stripe.com/","hero proof finance","Consider how a scale indicator can frame an infrastructure story. Use verified figures only."]]},
+ "press":{
+ "name":"Energetic","chip":"#aa98ff","figure":"03 / The stack",
+ "tags":"playful confident bold creative consumer productivity studio brand expressive launch portfolio app maker creator marketing energetic punchy kinetic colorful action",
+ "intent":"Give the result a physical rhythm.",
+ "fit":"Treat each incoming request as a sheet landing in a stack. The final sheet locks it shut. Use the rhythm to make a launch feel energetic.",
+ "design":"Set a compact, uppercase sans headline on violet #4822bc. Use ivory #fff5e7 and peach #ffbb86 cut-paper shapes. Give headline and illustration equal space. Keep the surface flat with sharp edges.",
+ "sections":"Turn each key use case into a full-width spread with a single object and a short caption. Use a static gallery for examples. Close with a large, plain action.",
+ "avoid":"Avoid bouncing every button. Reserve the strongest accent for the result.",
+ "beats":[[0,"Hold the headline and base plate still."],[150,"Land five sheets from 42 px above, 190 ms apart. Each takes 260 ms with cubic ease-out."],[1170,"Slide the dark lock across the stack for 300 ms with cubic ease-out, then stop."]],
+ "interaction":"On a deliberate action, compress the active sheet by 2 px for 90 ms and restore in 130 ms. Give keyboard focus a persistent outline and do not replay on hover.",
+ "refs":[["Craft","https://www.craft.do/","feature gallery consumer","Show the same product applied to different everyday tasks."],["Framer","https://www.framer.com/","hero demo creative","Put a working canvas beside the value proposition."],["Tines","https://www.tines.com/","product story workflow video","Use a single product story to connect related capabilities."]]}
+}
+</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('catalog').textContent);
+const pref=matchMedia('(prefers-reduced-motion: reduce)');
+let key='signal', timer, playing=false, still=pref.matches, current=2000;
+const clip=x=>Math.max(0,Math.min(1,x)), ease=x=>1-(1-clip(x))**3;
+const line=(x,y,a,b,c,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function signal(t){
+ const u=ease((t-180)/900),v=clip((t-1080)/180),a='#c1fc77';
+ let s=many(19,i=>many(11,j=>dot(20+28*i,30+j*28,1,'#45504b')));
+ s+=many(9,i=>{
+ const y=30+35*i, end=130+10*i;
+ const d='M30 '+y+' H'+(90+i*12)+' C265 '+y+' 220 '+end+' 355 '+end+' H442';
+ return '<path d="'+d+'" fill="none" stroke="#49534e" stroke-width="1.2"/><path d="'+d+'" fill="none" stroke="'+a+'" stroke-width="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-u)+'"/>'+dot(30,y,4,a)
+ });
+ return s+line(443,36,443,304,'#818e83',2)+'<g opacity="'+v+'">'+line(443,36,443,304,a,5)+many(9,i=>dot(443,130+i*10,3.5,a))+many(21,i=>line(451,53+i*12,465,39+i*12,a))+'</g>'+line(431,36,455,36,a,2)+line(431,304,455,304,a,2)
+}
+function plate(t){
+ const u=(1-Math.cos(Math.PI*clip((t-280)/1150)))/2,v=clip((t-1430)/350),c='#2a261d',r='#ac3818';
+ let s='<g transform="translate(269 174)">'+[55,94,142,150].map(n=>'<circle r="'+n+'" fill="none" stroke="'+c+'" stroke-width=".9"/>').join('');
+ s+=many(120,i=>'<g transform="rotate('+i*3+')">'+line(0,-143,0,i%10?-134:-119,c,i%10?1:2)+'</g>');
+ s+=many(31,i=>'<g transform="rotate('+(120+7.2*i)+')">'+line(0,-62,0,-90,'#857961')+'</g>');
+ s+='<g transform="rotate('+(-108+216*u)+')"><path d="M-6 24L0 -140L6 24Z" fill="'+r+'"/>'+dot(0,0,15,c)+dot(0,0,6,'#faf6e9')+'</g>';
+ return s+dot(133,43,5,r)+'<path d="M133 43 L177 87 H256" stroke="'+r+'" fill="none" stroke-width="2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="'+(1-v)+'"/><g opacity="'+v+'">'+many(6,i=>line(205+i*8,82,205+i*8,92,r,2))+'</g></g>'
+}
+function press(t){
+ const ink='#160944', cream='#fff5e7', peach='#ffbb86';
+ let s='';
+ for(let i=0;i<=5;i++){
+ let u=i?ease((t-150-(i-1)*190)/260):1;
+ s+='<g transform="translate(278 '+(253-i*31-(1-u)*42)+')" opacity="'+u+'"><path d="M-216 0L-4 -79L216 0V10L0 86L-216 10Z" fill="'+ink+'" stroke="'+ink+'" stroke-width="3"/><path d="M-216 0L-4 -79L216 0L0 76Z" fill="'+(i===5?peach:cream)+'" stroke="'+ink+'" stroke-width="3"/>'+many(7,j=>line(-152+j*13,4+j*4.5,-116+j*13,-9+j*4.5,ink,2))+'</g>';
+ }
+ const v=ease((t-1170)/300);
+ return s+'<g opacity="'+v+'" transform="translate('+(80*(1-v))+' 0)"><path fill="'+ink+'" d="M228 37L276 19L494 98V263L446 280V116Z"/>'+line(459,135,459,261,peach,3)+'</g>'
+}
+function frame(t){
+ current=Math.round(clip(t/2000)*2000);
+ $('seek').value=current;$('time').textContent=(current/1000).toFixed(2)+' s';
+ $('art').innerHTML=({signal,plate,press})[key](current)
+}
+function pause(){cancelAnimationFrame(timer);playing=false;$('play').textContent=current===2000?'Replay':'Play'}
+function run(){
+ if(playing){pause();return}
+ if(still)return;
+ let zero=performance.now()-(current===2000?0:current);
+ playing=true;$('play').textContent='Pause';
+ function tick(now){frame(now-zero); if(current<2000)timer=requestAnimationFrame(tick);else pause()}
+ timer=requestAnimationFrame(tick)
+}
+function value(id){return $(id).value.trim()||$(id).defaultValue}
+function copy(){
+ const d=data[key];$('brand').textContent=value('product');
+ document.querySelector('h2').textContent=value('headline');
+ $('from').textContent=value('start');$('to').textContent=value('end');
+ $('brief').textContent=[
+ '# '+value('product')+' / '+d.name,'## DESIGN.md',value('headline'),
+ d.intent+' '+d.fit,d.design,d.sections,d.avoid,
+ '## MOTION.md',value('start')+' → '+value('end'),
+ still?'Static direction. Use the final state throughout.':'Play once on first visibility. '+d.beats.map(([t,s])=>t+' ms • '+s).join('\n')+'\n'+d.interaction,
+ 'At small widths, place the headline first and the diagram below. Keep the primary action usable immediately. With reduced motion or JavaScript disabled, render the labeled final state. Keep scroll native.',
+ '## Reference questions',d.refs.map(([n,url,_,study])=>n+' ('+url+') • '+study).join('\n'),
+ '## Review','Check the first and last frames at 390 and 1440 px. Can a new visitor describe what changed? Replace illustrative details with verified behavior before publishing.'
+ ].join('\n\n')
+}
+function choose(id){
+ key=id;pause();const d=data[id];
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===key));
+ $('scene').dataset.id=key;$('figure').textContent=d.figure;
+ for(let k of ['intent','fit','avoid'])$(k).textContent=d[k];
+ $('beats').innerHTML=d.beats.map(([t,s])=>'<p><small>'+t+' ms</small><span>'+s+'</span></p>').join('');
+ $('links').innerHTML='Study &nbsp; '+d.refs.map(([n,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+n+'</a>').join(' · ');
+ copy();frame(still?2000:0);if(!still)run();
+}
+for(const [i,[id,d]] of Object.entries(data).entries()){
+ let b=document.createElement('button');b.dataset.id=id;
+ b.innerHTML='<b style="--chip:'+d.chip+'"></b>'+d.name+'<span class="idx">0'+(i+1)+'</span>';
+ b.onclick=()=>choose(id);document.querySelector('nav').append(b)
+}
+function mode(){
+ $('still').setAttribute('aria-pressed',still);$('still').textContent=still?'Enable motion':'Still frame';
+ $('play').disabled=$('seek').disabled=still;choose(key)
+}
+$('still').onclick=()=>{still=!still;mode()};
+pref.onchange=()=>{still=pref.matches;mode()};
+$('seek').oninput=()=>{frame(+$('seek').value);pause()};
+$('play').onclick=run;
+$('edit').oninput=copy;
+$('read').onclick=()=>{$('brief').hidden=!$('brief').hidden;$('read').textContent=$('brief').hidden?'Read brief':'Hide brief';if(!$('brief').hidden)$('brief').scrollIntoView({block:'nearest'})};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('brief').textContent],{type:'text/markdown'}));
+ a.download='Cutline-'+key+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+mode();
+</script>
+</html>

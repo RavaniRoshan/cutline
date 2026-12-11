@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RecipeRecord",
+  "$defs": {
+    "Cost": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "Cost",
+      "type": "string"
+    },
+    "DirectionId": {
+      "enum": [
+        "signal",
+        "plate",
+        "press",
+        "atelier",
+        "workbench",
+        "story"
+      ],
+      "title": "DirectionId",
+      "type": "string"
+    },
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/Purpose"
+    },
+    "treatment": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Treatment",
+      "type": "string"
+    },
+    "name": {
+      "maxLength": 80,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "mechanism": {
+      "maxLength": 500,
+      "minLength": 1,
+      "title": "Mechanism",
+      "type": "string"
+    },
+    "slots": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Slots",
+      "type": "array"
+    },
+    "scene_template": {
+      "additionalProperties": true,
+      "title": "Scene Template",
+      "type": "object"
+    },
+    "required_assets": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Required Assets",
+      "type": "array"
+    },
+    "fallback": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Fallback",
+      "type": "string"
+    },
+    "cost": {
+      "$ref": "#/$defs/Cost",
+      "default": "low"
+    },
+    "incompatible_with": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Incompatible With",
+      "type": "array"
+    },
+    "directions": {
+      "items": {
+        "$ref": "#/$defs/DirectionId"
+      },
+      "maxItems": 6,
+      "title": "Directions",
+      "type": "array"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "purpose",
+    "treatment",
+    "name",
+    "mechanism",
+    "slots",
+    "fallback"
+  ],
+  "type": "object"
+}

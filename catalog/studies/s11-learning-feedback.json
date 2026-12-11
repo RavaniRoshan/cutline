@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s11-learning-feedback",
+  "product": "Loop",
+  "summary": "Turn a wrong answer into a worked explanation the learner can revisit.",
+  "headline": "A wrong answer that teaches.",
+  "audience": [
+    "learners",
+    "teachers"
+  ],
+  "visitor_doubt": "Will I understand why my answer was wrong?",
+  "before": "Answer marked wrong",
+  "after": "Worked step revealed",
+  "purpose": "transform",
+  "disclosure": "Illustrative practice question authored for this study.",
+  "primary_action": {
+    "label": "Try the worked example",
+    "href": "#solution"
+  },
+  "desired_feeling": [
+    "curious",
+    "calm"
+  ],
+  "avoid": [
+    "punitive red screen",
+    "autoplay steps"
+  ],
+  "candidates": [
+    {
+      "id": "c-story-worked",
+      "direction_id": "story",
+      "treatment_id": "anchored-edit",
+      "label": "Worked solution anchored to the question",
+      "rationale": "The explanation replaces the wrong answer in place while the question stays visible.",
+      "reject_when": "The feedback depends on a live grade."
+    },
+    {
+      "id": "c-atelier-paired",
+      "direction_id": "atelier",
+      "treatment_id": "split-reveal",
+      "label": "Question and solution paired",
+      "rationale": "The wrong answer and the corrected step sit side by side for comparison.",
+      "reject_when": "The solution text is longer than one screen."
+    }
+  ],
+  "captions": [
+    "The explanation names the step that was missed.",
+    "The learner can return to the question without losing the solution."
+  ],
+  "rejected_pattern": "A score animation that never explains the mistake.",
+  "fixture": {
+    "question": "A tap leaks 3 litres in 15 minutes. How much in one hour?",
+    "wrong_answer": "9 litres",
+    "correct_answer": "12 litres",
+    "worked_steps": [
+      "Find the rate: 3 litres \u00f7 15 minutes",
+      "Multiply by 60 minutes",
+      "3 \u00d7 4 = 12 litres"
+    ]
+  }
+}

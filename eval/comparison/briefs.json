@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "note": "Ten briefs from different categories for the controlled A/B/C page comparison. No results are recorded.",
+  "briefs": [
+    {"id": "cmp-01", "category": "developer tool", "brief": "A CLI that shows which test will fail before a deploy."},
+    {"id": "cmp-02", "category": "consumer app", "brief": "A quiet app for tracking household water use."},
+    {"id": "cmp-03", "category": "creative studio", "brief": "A two-person type studio with three projects."},
+    {"id": "cmp-04", "category": "education", "brief": "A short course that teaches spreadsheet formulas."},
+    {"id": "cmp-05", "category": "professional service", "brief": "A local bookbinder offering repairs."},
+    {"id": "cmp-06", "category": "publication", "brief": "An independent essay series about city trees."},
+    {"id": "cmp-07", "category": "e-commerce", "brief": "Hand-thrown ceramic cups with a small batch."},
+    {"id": "cmp-08", "category": "B2B SaaS", "brief": "An audit tool for access permissions."},
+    {"id": "cmp-09", "category": "event", "brief": "A one-day community repair fair with registration."},
+    {"id": "cmp-10", "category": "finance tool", "brief": "A transparent loan payment calculator."}
+  ]
+}

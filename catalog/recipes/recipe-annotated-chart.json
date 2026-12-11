@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-annotated-chart",
+  "purpose": "static",
+  "treatment": "annotated-chart",
+  "name": "Annotated chart",
+  "mechanism": "A chart keeps labels, units and source visible, with one annotation tied to a mark.",
+  "slots": [
+    "values",
+    "unit",
+    "source",
+    "annotation"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Render an equivalent table with units and source.",
+  "cost": "low",
+  "incompatible_with": [
+    "type-index"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

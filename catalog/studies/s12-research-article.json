@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s12-research-article",
+  "product": "Tideline Review",
+  "summary": "Annotate a chart so its labels, units and source are never hidden.",
+  "headline": "Where the water goes.",
+  "audience": [
+    "readers",
+    "editors"
+  ],
+  "visitor_doubt": "What does this chart include, and where did the numbers come from?",
+  "before": "Chart without units",
+  "after": "Source and units labelled",
+  "purpose": "static",
+  "disclosure": "Illustrative dataset authored for this study. Not a water audit.",
+  "primary_action": {
+    "label": "Read the notes",
+    "href": "#notes"
+  },
+  "desired_feeling": [
+    "contemplative",
+    "dependable"
+  ],
+  "avoid": [
+    "unlabelled axes",
+    "invented citations"
+  ],
+  "candidates": [
+    {
+      "id": "c-plate-chart",
+      "direction_id": "plate",
+      "treatment_id": "annotated-chart",
+      "label": "Annotated editorial chart",
+      "rationale": "Bars, units and the source label appear as one readable figure.",
+      "reject_when": "There is no real or clearly illustrative dataset."
+    },
+    {
+      "id": "c-atelier-type",
+      "direction_id": "atelier",
+      "treatment_id": "type-index",
+      "label": "Editorial table",
+      "rationale": "A type-led table offers the same values with no reliance on bar length.",
+      "reject_when": "The story is primarily spatial or image-led."
+    }
+  ],
+  "captions": [
+    "Every bar has a visible label and a common unit.",
+    "The source line and illustrative scope remain in the figure."
+  ],
+  "rejected_pattern": "A chart with floating percentages and no denominator.",
+  "fixture": {
+    "unit": "litres per household per day",
+    "source": "Illustrative household water audit (authored)",
+    "values": [
+      {
+        "label": "Showers",
+        "value": 38
+      },
+      {
+        "label": "Laundry",
+        "value": 22
+      },
+      {
+        "label": "Outdoor",
+        "value": 17
+      },
+      {
+        "label": "Kitchen",
+        "value": 9
+      }
+    ],
+    "total": 86
+  }
+}

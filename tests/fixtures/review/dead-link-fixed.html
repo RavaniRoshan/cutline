@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A working link</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf9f5; color: #1d1d1b; font: 16px/1.6 Arial, sans-serif; }
+a { color: #1a4d8f; }
+:focus-visible { outline: 3px solid #1a4d8f; outline-offset: 3px; }
+header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px 24px; }
+header { display: flex; gap: 18px; align-items: center; border-bottom: 1px solid #d8d3c7; }
+header a { min-height: 44px; display: inline-flex; align-items: center; }
+main { padding-bottom: 40px; }
+h1 { font: 400 clamp(2rem, 5vw, 3.2rem)/1.05 Georgia, serif; letter-spacing: -.03em; }
+.primary-action { display: inline-flex; align-items: center; min-height: 44px; padding: 9px 14px; background: #1a4d8f; color: #fff; text-decoration: none; border-radius: 5px; font-weight: 700; }
+.primary-action:focus-visible { outline-color: #0c2d57; }
+.card { border: 1px solid #d8d3c7; padding: 14px; margin: 16px 0; background: #fff; }
+.muted { color: #5a5851; }
+.disclosure { font-size: 12px; color: #5a5851; }
+button, .tab { min-height: 44px; }
+.tabs { display: flex; gap: 6px; margin: 12px 0; }
+.tab { padding: 8px 14px; border: 1px solid #8a857a; background: #fff; }
+.tab[aria-selected="true"] { background: #1a4d8f; color: #fff; }
+svg { max-width: 100%; height: auto; display: block; }
+</style>
+
+</head>
+<body>
+<a class="skip-link" href="#main" style="position:absolute;left:8px;top:-60px">Skip to content</a>
+<header>
+  <a href="#hero">Cutline fixture</a>
+  <a href="#example">Example</a>
+  <a href="#notes">Notes</a>
+</header>
+<main id="main">
+  <h1>A working link</h1>
+  <p>This is an authored review fixture. It contains no real customer, metric or repository. The page exists to seed one browser-observable defect and its repair.</p>
+  <section id="hero">
+    
+    <h2>Links</h2>
+    
+<svg viewBox="0 0 560 340" width="560" height="340" role="img" aria-labelledby="hero-title">
+  <title id="hero-title">A request route stops at a fixed boundary.</title>
+  <rect width="560" height="340" fill="#f0eee8"></rect>
+  <g data-cutline-id="boundary"><line x1="443" y1="20" x2="443" y2="320" stroke="#1d1d1b" stroke-width="2"></line></g>
+  <g data-cutline-id="trace"><path data-cutline-path d="M20 160 C180 160 260 160 443 160" fill="none" stroke="#1a4d8f" stroke-width="3"></path></g>
+  <g data-cutline-id="stop" opacity="1"><circle cx="443" cy="160" r="8" fill="#b23b22"></circle></g>
+  <g data-cutline-id="outcome"><text x="20" y="300" font-family="Arial" font-size="16" fill="#1d1d1b">Budget reached</text></g>
+</svg>
+    <p><a href="#notes">Read the notes</a></p>
+    <p><a class="primary-action" data-cutline-id="primary-action" href="#example">Read the example</a></p>
+    
+  </section>
+  <section id="example" class="card">
+    <h2>The example</h2>
+    <p class="muted">A second readable block gives the page enough content to review without JavaScript.</p>
+    <p class="disclosure">Illustrative example.</p>
+  </section>
+  <section id="notes">
+    <h2>Notes</h2>
+    <p>The outcome label and the primary action remain in the initial HTML.</p>
+  </section>
+</main>
+<footer><p class="muted">Authored fixture · Apache-2.0</p></footer>
+<script></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-boundary-trace",
+  "purpose": "limit",
+  "treatment": "boundary-trace",
+  "name": "Boundary trace",
+  "mechanism": "Paths advance toward one fixed boundary and stop. The stop brightens.",
+  "slots": [
+    "request-route",
+    "boundary",
+    "outcome-label"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Render the labeled final trace without movement.",
+  "cost": "low",
+  "incompatible_with": [
+    "instrument-scale"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

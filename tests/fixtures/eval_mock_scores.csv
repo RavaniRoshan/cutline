@@ -1,0 +1,6 @@
+query_id,reviewer,label,judgment,rationale,constraint_violation
+01,r1,A,relevant,A fixed boundary explains the stop,no
+01,r1,B,partial,Useful pacing but no evidence,no
+01,r1,C,irrelevant,Unrelated aesthetic,yes
+01,r2,A,relevant,The boundary is clear,no
+02,r1,A,irrelevant,Misses the mobile-first ask,no

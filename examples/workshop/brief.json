@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "workshop-example",
+  "revision": 1,
+  "product": "Bracket & Grain",
+  "summary": "Explain a local workshop process and how to start a conversation.",
+  "audience": [
+    "homeowners",
+    "local customers"
+  ],
+  "visitor_doubt": "What happens after I ask for a shelf?",
+  "primary_action": {
+    "label": "See how a shelf is made",
+    "href": "#process"
+  },
+  "headline": "Measured, made and fitted locally.",
+  "desired_feeling": [
+    "intimate",
+    "crafted"
+  ],
+  "avoid": [
+    "fake dashboard",
+    "invented reviews"
+  ],
+  "story": {
+    "purpose": "static",
+    "before": "Inspection notes",
+    "after": "Fitted shelf",
+    "evidence_kind": "illustrative",
+    "disclosure": "Illustrative workshop process. No scheduling request is sent.",
+    "extensions": {}
+  },
+  "evidence_claims": [],
+  "assets": [],
+  "brand_locks": {},
+  "constraints": {
+    "language": "en",
+    "motion": "auto",
+    "existing_stack": "html",
+    "remote_research": false,
+    "max_extra_js_kib": 40,
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "extensions": {}
+  },
+  "assumptions": [
+    "Authored study fixture. Not evidence about a real product."
+  ],
+  "extensions": {}
+}

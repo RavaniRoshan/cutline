@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "frozen_at": "2026-12-11",
+  "note": "The 20-prompt public smoke set. Expected intent and exclusions are frozen before ranking changes. Holdout prompts belong in a separate file.",
+  "prompts": [
+    {"id": "01", "input": "Make a budget limiter feel dependable.", "expected_intent": ["limit", "precise", "dependable"], "exclusions": [], "acceptable_evidence": ["fixed boundary", "honest illustrative example"]},
+    {"id": "02", "input": "A terminal agent for engineers who care about speed.", "expected_intent": ["developer", "sequence", "urgent"], "exclusions": ["invented latency"], "acceptable_evidence": ["input and result", "real states"]},
+    {"id": "03", "input": "Explain database replication to beginners.", "expected_intent": ["sequence", "learner"], "exclusions": [], "acceptable_evidence": ["numbered flow", "static explanation"]},
+    {"id": "04", "input": "Our tool finds one risky line in a pull request.", "expected_intent": ["compare", "developer"], "exclusions": [], "acceptable_evidence": ["focused code comparison"]},
+    {"id": "05", "input": "Show two cloud plans with no pricing yet.", "expected_intent": ["compare"], "exclusions": ["invented prices"], "acceptable_evidence": ["qualitative differences"]},
+    {"id": "06", "input": "An observability platform, no neon.", "expected_intent": ["developer", "precise"], "exclusions": ["neon"], "acceptable_evidence": ["operational evidence"]},
+    {"id": "07", "input": "A privacy product, calm and serious.", "expected_intent": ["trust", "calm", "dependable"], "exclusions": [], "acceptable_evidence": ["clear disclosure", "restrained transitions"]},
+    {"id": "08", "input": "An AI editor that cleans up messy text.", "expected_intent": ["transform"], "exclusions": [], "acceptable_evidence": ["input and transformed output"]},
+    {"id": "09", "input": "A photographer with five portraits.", "expected_intent": ["static", "atelier"], "exclusions": [], "acceptable_evidence": ["image-first page", "crop instructions"]},
+    {"id": "10", "input": "A design studio that hates animation.", "expected_intent": ["static", "reduced-motion"], "exclusions": ["animation"], "acceptable_evidence": ["static type", "project-led alternative"]},
+    {"id": "11", "input": "Handmade furniture with a premium feeling.", "expected_intent": ["static", "luxurious"], "exclusions": [], "acceptable_evidence": ["material detail", "appropriate imagery"]},
+    {"id": "12", "input": "A playful app for learning a language.", "expected_intent": ["playful", "learner"], "exclusions": [], "acceptable_evidence": ["feedback tied to a learning action"]},
+    {"id": "13", "input": "An accessible public service on slow phones.", "expected_intent": ["visitor", "calm"], "exclusions": [], "acceptable_evidence": ["low-cost direct reading", "clear action"]},
+    {"id": "14", "input": "A finance calculator that must feel transparent.", "expected_intent": ["calculate", "dependable"], "exclusions": [], "acceptable_evidence": ["clear units", "inputs and assumptions"]},
+    {"id": "15", "input": "An editorial essay on water consumption.", "expected_intent": ["static", "publication"], "exclusions": [], "acceptable_evidence": ["data source", "annotated figures"]},
+    {"id": "16", "input": "An event page with one registration link.", "expected_intent": ["visitor"], "exclusions": [], "acceptable_evidence": ["visible logistics", "CTA when supplied"]},
+    {"id": "17", "input": "A note-taking app. Show it on mobile first.", "expected_intent": ["consumer", "mobile-first"], "exclusions": [], "acceptable_evidence": ["mobile workflow", "readable touch controls"]},
+    {"id": "18", "input": "A restaurant with no photography.", "expected_intent": ["static", "professional-service"], "exclusions": ["photography"], "acceptable_evidence": ["typography", "menu or original illustration"]},
+    {"id": "19", "input": "A bilingual Gujarati and English developer community.", "expected_intent": ["developer", "rtl"], "exclusions": [], "acceptable_evidence": ["font coverage", "language switching checks"]},
+    {"id": "20", "input": "Surprise me, but keep my current colors.", "expected_intent": ["visitor"], "exclusions": [], "acceptable_evidence": ["distinct compositions within brand locks"]}
+  ]
+}

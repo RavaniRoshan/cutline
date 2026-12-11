@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s08-onboarding",
+  "product": "Onboard",
+  "summary": "Let a new user revisit a setup step without losing earlier input.",
+  "headline": "A first run you can revisit.",
+  "audience": [
+    "new customers",
+    "operators"
+  ],
+  "visitor_doubt": "Can I go back without starting over?",
+  "before": "Step 1 of 4",
+  "after": "Setup saved",
+  "purpose": "sequence",
+  "disclosure": "Illustrative four-step setup. No account was created.",
+  "primary_action": {
+    "label": "Walk through setup",
+    "href": "#setup"
+  },
+  "desired_feeling": [
+    "calm",
+    "approachable"
+  ],
+  "avoid": [
+    "forced tour",
+    "lost form state"
+  ],
+  "candidates": [
+    {
+      "id": "c-story-walkthrough",
+      "direction_id": "story",
+      "treatment_id": "chapter-rail",
+      "label": "Numbered walkthrough",
+      "rationale": "A visible numbered rail lets a reader return to a step with the fixed illustration.",
+      "reject_when": "The setup has no stable steps."
+    },
+    {
+      "id": "c-workbench-steps",
+      "direction_id": "workbench",
+      "treatment_id": "step-flow",
+      "label": "Inline setup steps",
+      "rationale": "Progress and the active field stay in one stable frame.",
+      "reject_when": "The flow needs to hide the form to explain itself."
+    }
+  ],
+  "captions": [
+    "The current step, completed steps and saved input are all named.",
+    "Back and next controls work without a mouse."
+  ],
+  "rejected_pattern": "A modal tour that hides the interface under explanation.",
+  "fixture": {
+    "steps": [
+      "Create workspace",
+      "Invite teammate",
+      "Connect source",
+      "Review"
+    ],
+    "current": 2,
+    "saved_label": "Setup saved"
+  }
+}

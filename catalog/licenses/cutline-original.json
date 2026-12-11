@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "id": "cutline-original-apache-2",
+  "name": "Apache License 2.0",
+  "spdx": "Apache-2.0",
+  "url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "permits": [
+    "inspect",
+    "cache",
+    "display",
+    "redistribute",
+    "derive"
+  ],
+  "attribution": "Cutline examples",
+  "notes": "Original Cutline implementation, geometry and writing. External sites and assets keep their own terms.",
+  "applies_to": [
+    "cutline-original",
+    "ref-s01-request-budget-v1",
+    "ref-s02-storage-capacity-v1",
+    "ref-s03-code-review-v1",
+    "ref-s04-plan-options-v1",
+    "ref-s05-plaintext-edit-v1",
+    "ref-s06-data-cleanup-v1",
+    "ref-s07-build-pipeline-v1",
+    "ref-s08-onboarding-v1",
+    "ref-s09-studio-work-v1",
+    "ref-s10-local-workshop-v1",
+    "ref-s11-learning-feedback-v1",
+    "ref-s12-research-article-v1"
+  ]
+}

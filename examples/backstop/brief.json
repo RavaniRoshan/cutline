@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "project_id": "backstop-example",
+  "revision": 1,
+  "product": "Backstop",
+  "summary": "Set an AI spending cap and explain when requests stop.",
+  "audience": [
+    "backend engineers",
+    "platform teams"
+  ],
+  "visitor_doubt": "Will another request cross the budget boundary?",
+  "primary_action": {
+    "label": "Read the example",
+    "href": "#example"
+  },
+  "headline": "Put a ceiling on AI spend.",
+  "desired_feeling": [
+    "precise",
+    "dependable"
+  ],
+  "avoid": [
+    "hype",
+    "ambient movement"
+  ],
+  "story": {
+    "purpose": "limit",
+    "before": "Agent requests",
+    "after": "Budget reached",
+    "evidence_kind": "illustrative",
+    "disclosure": "Illustrative request sequence"
+  },
+  "assets": [],
+  "brand_locks": {},
+  "constraints": {
+    "language": "en",
+    "motion": "auto",
+    "existing_stack": "html",
+    "remote_research": false,
+    "max_extra_js_kib": 40
+  },
+  "assumptions": [
+    "Use the inline example as the primary destination."
+  ]
+}

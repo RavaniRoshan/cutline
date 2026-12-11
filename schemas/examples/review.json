@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "job_id": "job-example-123456",
+  "project_id": "backstop-example",
+  "revision": 1,
+  "build_digest": "example-build-digest",
+  "plan_digest": "318089300972c2622bf6cb098a563467724073427f777aa62a7016d04a55da7b",
+  "context": {
+    "browser": "Chromium",
+    "browser_version": "example",
+    "device_scale": 1.0,
+    "color_scheme": "light",
+    "locale": "en-US",
+    "motion": "no-preference",
+    "viewports": [
+      390
+    ],
+    "route": "/"
+  },
+  "generated_at": "2026-12-11T00:00:00Z",
+  "status": "partial",
+  "findings": [
+    {
+      "rule": "LAYOUT.OVERFLOW",
+      "status": "pass",
+      "severity": "info",
+      "scope": {},
+      "target": null,
+      "expected": "No root overflow",
+      "observed": "0 px",
+      "units": null,
+      "basis": "observed_dom",
+      "evidence": [],
+      "fix": null,
+      "retest": null,
+      "note": null
+    }
+  ],
+  "subjective": [],
+  "notes": []
+}

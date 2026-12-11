@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s02-storage-capacity-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s02-storage-capacity",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "hero",
+  "audience": [
+    "platform engineers",
+    "operations leads"
+  ],
+  "question": "How much capacity remains after the planned upload?",
+  "purpose": [
+    "limit"
+  ],
+  "composition": [
+    "split",
+    "annotated-object"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "plate",
+    "svg"
+  ],
+  "type": [
+    "Georgia, \"Times New Roman\", serif",
+    "\"Courier New\", Courier, monospace"
+  ],
+  "feeling": [
+    "calm",
+    "precise"
+  ],
+  "mechanism": "A marked scale keeps the consumed and remaining portions legible without motion.",
+  "lesson": "Consumed and planned capacity are separate labeled regions.",
+  "avoid_when": "A pie chart without labels or units.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "Headline first, explanation and action second, then the full-width annotated drawing. The caption remains below the evidence.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Capacity reserved becomes Remaining space marked. Consumed and planned capacity are separate labeled regions.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the instrument-scale idea only when the story has this shape: Show how much object storage remains before a planned upload.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s02-storage-capacity",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "calm",
+      "curious"
+    ]
+  }
+}

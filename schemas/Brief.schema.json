@@ -1,0 +1,447 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brief",
+  "$defs": {
+    "AssetRef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "image",
+            "svg",
+            "video",
+            "font",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 512,
+          "title": "Path",
+          "type": "string"
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "width": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Width"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 100000,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Height"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "rights": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rights"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "path"
+      ],
+      "title": "AssetRef",
+      "type": "object"
+    },
+    "BriefConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "default": "en",
+          "maxLength": 35,
+          "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+          "title": "Language",
+          "type": "string"
+        },
+        "motion": {
+          "default": "auto",
+          "enum": [
+            "auto",
+            "static",
+            "reduced"
+          ],
+          "title": "Motion",
+          "type": "string"
+        },
+        "existing_stack": {
+          "default": "html",
+          "maxLength": 80,
+          "title": "Existing Stack",
+          "type": "string"
+        },
+        "remote_research": {
+          "default": false,
+          "title": "Remote Research",
+          "type": "boolean"
+        },
+        "max_extra_js_kib": {
+          "default": 40,
+          "maximum": 2048,
+          "minimum": 0,
+          "title": "Max Extra Js Kib",
+          "type": "integer"
+        },
+        "viewports": {
+          "items": {
+            "maximum": 4320,
+            "minimum": 240,
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "title": "Viewports",
+          "type": "array"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "title": "BriefConstraints",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 500,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "source_kind": {
+          "$ref": "#/$defs/EvidenceKind"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "text",
+        "source_kind"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "EvidenceKind": {
+      "enum": [
+        "user",
+        "repo",
+        "measured",
+        "illustrative",
+        "unknown"
+      ],
+      "title": "EvidenceKind",
+      "type": "string"
+    },
+    "PrimaryAction": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "href": {
+          "maxLength": 2048,
+          "minLength": 1,
+          "title": "Href",
+          "type": "string"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "label",
+        "href"
+      ],
+      "title": "PrimaryAction",
+      "type": "object"
+    },
+    "Purpose": {
+      "enum": [
+        "limit",
+        "compare",
+        "transform",
+        "sequence",
+        "static"
+      ],
+      "title": "Purpose",
+      "type": "string"
+    },
+    "Story": {
+      "additionalProperties": false,
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/Purpose"
+        },
+        "before": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Before",
+          "type": "string"
+        },
+        "after": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "After",
+          "type": "string"
+        },
+        "evidence_kind": {
+          "$ref": "#/$defs/EvidenceKind",
+          "default": "illustrative"
+        },
+        "disclosure": {
+          "anyOf": [
+            {
+              "maxLength": 240,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Disclosure"
+        },
+        "extensions": {
+          "additionalProperties": true,
+          "title": "Extensions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "purpose",
+        "before",
+        "after"
+      ],
+      "title": "Story",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "maxLength": 64,
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "revision": {
+      "default": 1,
+      "maximum": 1000000,
+      "minimum": 1,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "product": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Product",
+      "type": "string"
+    },
+    "summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Summary",
+      "type": "string"
+    },
+    "audience": {
+      "items": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Audience",
+      "type": "array"
+    },
+    "visitor_doubt": {
+      "maxLength": 300,
+      "minLength": 1,
+      "title": "Visitor Doubt",
+      "type": "string"
+    },
+    "primary_action": {
+      "$ref": "#/$defs/PrimaryAction"
+    },
+    "headline": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Headline",
+      "type": "string"
+    },
+    "desired_feeling": {
+      "items": {
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "title": "Desired Feeling",
+      "type": "array"
+    },
+    "avoid": {
+      "items": {
+        "maxLength": 80,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Avoid",
+      "type": "array"
+    },
+    "story": {
+      "$ref": "#/$defs/Story"
+    },
+    "evidence_claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "maxItems": 40,
+      "title": "Evidence Claims",
+      "type": "array"
+    },
+    "assets": {
+      "items": {
+        "$ref": "#/$defs/AssetRef"
+      },
+      "maxItems": 20,
+      "title": "Assets",
+      "type": "array"
+    },
+    "brand_locks": {
+      "additionalProperties": {
+        "maxLength": 200,
+        "type": "string"
+      },
+      "title": "Brand Locks",
+      "type": "object"
+    },
+    "constraints": {
+      "$ref": "#/$defs/BriefConstraints"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 300,
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 20,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "extensions": {
+      "additionalProperties": true,
+      "title": "Extensions",
+      "type": "object"
+    }
+  },
+  "required": [
+    "project_id",
+    "product",
+    "summary",
+    "audience",
+    "visitor_doubt",
+    "primary_action",
+    "headline",
+    "desired_feeling",
+    "story"
+  ],
+  "type": "object"
+}

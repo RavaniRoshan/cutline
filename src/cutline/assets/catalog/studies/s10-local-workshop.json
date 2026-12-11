@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s10-local-workshop",
+  "product": "Bracket & Grain",
+  "summary": "Explain a local workshop process and how to start a conversation.",
+  "headline": "Measured, made and fitted locally.",
+  "audience": [
+    "homeowners",
+    "local customers"
+  ],
+  "visitor_doubt": "What happens after I ask for a shelf?",
+  "before": "Inspection notes",
+  "after": "Fitted shelf",
+  "purpose": "static",
+  "disclosure": "Illustrative workshop process. No scheduling request is sent.",
+  "primary_action": {
+    "label": "See how a shelf is made",
+    "href": "#process"
+  },
+  "desired_feeling": [
+    "intimate",
+    "crafted"
+  ],
+  "avoid": [
+    "fake dashboard",
+    "invented reviews"
+  ],
+  "candidates": [
+    {
+      "id": "c-story-process",
+      "direction_id": "story",
+      "treatment_id": "image-led",
+      "label": "Process illustration",
+      "rationale": "A workshop object carries the explanation and a static step list names the process.",
+      "reject_when": "There is no honest photograph or original illustration."
+    },
+    {
+      "id": "c-plate-service-index",
+      "direction_id": "plate",
+      "treatment_id": "type-index",
+      "label": "Service index",
+      "rationale": "A type-led index explains the service when no photography is available.",
+      "reject_when": "The service needs a price comparison or live booking."
+    }
+  ],
+  "captions": [
+    "The step list and contact route remain visible without motion.",
+    "No review, rating or availability claim is invented."
+  ],
+  "rejected_pattern": "A simulated booking dashboard with invented slots.",
+  "fixture": {
+    "service": "Fitted oak shelf",
+    "process": [
+      "Measure the wall",
+      "Agree the drawing",
+      "Make the shelf",
+      "Fit it locally"
+    ],
+    "contact": "/contact"
+  }
+}

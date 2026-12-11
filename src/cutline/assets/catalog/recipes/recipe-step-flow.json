@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-step-flow",
+  "purpose": "sequence",
+  "treatment": "step-flow",
+  "name": "Step flow",
+  "mechanism": "A token traverses ordered stages. A failure blocks every later stage.",
+  "slots": [
+    "steps",
+    "token",
+    "statuses"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "List every stage and its status as text.",
+  "cost": "low",
+  "incompatible_with": [
+    "chapter-rail"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

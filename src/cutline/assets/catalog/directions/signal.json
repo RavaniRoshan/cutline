@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "signal",
+  "name": "Precise",
+  "feeling": "Dependable, exact and quietly technical.",
+  "intent": "Make the stopping point obvious.",
+  "uses": "A hard limit, a state transition with a measurable end, or a technical result that should look controlled rather than dramatic.",
+  "avoid": "Do not use for a portfolio where the work itself should lead. Do not animate typing or add ambient particles that compete with a single exact instant.",
+  "composition_desktop": "A 46/54 split. Copy occupies columns 1\u20135 and one ruled diagram occupies columns 6\u201312. Labels align to a shared baseline.",
+  "composition_mobile": "Headline, one short explanation, the primary action, then a full-width diagram with four routes. The action is reachable before the motion begins.",
+  "interaction": "Hover or focus highlights one route for 120 ms. On touch, tap toggles it. The boundary never moves and no request ever crosses it.",
+  "incompatibilities": [
+    "A hero with no meaningful state change",
+    "Photography-led storytelling with no diagram slot",
+    "A playful stack or paper metaphor"
+  ],
+  "colors": {
+    "surface": "#101414",
+    "raised_surface": "#171D1B",
+    "body": "#EDF3EE",
+    "muted": "#9AA8A0",
+    "link": "#C1FC77",
+    "focus": "#C1FC77",
+    "border": "#34403A",
+    "action": "#C1FC77",
+    "on_action": "#101414",
+    "error": "#FF9C9C",
+    "success": "#8EE6B0",
+    "explanatory_accent": "#C1FC77"
+  },
+  "typography": {
+    "display": {
+      "font_family": "Arial, Helvetica, sans-serif",
+      "font_size": "clamp(2.4rem, 1.2rem + 3.4vw, 4.4rem)",
+      "font_weight": 700,
+      "line_height": "0.98",
+      "letter_spacing": "-0.055em"
+    },
+    "body": {
+      "font_family": "Arial, Helvetica, sans-serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.6",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.75rem",
+      "font_weight": 400,
+      "line_height": "1.4",
+      "letter_spacing": "0.09em"
+    },
+    "mono": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.5",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "6px",
+    "surface": "10px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 32,
+    "gutter_desktop": 56,
+    "section": 96
+  },
+  "motion_speed": 1.0,
+  "tags": [
+    "api",
+    "budget",
+    "cap",
+    "cost",
+    "developer",
+    "technical",
+    "ai",
+    "infrastructure",
+    "observability",
+    "security",
+    "precise",
+    "control",
+    "calm",
+    "reliable",
+    "dark",
+    "terminal",
+    "b2b",
+    "saas",
+    "software",
+    "limit",
+    "dependable"
+  ],
+  "fallback": "Render the labeled settled trace without animation. All routes are visible and the boundary is marked.",
+  "example_study_id": "s01-request-budget"
+}

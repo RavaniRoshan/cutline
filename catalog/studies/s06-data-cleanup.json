@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s06-data-cleanup",
+  "product": "Tidy",
+  "summary": "Correct inconsistent dates while keeping the row count visible.",
+  "headline": "Fix rows, keep the count.",
+  "audience": [
+    "data analysts",
+    "operators"
+  ],
+  "visitor_doubt": "Did the cleanup change the number of rows?",
+  "before": "47 rows \u2022 6 inconsistent dates",
+  "after": "47 rows \u2022 0 inconsistent dates",
+  "purpose": "transform",
+  "disclosure": "Illustrative table of 47 authored rows; six date corrections.",
+  "primary_action": {
+    "label": "Inspect the cleanup",
+    "href": "#cleanup"
+  },
+  "desired_feeling": [
+    "dependable",
+    "precise"
+  ],
+  "avoid": [
+    "silent row deletion",
+    "spinner as evidence"
+  ],
+  "candidates": [
+    {
+      "id": "c-workbench-cleanup",
+      "direction_id": "workbench",
+      "treatment_id": "split-reveal",
+      "label": "Row correction specimen",
+      "rationale": "The before/after specimen exposes the changed cells and the unchanged count.",
+      "reject_when": "The dataset is too large to sample honestly."
+    },
+    {
+      "id": "c-story-cleanup",
+      "direction_id": "story",
+      "treatment_id": "anchored-edit",
+      "label": "Correction with a count rail",
+      "rationale": "One corrected row is shown while the total count remains anchored.",
+      "reject_when": "No row count can be verified."
+    }
+  ],
+  "captions": [
+    "Six cells changed; the row count stayed at 47.",
+    "The specimen is labeled illustrative, with no performance claim."
+  ],
+  "rejected_pattern": "A progress ring that reports happiness instead of rows.",
+  "fixture": {
+    "rows": 47,
+    "changed_cells": 6,
+    "before_example": [
+      "2024-13-02",
+      "Avery",
+      "open"
+    ],
+    "after_example": [
+      "2024-02-13",
+      "Avery",
+      "open"
+    ],
+    "unit": "rows"
+  }
+}

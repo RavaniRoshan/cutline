@@ -1,0 +1,19 @@
+{
+  "run_id": "",
+  "brief_id": "cmp-01",
+  "condition": "A",
+  "model": "",
+  "agent_version": "",
+  "settings": {},
+  "prompt": "",
+  "tool_calls": [],
+  "elapsed_seconds": null,
+  "reported_cost": null,
+  "output_dir": "",
+  "failed": false,
+  "recordings": [],
+  "stills": [],
+  "reviewer_ratings": [],
+  "creator_notes": "",
+  "recorded_at": ""
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s05-plaintext-edit",
+  "product": "Plaintext",
+  "summary": "Rewrite a wordy sentence without losing its meaning or anchor.",
+  "headline": "Clean the sentence without losing it.",
+  "audience": [
+    "writers",
+    "editors"
+  ],
+  "visitor_doubt": "Which words changed, and which stayed?",
+  "before": "Our team is currently in the process of preparing the guide.",
+  "after": "Our team is rewriting the guide.",
+  "purpose": "transform",
+  "disclosure": "Illustrative copy edit written for this study.",
+  "primary_action": {
+    "label": "See the edit",
+    "href": "#edit"
+  },
+  "desired_feeling": [
+    "calm",
+    "precise"
+  ],
+  "avoid": [
+    "typing animation over the text",
+    "synonym confetti"
+  ],
+  "candidates": [
+    {
+      "id": "c-story-anchored",
+      "direction_id": "story",
+      "treatment_id": "anchored-edit",
+      "label": "Anchored in-place edit",
+      "rationale": "Unchanged words remain in place while the edit is marked and explained.",
+      "reject_when": "The edit replaces the whole document."
+    },
+    {
+      "id": "c-workbench-split",
+      "direction_id": "workbench",
+      "treatment_id": "split-reveal",
+      "label": "Source and result side by side",
+      "rationale": "An editor can compare the two versions without losing the original.",
+      "reject_when": "The text is too long to compare without scrolling."
+    }
+  ],
+  "captions": [
+    "The unchanged words stay recognizable in both versions.",
+    "The affected phrase is named in text, not only by color."
+  ],
+  "rejected_pattern": "A typing animation that briefly makes the original unreadable.",
+  "fixture": {
+    "source": "Our team is currently in the process of preparing the guide.",
+    "result": "Our team is rewriting the guide.",
+    "changed": "\"in the process of preparing\" \u2192 \"rewriting\"",
+    "note": "Drops six words; keeps the subject and object."
+  }
+}

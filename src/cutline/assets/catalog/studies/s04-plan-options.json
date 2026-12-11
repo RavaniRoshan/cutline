@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s04-plan-options",
+  "product": "Ledgerly",
+  "summary": "Compare two monthly plans using the same units and exclusions.",
+  "headline": "Same units. No surprise column.",
+  "audience": [
+    "buyers",
+    "finance leads"
+  ],
+  "visitor_doubt": "What changes between the two monthly plans?",
+  "before": "Metered overage",
+  "after": "Capped overage",
+  "purpose": "compare",
+  "disclosure": "Illustrative plan structure. No price is shown or implied.",
+  "primary_action": {
+    "label": "Compare the plans",
+    "href": "#compare"
+  },
+  "desired_feeling": [
+    "trustworthy",
+    "clear"
+  ],
+  "avoid": [
+    "invented prices",
+    "disabled checkout"
+  ],
+  "candidates": [
+    {
+      "id": "c-press-table",
+      "direction_id": "press",
+      "treatment_id": "aligned-diff",
+      "label": "Aligned plan table",
+      "rationale": "The same rows and units line up, so the overage rule is impossible to miss.",
+      "reject_when": "The comparison needs long legal conditions."
+    },
+    {
+      "id": "c-workbench-columns",
+      "direction_id": "workbench",
+      "treatment_id": "paired-columns",
+      "label": "Paired plan detail",
+      "rationale": "A shared detail view keeps one change in focus at a time.",
+      "reject_when": "The buyer wants to scan every row at once."
+    }
+  ],
+  "captions": [
+    "Both plans use seats, usage and support as their only rows.",
+    "No amount is inferred from the missing price sheet."
+  ],
+  "rejected_pattern": "A toggle that swaps prices but leaves the billing period hidden.",
+  "fixture": {
+    "columns": [
+      "Metered overage",
+      "Capped overage"
+    ],
+    "rows": [
+      {
+        "label": "Seats",
+        "values": [
+          "1 seat",
+          "1 seat"
+        ]
+      },
+      {
+        "label": "Usage unit",
+        "values": [
+          "1 unit = 1 request",
+          "1 unit = 1 request"
+        ]
+      },
+      {
+        "label": "Overage",
+        "values": [
+          "Billed monthly",
+          "Blocked at cap"
+        ]
+      },
+      {
+        "label": "Support",
+        "values": [
+          "Email",
+          "Email"
+        ]
+      }
+    ],
+    "unit": "monthly"
+  }
+}

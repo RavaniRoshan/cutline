@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-11T19:32:01+00:00",
+  "machine": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "browser": "Chromium headless (Playwright cache)"
+  },
+  "search": {
+    "records": 10000,
+    "queries": 100,
+    "index_build_s": 0.634,
+    "synthetic_generation_s": 0.391,
+    "p50_ms": 47.47,
+    "p95_ms": 65.5,
+    "max_ms": 70.49,
+    "budget_ms": 200,
+    "pass": true,
+    "fts5": true
+  },
+  "composition": {
+    "runs_ms": [
+      17.74,
+      14.97,
+      15.51
+    ],
+    "median_ms": 15.51,
+    "budget_ms": 1000,
+    "pass": true
+  },
+  "sizes": {
+    "two_study_html_bytes": 121627,
+    "two_study_budget_bytes": 2097152,
+    "pass": true,
+    "page_runtime_gzip_bytes": 2962,
+    "page_runtime_budget_gzip_bytes": 40960,
+    "page_runtime_pass": true
+  },
+  "notes": [
+    "Synthetic records exist only in this process and are excluded from public catalogue counts.",
+    "Timings are single-machine lab data, not universal performance.",
+    "Browser frame timing is measured separately by tests/browser when a Chromium is installed."
+  ]
+}

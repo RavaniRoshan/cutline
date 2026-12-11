@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "id": "hero-limit",
+  "section_id": "hero",
+  "purpose": "limit",
+  "basis": "authored",
+  "trigger": {
+    "kind": "enter",
+    "visible_fraction": 0.35,
+    "once": true,
+    "start": null,
+    "end": null
+  },
+  "clock": "time_ms",
+  "duration_ms": 2000,
+  "tracks": [
+    {
+      "target": "trace",
+      "property": "path_progress",
+      "from": 0.0,
+      "to": 1.0,
+      "start_ms": 180,
+      "duration_ms": 900,
+      "ease": "out_cubic",
+      "focus": "request",
+      "property_unit": "unit"
+    },
+    {
+      "target": "stop",
+      "property": "emphasis",
+      "from": 0.0,
+      "to": 1.0,
+      "start_ms": 1080,
+      "duration_ms": 180,
+      "ease": "linear",
+      "focus": "request",
+      "property_unit": "unit"
+    }
+  ],
+  "persistent": [
+    "headline",
+    "primary-action",
+    "boundary",
+    "outcome-label"
+  ],
+  "reduced": {
+    "mode": "settled",
+    "travel_px": 0,
+    "note": null
+  },
+  "mobile": {
+    "route_count": 4,
+    "travel_scale": 1.0,
+    "note": null
+  },
+  "interruption": "settle_on_exit",
+  "replay": "explicit",
+  "sample_ms": [
+    0,
+    720,
+    1080,
+    1260,
+    2000
+  ],
+  "reason": "A moving route stopping at a fixed boundary explains a hard budget limit.",
+  "description": "Nine request routes advance towards one visible boundary. Nothing crosses it. The stop brightens and the result holds."
+}

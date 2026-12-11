@@ -1,0 +1,889 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "scripts/generate_motion_vectors.py",
+  "tolerance": 0.0001,
+  "track_vectors": [
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 200,
+      "expected": 0.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 280,
+      "expected": 10.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 360,
+      "expected": 20.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 440,
+      "expected": 30.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 520,
+      "expected": 40.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 600,
+      "expected": 50.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 680,
+      "expected": 60.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 760,
+      "expected": 70.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 840,
+      "expected": 80.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 920,
+      "expected": 90.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "linear"
+      },
+      "time_ms": 1000,
+      "expected": 100.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 200,
+      "expected": 0.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 280,
+      "expected": 27.09999999999999
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 360,
+      "expected": 48.79999999999999
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 440,
+      "expected": 65.7
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 520,
+      "expected": 78.4
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 600,
+      "expected": 87.5
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 680,
+      "expected": 93.6
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 760,
+      "expected": 97.3
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 840,
+      "expected": 99.2
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 920,
+      "expected": 99.9
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_cubic"
+      },
+      "time_ms": 1000,
+      "expected": 100.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 200,
+      "expected": 0.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 280,
+      "expected": 2.447174185242323
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 360,
+      "expected": 9.549150281252627
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 440,
+      "expected": 20.610737385376343
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 520,
+      "expected": 34.54915028125263
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 600,
+      "expected": 49.99999999999999
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 680,
+      "expected": 65.45084971874738
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 760,
+      "expected": 79.38926261462365
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 840,
+      "expected": 90.45084971874738
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 920,
+      "expected": 97.55282581475768
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cosine"
+      },
+      "time_ms": 1000,
+      "expected": 100.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 200,
+      "expected": 0.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 280,
+      "expected": 18.999999999999993
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 360,
+      "expected": 35.999999999999986
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 440,
+      "expected": 51.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 520,
+      "expected": 64.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 600,
+      "expected": 75.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 680,
+      "expected": 84.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 760,
+      "expected": 90.99999999999999
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 840,
+      "expected": 96.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 920,
+      "expected": 99.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "out_quad"
+      },
+      "time_ms": 1000,
+      "expected": 100.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 200,
+      "expected": 0.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 280,
+      "expected": 0.4000000000000001
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 360,
+      "expected": 3.2000000000000006
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 440,
+      "expected": 10.8
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 520,
+      "expected": 25.600000000000005
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 600,
+      "expected": 50.0
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 680,
+      "expected": 74.4
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 760,
+      "expected": 89.19999999999999
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 840,
+      "expected": 96.8
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 920,
+      "expected": 99.6
+    },
+    {
+      "track": {
+        "target": "sample",
+        "property": "translate_y",
+        "from": 0,
+        "to": 100,
+        "start_ms": 200,
+        "duration_ms": 800,
+        "ease": "in_out_cubic"
+      },
+      "time_ms": 1000,
+      "expected": 100.0
+    }
+  ],
+  "scene": {
+    "schema_version": "1.0",
+    "id": "vector-scene",
+    "section_id": "hero",
+    "purpose": "limit",
+    "basis": "authored",
+    "trigger": {
+      "kind": "manual",
+      "visible_fraction": null,
+      "once": true,
+      "start": null,
+      "end": null
+    },
+    "clock": "time_ms",
+    "duration_ms": 1200,
+    "tracks": [
+      {
+        "target": "trace",
+        "property": "path_progress",
+        "from": 0.0,
+        "to": 1.0,
+        "start_ms": 100,
+        "duration_ms": 600,
+        "ease": "out_cubic",
+        "focus": null,
+        "property_unit": "unit"
+      },
+      {
+        "target": "stop",
+        "property": "emphasis",
+        "from": 0.0,
+        "to": 1.0,
+        "start_ms": 700,
+        "duration_ms": 200,
+        "ease": "linear",
+        "focus": null,
+        "property_unit": "unit"
+      },
+      {
+        "target": "panel",
+        "property": "translate_y",
+        "from": 40.0,
+        "to": 0.0,
+        "start_ms": 300,
+        "duration_ms": 500,
+        "ease": "in_out_cosine",
+        "focus": null,
+        "property_unit": "unit"
+      }
+    ],
+    "persistent": [],
+    "reduced": {
+      "mode": "settled",
+      "travel_px": 0,
+      "note": null
+    },
+    "mobile": {
+      "route_count": null,
+      "travel_scale": 1.0,
+      "note": null
+    },
+    "interruption": "settle_on_exit",
+    "replay": "explicit",
+    "sample_ms": [],
+    "reason": "Numeric parity fixture.",
+    "description": "Three tracks with different curves and a zero-duration boundary."
+  },
+  "scene_vectors": [
+    {
+      "time_ms": 0,
+      "targets": {
+        "trace": {
+          "path_progress": 0.0
+        },
+        "stop": {
+          "emphasis": 0.0
+        },
+        "panel": {
+          "translate_y": 40.0
+        }
+      }
+    },
+    {
+      "time_ms": 100,
+      "targets": {
+        "trace": {
+          "path_progress": 0.0
+        },
+        "stop": {
+          "emphasis": 0.0
+        },
+        "panel": {
+          "translate_y": 40.0
+        }
+      }
+    },
+    {
+      "time_ms": 250,
+      "targets": {
+        "trace": {
+          "path_progress": 0.578125
+        },
+        "stop": {
+          "emphasis": 0.0
+        },
+        "panel": {
+          "translate_y": 40.0
+        }
+      }
+    },
+    {
+      "time_ms": 400,
+      "targets": {
+        "trace": {
+          "path_progress": 0.875
+        },
+        "stop": {
+          "emphasis": 0.0
+        },
+        "panel": {
+          "translate_y": 36.180339887498945
+        }
+      }
+    },
+    {
+      "time_ms": 700,
+      "targets": {
+        "trace": {
+          "path_progress": 1.0
+        },
+        "stop": {
+          "emphasis": 0.0
+        },
+        "panel": {
+          "translate_y": 3.8196601125010545
+        }
+      }
+    },
+    {
+      "time_ms": 900,
+      "targets": {
+        "trace": {
+          "path_progress": 1.0
+        },
+        "stop": {
+          "emphasis": 1.0
+        },
+        "panel": {
+          "translate_y": 0.0
+        }
+      }
+    },
+    {
+      "time_ms": 1200,
+      "targets": {
+        "trace": {
+          "path_progress": 1.0
+        },
+        "stop": {
+          "emphasis": 1.0
+        },
+        "panel": {
+          "translate_y": 0.0
+        }
+      }
+    }
+  ]
+}

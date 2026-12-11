@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "plate",
+  "name": "Considered",
+  "feeling": "Editorial, patient and explanatory.",
+  "intent": "Let the reader see how it works.",
+  "uses": "A mechanism that benefits from a second look, an annotated object, or an explanation where the reader needs to compare text with a drawing.",
+  "avoid": "Do not use an autoplay carousel. A reader may need to compare the drawing with the explanation twice. Do not simulate a dashboard for a service business.",
+  "composition_desktop": "A 53/47 split with the instrument drawing left and explanation right. Fine rules, numbered captions and a single annotation color.",
+  "composition_mobile": "Headline first, explanation and action second, then the full-width annotated drawing. The caption remains below the evidence.",
+  "interaction": "An optional step control lets a reader move between annotations. Crossfade captions over 180 ms and keep the drawing anchored.",
+  "incompatibilities": [
+    "An urgent operational alert",
+    "A playful cut-paper stack",
+    "A motion treatment that hides the settled result"
+  ],
+  "colors": {
+    "surface": "#FAF6E9",
+    "raised_surface": "#F3EDDC",
+    "body": "#2A261D",
+    "muted": "#6E6555",
+    "link": "#AC3818",
+    "focus": "#2A261D",
+    "border": "#D4CBB5",
+    "action": "#AC3818",
+    "on_action": "#FFF8EC",
+    "error": "#A02C2C",
+    "success": "#3E6B4F",
+    "explanatory_accent": "#AC3818"
+  },
+  "typography": {
+    "display": {
+      "font_family": "Georgia, \"Times New Roman\", serif",
+      "font_size": "clamp(2.35rem, 1.2rem + 3.2vw, 4.2rem)",
+      "font_weight": 400,
+      "line_height": "1.02",
+      "letter_spacing": "-0.045em"
+    },
+    "body": {
+      "font_family": "Georgia, \"Times New Roman\", serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.62",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.75rem",
+      "font_weight": 400,
+      "line_height": "1.4",
+      "letter_spacing": "0.06em"
+    },
+    "mono": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.5",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "2px",
+    "surface": "4px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 36,
+    "gutter_desktop": 64,
+    "section": 104
+  },
+  "motion_speed": 1.4,
+  "tags": [
+    "editorial",
+    "education",
+    "explanation",
+    "technical",
+    "documentation",
+    "science",
+    "narrative",
+    "paper",
+    "warm",
+    "human",
+    "refined",
+    "trustworthy",
+    "calm",
+    "serious",
+    "finance",
+    "analytics",
+    "data",
+    "report",
+    "publication",
+    "storytelling",
+    "limit",
+    "curious"
+  ],
+  "fallback": "Show the complete engraved scale with the pointer at its final position and the annotation drawn.",
+  "example_study_id": "s02-storage-capacity"
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s04-plan-options-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s04-plan-options",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "comparison",
+  "audience": [
+    "buyers",
+    "finance leads"
+  ],
+  "question": "What changes between the two monthly plans?",
+  "purpose": [
+    "compare"
+  ],
+  "composition": [
+    "list-detail",
+    "split"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "press",
+    "svg"
+  ],
+  "type": [
+    "Arial, Helvetica, sans-serif",
+    "\"Courier New\", Courier, monospace"
+  ],
+  "feeling": [
+    "trustworthy",
+    "clear"
+  ],
+  "mechanism": "The same rows and units line up, so the overage rule is impossible to miss.",
+  "lesson": "Both plans use seats, usage and support as their only rows.",
+  "avoid_when": "A toggle that swaps prices but leaves the billing period hidden.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "A compact brand row, a two-to-three-line display headline, one action, then the full-width stack. Keep type outside the moving silhouette.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Metered overage becomes Capped overage. Both plans use seats, usage and support as their only rows.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the aligned-diff idea only when the story has this shape: Compare two monthly plans using the same units and exclusions.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s04-plan-options",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "playful",
+      "bold"
+    ]
+  }
+}

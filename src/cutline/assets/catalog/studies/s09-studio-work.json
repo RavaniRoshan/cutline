@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s09-studio-work",
+  "product": "Field Office",
+  "summary": "Open a studio portfolio with captioned work rather than hover-only cards.",
+  "headline": "Work that stays open after the click.",
+  "audience": [
+    "prospective clients",
+    "curators"
+  ],
+  "visitor_doubt": "Is the work any good, and what is each project?",
+  "before": "Uncaptioned image grid",
+  "after": "Captioned index",
+  "purpose": "static",
+  "disclosure": "Original abstract posters made for this study. They are not client work.",
+  "primary_action": {
+    "label": "View the index",
+    "href": "#work"
+  },
+  "desired_feeling": [
+    "luxurious",
+    "contemplative"
+  ],
+  "avoid": [
+    "invented client logos",
+    "autoplay carousel"
+  ],
+  "candidates": [
+    {
+      "id": "c-atelier-index",
+      "direction_id": "atelier",
+      "treatment_id": "image-led",
+      "label": "Image-led captioned spread",
+      "rationale": "The work leads, and every caption remains visible without hover.",
+      "reject_when": "No permitted imagery or original artwork exists."
+    },
+    {
+      "id": "c-press-index",
+      "direction_id": "press",
+      "treatment_id": "type-index",
+      "label": "Type-led project index",
+      "rationale": "A strong index works when only titles and captions are available.",
+      "reject_when": "The work depends on visual detail to be judged."
+    }
+  ],
+  "captions": [
+    "Each original poster has a title, caption and visible index number.",
+    "No project is described as commissioned client work."
+  ],
+  "rejected_pattern": "A full-screen slideshow with the project name in the last frame.",
+  "fixture": {
+    "projects": [
+      {
+        "title": "River survey signage",
+        "caption": "Wayfinding study in ink and rust"
+      },
+      {
+        "title": "Reading room specimen",
+        "caption": "Type study for a quiet room"
+      },
+      {
+        "title": "Night market map",
+        "caption": "Original schematic in two inks"
+      }
+    ],
+    "medium": "Original abstract SVG posters"
+  }
+}

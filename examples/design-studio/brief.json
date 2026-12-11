@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project_id": "design-studio-example",
+  "revision": 1,
+  "product": "Field Office",
+  "summary": "Open a studio index with captioned original work rather than hover-only cards.",
+  "audience": [
+    "prospective clients",
+    "curators"
+  ],
+  "visitor_doubt": "Is the work any good, and what is each project?",
+  "primary_action": {
+    "label": "View the index",
+    "href": "#work"
+  },
+  "headline": "Work that stays open after the click.",
+  "desired_feeling": [
+    "luxurious",
+    "contemplative"
+  ],
+  "avoid": [
+    "invented client logos",
+    "autoplay carousel"
+  ],
+  "story": {
+    "purpose": "static",
+    "before": "Uncaptioned image grid",
+    "after": "Captioned index",
+    "evidence_kind": "illustrative",
+    "disclosure": "Original abstract posters made for this study. They are not client work.",
+    "extensions": {}
+  },
+  "evidence_claims": [],
+  "assets": [],
+  "brand_locks": {},
+  "constraints": {
+    "language": "en",
+    "motion": "auto",
+    "existing_stack": "html",
+    "remote_research": false,
+    "max_extra_js_kib": 40,
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "extensions": {}
+  },
+  "assumptions": [
+    "Authored study fixture. Not evidence about a real product."
+  ],
+  "extensions": {}
+}

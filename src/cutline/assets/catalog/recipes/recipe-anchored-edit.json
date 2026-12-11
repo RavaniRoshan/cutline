@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "id": "recipe-anchored-edit",
+  "purpose": "transform",
+  "treatment": "anchored-edit",
+  "name": "Anchored edit",
+  "mechanism": "A source sentence stays in place while the edited result arrives below a persistent anchor.",
+  "slots": [
+    "source",
+    "result",
+    "changed-phrase"
+  ],
+  "scene_template": {
+    "clock": "time_ms",
+    "trigger": "enter",
+    "reduced": "settled",
+    "interruption": "settle_on_exit"
+  },
+  "required_assets": [
+    "SVG-capable browser"
+  ],
+  "fallback": "Show source and result as two labeled paragraphs.",
+  "cost": "low",
+  "incompatible_with": [
+    "split-reveal"
+  ],
+  "directions": [
+    "signal",
+    "plate",
+    "press",
+    "atelier",
+    "workbench",
+    "story"
+  ],
+  "extensions": {}
+}

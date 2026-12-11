@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s12-research-article-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s12-research-article",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "proof",
+  "audience": [
+    "readers",
+    "editors"
+  ],
+  "question": "What does this chart include, and where did the numbers come from?",
+  "purpose": [
+    "static"
+  ],
+  "composition": [
+    "annotated-object",
+    "editorial-column"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "plate",
+    "svg"
+  ],
+  "type": [
+    "Georgia, \"Times New Roman\", serif",
+    "\"Courier New\", Courier, monospace"
+  ],
+  "feeling": [
+    "contemplative",
+    "dependable"
+  ],
+  "mechanism": "Bars, units and the source label appear as one readable figure.",
+  "lesson": "Every bar has a visible label and a common unit.",
+  "avoid_when": "A chart with floating percentages and no denominator.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": null,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "Headline first, explanation and action second, then the full-width annotated drawing. The caption remains below the evidence.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "Chart without units becomes Source and units labelled. Every bar has a visible label and a common unit.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the annotated-chart idea only when the story has this shape: Annotate a chart so its labels, units and source are never hidden.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s12-research-article",
+  "extensions": {
+    "cutline.direction-feeling": [
+      "calm",
+      "curious"
+    ]
+  }
+}

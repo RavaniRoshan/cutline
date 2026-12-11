@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "id": "ref-s06-data-cleanup-v1",
+  "site_id": "cutline-original",
+  "page_id": "cutline-original-s06-data-cleanup",
+  "source": {
+    "kind": "original",
+    "url": null,
+    "creator": "Cutline examples",
+    "provider_id": "cutline-local",
+    "language": "en"
+  },
+  "section": "feature",
+  "audience": [
+    "data analysts",
+    "operators"
+  ],
+  "question": "Did the cleanup change the number of rows?",
+  "purpose": [
+    "transform"
+  ],
+  "composition": [
+    "split",
+    "list-detail"
+  ],
+  "art": [
+    "original-illustration",
+    "diagram",
+    "workbench",
+    "svg"
+  ],
+  "type": [
+    "\"Segoe UI\", system-ui, Helvetica, Arial, sans-serif",
+    "Consolas, \"Courier New\", monospace"
+  ],
+  "feeling": [
+    "dependable",
+    "precise"
+  ],
+  "mechanism": "The before/after specimen exposes the changed cells and the unchanged count.",
+  "lesson": "Six cells changed; the row count stayed at 47.",
+  "avoid_when": "A progress ring that reports happiness instead of rows.",
+  "motion": {
+    "trigger": "enter",
+    "evidence": "authored",
+    "duration_ms": 2000,
+    "start_ms": 0,
+    "uncertainty_ms": null,
+    "note": "Authored Cutline timing. Not an observation of a reference site."
+  },
+  "mobile": "Navigation row, the active task label, then one shared detail view. Details become native disclosures. Touch targets stay at least 44 px.",
+  "accessibility": "The settled SVG, headline, action and caption are readable without motion. The figure has a text alternative.",
+  "cost": "low",
+  "rights": {
+    "metadata": "original",
+    "media": "original",
+    "credit": "Cutline examples",
+    "license": "Apache-2.0",
+    "permitted_uses": [
+      "inspect",
+      "cache",
+      "display",
+      "redistribute",
+      "derive"
+    ],
+    "expires_at": null
+  },
+  "review": {
+    "state": "reviewed",
+    "checked_at": "2026-12-11",
+    "reviewer_type": "original",
+    "note": "Authored and reviewed as an original Cutline study."
+  },
+  "text_alternative": "47 rows \u2022 6 inconsistent dates becomes 47 rows \u2022 0 inconsistent dates. Six cells changed; the row count stayed at 47.",
+  "language": "en",
+  "observed_at": "2026-12-11",
+  "takeaway": "Reuse the split-reveal idea only when the story has this shape: Correct inconsistent dates while keeping the row count visible.",
+  "limitation": "Authored illustration and timing. It is not a measurement of a real site and does not establish universal behaviour.",
+  "evidence": [
+    "authored"
+  ],
+  "confidence": 0.7,
+  "active": true,
+  "study_id": "s06-data-cleanup",
+  "extensions": {
+    "cutline.direction-feeling": []
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0",
+  "motion_default_ease": "out_cubic",
+  "applicable_purposes": [
+    "limit",
+    "compare",
+    "transform",
+    "sequence",
+    "static"
+  ],
+  "reference_ids": [],
+  "required_assets": [
+    "font stack with a sans and a mono fallback",
+    "SVG-capable browser"
+  ],
+  "cost": "low",
+  "id": "atelier",
+  "name": "Atelier",
+  "feeling": "Cultured, tactile and image-led.",
+  "intent": "Let the work speak first.",
+  "uses": "A studio, photographer or designer with permitted images. A project index that stays useful without hover.",
+  "avoid": "Do not use if there is no permitted image or original artwork. Do not invent client names, awards or project brands to fill a grid.",
+  "composition_desktop": "One project image fills the upper frame with a caption rail beside it. A quiet index continues below with captions always visible.",
+  "composition_mobile": "A single image with a visible caption and index control. Never require hover to learn the project name. Alternate a captioned list when imagery is unavailable.",
+  "interaction": "Manual next/previous project change with a 200 ms reveal. The index is always visible. No autonomous slideshow.",
+  "incompatibilities": [
+    "A product with no visual work and no permitted photography",
+    "An operational alert",
+    "A fake SaaS dashboard"
+  ],
+  "colors": {
+    "surface": "#F2EFE8",
+    "raised_surface": "#FFFFFF",
+    "body": "#161616",
+    "muted": "#68645C",
+    "link": "#9B4B2C",
+    "focus": "#161616",
+    "border": "#D8D2C6",
+    "action": "#9B4B2C",
+    "on_action": "#FFF8F2",
+    "error": "#A22C2C",
+    "success": "#356A4A",
+    "explanatory_accent": "#9B4B2C"
+  },
+  "typography": {
+    "display": {
+      "font_family": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif",
+      "font_size": "clamp(2.2rem, 1.1rem + 3.6vw, 4.6rem)",
+      "font_weight": 400,
+      "line_height": "1.0",
+      "letter_spacing": "-0.04em"
+    },
+    "body": {
+      "font_family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "font_size": "1.0625rem",
+      "font_weight": 400,
+      "line_height": "1.6",
+      "letter_spacing": "0"
+    },
+    "label": {
+      "font_family": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+      "font_size": "0.6875rem",
+      "font_weight": 500,
+      "line_height": "1.4",
+      "letter_spacing": "0.12em"
+    },
+    "mono": {
+      "font_family": "\"Courier New\", Courier, monospace",
+      "font_size": "0.8125rem",
+      "font_weight": 400,
+      "line_height": "1.5",
+      "letter_spacing": "0"
+    }
+  },
+  "radius": {
+    "control": "3px",
+    "surface": "0px"
+  },
+  "spacing": {
+    "gutter_mobile": 20,
+    "gutter_tablet": 32,
+    "gutter_desktop": 64,
+    "section": 120
+  },
+  "motion_speed": 1.2,
+  "tags": [
+    "portfolio",
+    "studio",
+    "photography",
+    "image",
+    "gallery",
+    "editorial",
+    "refined",
+    "luxurious",
+    "intimate",
+    "art",
+    "design",
+    "creative",
+    "crafted",
+    "premium",
+    "static",
+    "atelier"
+  ],
+  "fallback": "Show a captioned type-led index of projects with no images. Every project name and caption remains visible.",
+  "example_study_id": "s09-studio-work"
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "illustrative",
+  "id": "s07-build-pipeline",
+  "product": "Forge",
+  "summary": "Show a failing test halting every later deployment stage.",
+  "headline": "A failed check stops the line.",
+  "audience": [
+    "platform engineers",
+    "release managers"
+  ],
+  "visitor_doubt": "Do later stages run after a test fails?",
+  "before": "Tests running",
+  "after": "Deploy blocked",
+  "purpose": "sequence",
+  "disclosure": "Illustrative pipeline with one authored failing test.",
+  "primary_action": {
+    "label": "Follow a build",
+    "href": "#build"
+  },
+  "desired_feeling": [
+    "urgent",
+    "dependable"
+  ],
+  "avoid": [
+    "green check before the test runs",
+    "autoplay loop"
+  ],
+  "candidates": [
+    {
+      "id": "c-press-flow",
+      "direction_id": "press",
+      "treatment_id": "step-flow",
+      "label": "Blocked step flow",
+      "rationale": "Each stage is a physical block; the failed test leaves the last two shut.",
+      "reject_when": "The pipeline has no ordered stages."
+    },
+    {
+      "id": "c-signal-chapters",
+      "direction_id": "signal",
+      "treatment_id": "chapter-rail",
+      "label": "Ordered build rail",
+      "rationale": "A vertical rail makes the halt visible without inventing a duration.",
+      "reject_when": "The product is not a sequence."
+    }
+  ],
+  "captions": [
+    "A failure at Test blocks Package and Deploy.",
+    "The final state says blocked in words, not color alone."
+  ],
+  "rejected_pattern": "A looping animation of green checks that never resolves.",
+  "fixture": {
+    "steps": [
+      "Collect",
+      "Test",
+      "Package",
+      "Deploy"
+    ],
+    "halted_index": 1,
+    "halted_label": "Test failed",
+    "blocked_label": "Blocked",
+    "passed_label": "Passed"
+  }
+}
