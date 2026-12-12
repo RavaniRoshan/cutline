@@ -2,10 +2,10 @@
 
 | Channel | Asset | Owner | Status | Blocker |
 |---|---|---|---|---|
-| GitHub repo metadata | Description, homepage, topics | Cutline | Ready in this session | none |
+| GitHub repo metadata | Description, homepage, 13 topics | Cutline | **Done** | none |
 | GitHub Pages | Site + demo | Cutline | Live | none |
-| GitHub Discussions | Community surface | Cutline | Ready in this session | none |
-| GitHub pre-release | Wheel, sdist, notes | Cutline | Ready in this session | none |
+| GitHub Discussions | Community surface + announcement | Cutline | **Done** ([discussion 1](https://github.com/RavaniRoshan/cutline/discussions/1)) | none |
+| GitHub pre-release | Wheel, sdist, notes | Cutline | **Done** ([v0.1.0-rc.1](https://github.com/RavaniRoshan/cutline/releases/tag/v0.1.0-rc.1)) | none |
 | Hacker News | `show-hn.md` | Owner account | Drafted | Account and timing |
 | Product Hunt | `product-hunt.md` | Owner account | Drafted | Account, assets, launch date |
 | X / LinkedIn / Bluesky | `social.md` | Owner accounts | Drafted | Accounts |
