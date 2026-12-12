@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2470C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Explain a local workshop process and how to start a conversation.">
 <title>Measured, made and fitted locally. · Cutline</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
 
 </head>
 <body>
@@ -14,8 +19,17 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
-    <span class="header-note">Local-first · Apache-2.0</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+      </details>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -44,11 +58,15 @@
 <section class="band"><div class="section-inner"><p class="eyebrow">Continue</p><div class="next-row"><a class="text-action" href="../motion.html#s10-local-workshop">Motion reference →</a><a class="text-action" href="../demo/studies.html">Play the studies →</a></div></div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
-    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
-    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+    <div>
+      <div class="footer-brand">Cutline</div>
+      <p class="footer-note">An open-source art direction and motion design assistant for coding agents. Local-first, honestly labeled, working title.</p>
+    </div>
+    <div class="footer-col"><h3>Product</h3><ul class="footer-links"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion reference</a></li><li><a href="../demo/studies.html">Interactive studies</a></li></ul></div><div class="footer-col"><h3>Docs</h3><ul class="footer-links"><li><a href="../docs/quickstart.html">Quick start</a></li><li><a href="../docs/cli.html">CLI</a></li><li><a href="../docs/mcp.html">MCP</a></li><li><a href="../docs/shadcn-astro.html">Astro + shadcn</a></li><li><a href="../docs/privacy.html">Privacy</a></li></ul></div><div class="footer-col"><h3>Project</h3><ul class="footer-links"><li><a href="../docs/release.html">Release report</a></li><li><a href="../docs/status.html">Build status</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></div>
+    <div class="footer-meta"><span>Apache-2.0 · original work</span><span>No analytics · no third-party requests</span><span>Designed with the owner's shadcn theme</span></div>
   </div>
 </footer>
+<script src="../assets/site.js" defer></script>
 
 </body>
 </html>

@@ -22,18 +22,18 @@ Checkpoint for resuming after a context compaction or a new session. Last update
 |---|---|---|
 | M0 Baseline and toolchain | **PASS** | `pyproject.toml`, `uv.lock`, `studio/pnpm-lock.yaml`, schema generation + drift test, CI workflow, ADRs, canonical fixtures, legacy baseline. |
 | M1 First complete local example | **PASS** | `cutline demo --fixture backstop --offline` produces `studies.html`, `preview.html`, DESIGN/MOTION/PAGE, tokens, timeline, brief and manifest. Offline `file://` checks at 320–1440 px. |
-| M2 Catalog and discovery | **PARTIAL** | 12 original studies, 12 original lessons, 7 offline section roles, 6 directions, 11 recipes, FTS5 + in-memory fallback, removal tombstones, provider adapter with mocked failure tests. Public live collection remains **OPEN** (0/30 live domains, 0/60 live lessons, 0/8 live section roles, 0/12 live motion observations). |
+| M2 Catalog and discovery | **PARTIAL** | 12 original studies, 12 original lessons, 7 offline section roles, 6 directions, 11 recipes, FTS5 + in-memory fallback, removal tombstones, provider adapter with mocked failure tests. The official One Page Love endpoint was reached on 2026-12-12: both tools were listed and a live search returned 3 link-only references inside the 8-second budget (no media retained). The reproducible live test is network-marked and skipped by default. Public live collection remains **OPEN** (0/30 live domains, 0/60 live lessons, 0/8 live section roles, 0/12 live motion observations). |
 | M3 Directions and story engine | **PASS** | Six direction families, five purposes, at least two treatments per purpose, 12 studies, mobile/reduced/no-JS states, timing validation and fallbacks. |
 | M4 Interactive studio | **PASS** | Two studies, linked or independent clocks, play/pause/replay/scrub/still, keyboard and touch tests, copy edits applied to both studies, plan-hash-validated selection import/export, timing/motion mixing, filterable catalogue and study detail pages. Incompatible layout/palette/type swaps return a documented fallback. |
-| M5 Full-page compiler | **PASS** | Four complete examples (Backstop, review tool, design studio, workshop) with distinct directions. Shared plan compiler, token resolution, portable previews, attribution, Markdown validation, DESIGN.md merge and cross-file consistency tests. |
+| M5 Full-page compiler | **PASS** | Four complete examples (Backstop, review tool, design studio, workshop) with distinct directions. Shared plan compiler, token resolution, portable previews, attribution, Markdown validation, DESIGN.md merge, cross-file consistency tests and a `tokens-shadcn.css` export (shadcn variables + Tailwind v4 `@theme inline` bridge) for Astro/shadcn projects. |
 | M6 Agent interfaces | **PASS** | Ten stdio MCP tools (legacy four preserved), real SDK client tests, CLI for every essential operation, SKILL.md, client examples, project scoping, resources and cancellation validation. A real client also ran against the installed wheel from outside the repository. |
 | M7 Browser review and repair | **PASS (local)** | Isolated worker process, exact-origin policy, stable rule IDs, evidence crops, job start/status/cancel, one job per project. All seven seeded defects are found and their repaired pages pass. Visual drift stays **UNKNOWN** without an approved baseline. |
-| M8 Evaluation and hardening | **PARTIAL** | 189 tests pass including browser, property, security, accessibility, protocol and packaging checks. Performance measured. Eval viewer/scorer/report prepared with no human ratings. Controlled A/B/C comparison is **NOT RUN**. |
-| M9 Packaging and release | **PASS (local)** | Wheel and sdist built; fresh-venv install outside the working tree verified; CLI, demo, catalogue and MCP client exercised from the wheel; static site built with all internal links checked; docs and release report written. Public publication is an owner action. |
+| M8 Evaluation and hardening | **PARTIAL** | 197 tests pass including browser, property, security, accessibility, protocol and packaging checks. Performance measured. Eval viewer/scorer/report prepared with no human ratings. Controlled A/B/C comparison is **NOT RUN**. |
+| M9 Packaging and release | **PASS (local)** | Wheel and sdist built; fresh-venv install outside the working tree verified; CLI, demo, catalogue and MCP client exercised from the wheel; static site rebuilt around the owner-supplied shadcn theme, with self-hosted OFL fonts, a dark-mode toggle and all internal links checked; docs and release report written. Public publication is an owner action. |
 
 ## Verified final results
 
-- `pytest -q`: **189 passed** (includes 28 browser-marked tests).
+- `pytest -q`: **197 passed, 1 skipped** (30 browser-marked tests). The skipped test is the optional live One Page Love smoke test, which runs only with `CUTLINE_ONEPAGELOVE_ENABLED=1` and network access.
 - `pnpm --dir studio test`: **6 passed**. `pnpm --dir studio run typecheck`: pass.
 - `python scripts/generate_schemas.py --check`: no drift.
 - `python site/build.py --check`: 28 pages, all internal targets exist, no external asset referenced.
@@ -50,7 +50,7 @@ Checkpoint for resuming after a context compaction or a new session. Last update
 ## Known limits / external dependencies
 
 - **Public live reference collection:** requires a curator to open real sites and record permission-aware observations. None were invented. Open.
-- **One Page Love live integration:** adapter implemented and mock-tested; no live provider run in this build.
+- **One Page Love live integration:** the official endpoint was reached on 2026-12-12 with the pinned SDK; both tools were listed and a live search returned 3 link-only results inside the 8 s budget. The automated smoke test is skipped unless `CUTLINE_ONEPAGELOVE_ENABLED=1`.
 - **Human evaluation:** two independent reference reviewers and three ratings per brief for the A/B/C comparison have not been performed. The harness says NOT RUN.
 - **Visual drift:** no approved same-platform baseline.
 - **Firefox and WebKit:** CI intent only; only Chromium ran locally.
@@ -60,4 +60,4 @@ Checkpoint for resuming after a context compaction or a new session. Last update
 
 ## Next task
 
-Owner review of the release report, then publication decisions. If continuing development, the highest-value work is the real live reference collection and the human comparison study, not more UI surface.
+Owner review of the redesigned static site (`site/dist/`) and the release report, then publication decisions. No further local work is required for this scope. The highest-value remaining work is external: the reviewed live reference collection, human evaluation, and Firefox/WebKit plus Windows/macOS checks.

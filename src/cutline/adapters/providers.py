@@ -11,6 +11,7 @@ import asyncio
 import json
 import os
 import random
+import re
 import threading
 import time
 from dataclasses import dataclass, field
@@ -111,13 +112,15 @@ class OnePageLoveProvider:
             required = set(schema.get("required", [])) if isinstance(schema, dict) else set()
             if not isinstance(name, str) or "query" not in properties:
                 continue
-            safe = {"query", "section", "style", "language", "limit", "category", "color", "platform", "typeface", "technology", "page", "filters"}
+            safe = {"query", "section", "style", "language", "limit", "category", "color", "platform", "typeface", "technology", "page", "filters", "image_mode"}
             if not required <= safe:
                 continue
             return name, set(properties)
         raise CutlineError("SOURCE_UNAVAILABLE", "The provider exposes no compatible search tool; local results are kept.")
 
     async def search(self, query: PublicQuery, limit: int) -> SearchPage:
+        if self._transport is None:
+            return await self._live_search(query, limit)
         tool_name, supported = await self._select_tool(query)
         arguments: dict[str, Any] = {"query": query.query[:300], "limit": min(MAX_CANDIDATES, max(1, limit))}
         if query.section and "section" in supported:
@@ -126,6 +129,9 @@ class OnePageLoveProvider:
             arguments["style"] = list(query.style)
         if query.language and "language" in supported:
             arguments["language"] = query.language
+        if "image_mode" in supported:
+            # Never retain third-party media by default.
+            arguments["image_mode"] = "none"
         started = time.monotonic()
         attempts = 0
         while True:
@@ -150,6 +156,43 @@ class OnePageLoveProvider:
             results=results,
             warning=None if results else "The provider returned no usable references.",
         )
+
+    async def _live_search(self, query: PublicQuery, limit: int) -> SearchPage:
+        """One bounded MCP session: list tools, select, call, parse."""
+        from mcp import ClientSession
+        from mcp.client.streamable_http import streamable_http_client
+
+        async def attempt() -> SearchPage:
+            async with (
+                streamable_http_client(self.config.endpoint) as (read, write, _),
+                ClientSession(read, write) as session,
+            ):
+                await session.initialize()
+                listed = await session.list_tools()
+                tools = [tool.model_dump(mode="json", by_alias=True) for tool in listed.tools]
+                tool_name, supported = _select_tool_from(tools, query)
+                result = await session.call_tool(tool_name, _arguments_for(query, limit, supported))
+                payload = result.model_dump(mode="json", by_alias=True)
+                results = self._parse(payload, limit)
+                return SearchPage(
+                    provider_id=self.config.provider_id,
+                    results=results,
+                    warning=None if results else "The provider returned no usable references.",
+                )
+
+        try:
+            return await asyncio.wait_for(attempt(), timeout=self.config.timeout_s)
+        except TimeoutError as error:
+            raise CutlineError("TIMEOUT", "The provider did not answer within the local budget.") from error
+        except Exception as error:
+            text = str(error).lower()
+            if any(marker in text for marker in ("401", "403", "unauthorized", "forbidden")):
+                raise CutlineError("SOURCE_UNAVAILABLE", "The provider rejected this client (authentication or permission).") from error
+            try:
+                await asyncio.sleep(random.uniform(0.05, 0.2))
+                return await asyncio.wait_for(attempt(), timeout=max(1.0, self.config.timeout_s - 1.0))
+            except Exception as retry_error:
+                raise CutlineError("SOURCE_UNAVAILABLE", "The provider is temporarily unavailable.") from retry_error
 
     async def resolve(self, external_id: str) -> dict[str, Any]:
         raise CutlineError("SOURCE_UNAVAILABLE", "Resolve is not supported by this adapter; use the provider's own tools.")
@@ -185,7 +228,7 @@ class OnePageLoveProvider:
             if isinstance(payload, dict):
                 rows = payload.get("results") or payload.get("items") or payload.get("data") or payload.get("references") or []
             if isinstance(rows, str):
-                continue
+                rows = _rows_from_text(rows)
             if not isinstance(rows, list):
                 continue
             for row in rows:
@@ -213,6 +256,52 @@ class OnePageLoveProvider:
         return results
 
 
+def _select_tool_from(tools: list[dict[str, Any]], query: PublicQuery) -> tuple[str, set[str]]:
+    for tool in tools:
+        name = tool.get("name")
+        schema = tool.get("inputSchema") or tool.get("input_schema") or {}
+        properties = schema.get("properties", {}) if isinstance(schema, dict) else {}
+        required = set(schema.get("required", [])) if isinstance(schema, dict) else set()
+        if not isinstance(name, str) or "query" not in properties:
+            continue
+        safe = {"query", "section", "style", "language", "limit", "category", "color", "platform", "typeface", "technology", "page", "filters", "image_mode"}
+        if not required <= safe:
+            continue
+        return name, set(properties)
+    raise CutlineError("SOURCE_UNAVAILABLE", "The provider exposes no compatible search tool; local results are kept.")
+
+
+def _arguments_for(query: PublicQuery, limit: int, supported: set[str] | None) -> dict[str, Any]:
+    arguments: dict[str, Any] = {"query": query.query[:300], "limit": min(MAX_CANDIDATES, max(1, limit))}
+    supported = supported or {"query", "limit"}
+    if query.section and "section" in supported:
+        arguments["section"] = query.section.value
+    if query.style and "style" in supported:
+        arguments["style"] = list(query.style)
+    if query.language and "language" in supported:
+        arguments["language"] = query.language
+    if "image_mode" in supported:
+        arguments["image_mode"] = "none"
+    return arguments
+
+
+def _rows_from_text(text: str) -> list[dict[str, Any]]:
+    """Recover link-only rows from a provider's Markdown text, never assets."""
+    rows: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for match in re.finditer(r"\*\*([^*]+)\*\*\s*·\s*(https://[^\s·<>]+)", text):
+        title, url = match.group(1).strip(), match.group(2).strip()
+        if url not in seen:
+            seen.add(url)
+            rows.append({"title": title[:160], "url": url})
+    if not rows:
+        for url in re.findall(r"https://[^\s<>()]+", text):
+            if url not in seen:
+                seen.add(url)
+                rows.append({"title": urlparse(url).hostname or "Reference", "url": url})
+    return rows
+
+
 class ProviderTransientError(Exception):
     pass
 
@@ -228,11 +317,11 @@ async def _mcp_http_call(endpoint: str, method: str, params: dict[str, Any], tim
     its payloads.
     """
     from mcp import ClientSession
-    from mcp.client.streamable_http import streamablehttp_client
+    from mcp.client.streamable_http import streamable_http_client
 
     async def run() -> Any:
         async with (
-            streamablehttp_client(endpoint) as (read, write, _),
+            streamable_http_client(endpoint) as (read, write, _),
             ClientSession(read, write) as session,
         ):
             await session.initialize()

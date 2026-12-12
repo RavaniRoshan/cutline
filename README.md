@@ -1,60 +1,65 @@
-# Cutline
+<p align="center">
+  <img src="./assets/readme/hero.svg" width="100%" alt="Cutline: give your coding agent an art director. Two captioned studies of the same brief, a boundary trace and an instrument scale.">
+</p>
 
 **Give your coding agent an art director.**
 
-Cutline is a free, open-source, local-first art direction and motion design assistant for coding agents. Start with one sentence about a product. Cutline finds relevant references without asking for URLs, composes two materially different studies of the same story, records a direction choice and compiles the choice into a complete page plan, portable HTML preview, design tokens and Markdown handoff.
+Cutline is a free, open-source, local-first art direction and motion design assistant for coding agents. Start with one sentence about a product. It finds relevant references without asking for URLs, composes two materially different studies of the same story, records the direction you choose and compiles the choice into a complete page plan, portable HTML preview, design tokens and Markdown handoff.
 
-It is a working title. The product is developed against the specification in [plan.md](plan.md); progress and exact gates live in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md).
+`Python 3.12` · `TypeScript strict` · `Apache-2.0` · `no paid API required`
 
-## What it does
+## The idea
 
-- **Two studies, same facts.** Every pair shares the product copy, evidence labels and primary action. Composition, visual device and motion sequence differ.
-- **Local by default.** The catalogue, search, ranking, compilation and review run on your machine. No account, API key or paid gallery is required.
-- **Motion with a reason.** Each scene names its trigger, tracks, curves, interruption, reduced-motion state and fallback. All timings are authored, never presented as measurements of a reference site.
-- **Honest evidence.** Illustrative examples are labeled. A live reference is never invented. Missing measurements stay unknown.
-- **Agent handoff.** Ten MCP tools for clients that support MCP, and an equivalent CLI for everything else.
-- **A real received page.** `preview.html` is a complete responsive page with working navigation, a labeled example, accessible controls and a settled state that is readable without JavaScript.
+The same facts should be able to look like two credible answers, not one template with a different accent color.
 
-## Quick start (source checkout)
+| Stays the same | Changes |
+| --- | --- |
+| Product facts, copy, evidence labels and primary action | Composition, visual device and motion sequence |
+| The visitor's doubt and the destination | Typography, surface, rhythm and interaction |
+| The disclosure that an example is illustrative | Which single event carries the explanation |
+
+A pair is rejected if only colors or fonts differ. A selection is rejected if it was made against a different plan.
+
+## How it works
+
+<p align="center">
+  <img src="./assets/readme/workflow.svg" width="100%" alt="The Cutline workflow: brief, ranked references, two studies, choice, one resolved plan, handoff, and review with a repair loop.">
+</p>
+
+1. **Extract** the product facts, the visitor's doubt and one observable state change.
+2. **Find** local references and give each one a job: hierarchy, explanation, feature behavior or proof.
+3. **Compose** two studies with identical copy and CTA, then a third time only if it adds a real alternative.
+4. **Choose** a direction (guided) or record the recommendation (autonomous).
+5. **Compile** one resolved plan into the preview, Markdown, tokens and timeline.
+6. **Review** the rendered result. A value that was not measured stays unknown.
+
+## Start it
+
+From a source checkout:
 
 ```bash
 uv sync --all-extras --frozen
 pnpm --dir studio install --frozen-lockfile
 pnpm --dir studio build
-uv run playwright install chromium
-uv run cutline doctor
-uv run cutline catalog validate
-uv run cutline catalog build
 uv run cutline demo --fixture backstop --offline
-uv run pytest
-pnpm --dir studio test
 ```
 
-Open `artifacts/demo-backstop/studies.html` in a browser. It works from `file://` with no network.
+Open `artifacts/demo-backstop/studies.html` for the two studies, or `artifacts/demo-backstop/preview.html` for the complete page. Both work from `file://` with no network.
 
-A pip equivalent, once a wheel exists:
+From an installed wheel:
 
 ```bash
-python -m venv .venv
-. .venv/bin/activate
-pip install cutline
-cutline doctor
+pip install cutline-0.1.0-py3-none-any.whl
 cutline demo --fixture backstop --offline
 ```
 
-PowerShell:
+Check the environment without echoing secrets:
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install cutline
+```bash
 cutline doctor
-cutline demo --fixture backstop --offline
 ```
 
-## Use with a coding agent
-
-Register the stdio server with your client. The commands below are documented for the client names shown; verify the current client syntax before release.
+## Use it with a coding agent
 
 ```bash
 codex mcp add cutline -- cutline serve --stdio
@@ -74,45 +79,50 @@ Client-neutral configuration:
 }
 ```
 
-The companion instructions in [skills/cutline/SKILL.md](skills/cutline/SKILL.md) work without MCP by calling the same operations through the CLI.
+The MCP surface is ten tools: `find_directions`, `search_references`, `inspect_reference`, `compose_studies`, `preview_direction`, `select_direction`, `draft_brief`, `export_bundle`, `review_build` and `check_motion`. Every image result has a text alternative. The companion workflow is [skills/cutline/SKILL.md](skills/cutline/SKILL.md); it also works through the CLI when the client has no MCP support.
 
-## Without an agent
+## What is inside
+
+| Surface | What you get |
+| --- | --- |
+| **Studio** | Two studies, linked or independent clocks, play/pause/replay/scrub/still, copy editing, plan-hash-validated selection import/export, a filterable reference catalogue |
+| **Compiler** | `DESIGN.md`, `MOTION.md`, `PAGE.md`, `tokens.css`, `timeline.json`, `preview.html`, `studies.html`, `manifest.json` from one plan |
+| **Directions** | Six families: signal, plate, press, atelier, workbench, story |
+| **Stories** | Five purposes: limit, compare, transform, sequence, static |
+| **Collection** | 12 original studies, 12 lessons, 11 recipes, FTS5 search with an in-memory fallback |
+| **Review** | Bounded local browser job, exact-origin policy, evidence crops, stable rule IDs, unknowns preserved |
+| **CLI** | Every essential operation, with `--json` output and documented exit codes |
+
+## Honest status
+
+| Verified in this build | Still open |
+| --- | --- |
+| 197 Python tests, including 30 browser tests; 6 studio tests | Public live-reference collection: 0/30 domains, 0/60 lessons, 0/8 live section roles, 0/12 motion observations |
+| All five purposes, six directions and 12 studies with reproducible coverage | Human reference-quality review and the controlled A/B/C page comparison: **not run** |
+| Fresh wheel install outside the repository; real stdio MCP client | Firefox and WebKit; Windows and macOS not exercised on this machine |
+| Local search p95 65.5 ms on 10,000 synthetic records; page runtime 2.96 KiB gzip | Live One Page Love integration; approved visual-drift baseline; video evidence decoding |
+
+The offline original collection is complete and counted separately. The public collection stays a development build until real reviewed sources exist. No live site, customer, benchmark, testimonial or human rating was invented to fill a gap.
+
+## Documentation
+
+- [Release report](docs/RELEASE.md) and [build status](docs/BUILD_STATUS.md)
+- [Installation](docs/installation.md), [CLI](docs/cli.md), [MCP](docs/mcp.md)
+- [Architecture](docs/architecture.md), [Astro + shadcn](docs/shadcn-astro.md), [providers](docs/providers.md), [privacy](docs/privacy.md)
+- [Contributing](docs/contributing.md), [troubleshooting](docs/troubleshooting.md)
+- The specification is [plan.md](plan.md).
+
+## Develop
 
 ```bash
-cutline search "developer tool that stops spending" --section hero --offline
-cutline compose --brief examples/backstop/brief.json --pair signal,plate --offline
-cutline select --project backstop-example --revision 1 --candidate c-signal-boundary-trace
-cutline export --project backstop-example --revision 2 --profile share
-cutline review --project backstop-example --revision 2 --target demo
+uv run pytest
+pnpm --dir studio test
+uv run python scripts/generate_schemas.py --check
+uv run python site/build.py --check
 ```
 
-## What is local and what is optional
-
-The core package makes no model call and sends no repository content anywhere. The host agent provides language reasoning. Remote reference discovery is disabled by default and, when enabled, receives only normalized query facets through a configured provider. One Page Love can be registered as a separate MCP server; Cutline keeps its results temporary unless the provider permits retention.
-
-No third-party gallery images or recordings are bundled. Original Cutline studies use original SVG geometry and system font stacks. See [docs/providers.md](docs/providers.md) and [docs/privacy.md](docs/privacy.md).
-
-## Repository map
-
-```
-src/cutline/          Python package: domain, application, adapters, HTML renderers
-studio/               TypeScript studio runtime (strict mode, esbuild)
-catalog/              Reviewable direction, study, section, recipe and licence records
-schemas/              Generated JSON Schema and TypeScript contracts
-examples/             Backstop, review tool, design studio and workshop fixtures
-tests/                Unit, contract, integration, browser, fixture and adversarial suites
-eval/                 Discovery prompts, comparison harness and scoring templates
-site/                 Static product site (no backend)
-docs/                 Installation, architecture decisions, privacy, contribution, status
-skills/cutline/       Client-independent orchestration instructions
-```
-
-## Status
-
-The implementation is a development release candidate. The offline original collection is complete; the public live-reference collection is intentionally open until real reviewed sources exist. The final report is [docs/RELEASE.md](docs/RELEASE.md), with the resumable checkpoint in [docs/BUILD_STATUS.md](docs/BUILD_STATUS.md) and measured budgets in [docs/performance.md](docs/performance.md).
-
-Verified in this build: 189 Python tests, 6 studio tests, a fresh wheel install outside the repository, a real stdio MCP client, four complete example pages, and a static site whose internal links all resolve. Open external gates: the live reference collection, human evaluation, Firefox/WebKit, Windows/macOS, and a live One Page Love check.
+Synthetic benchmark records stay inside their process and never enter the public catalogue. All timing values in the studies are authored, never measurements of a reference site.
 
 ## License
 
-Apache-2.0 for the original implementation, geometry and writing. External sites and their assets remain subject to their own terms. Cutline is not affiliated with the products or studios named in its examples; those examples are clearly labeled.
+Apache-2.0 for the original implementation, SVG geometry and writing. External sites and their assets keep their own terms. Cutline is a working title and is not affiliated with the products or studios named in its examples.

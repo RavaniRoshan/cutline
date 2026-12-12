@@ -24,6 +24,7 @@ from cutline.domain.compiler import (
     compile_study_plan,
     compile_timeline,
     compose_study_pair,
+    shadcn_tokens_css,
     tokens_css,
 )
 from cutline.domain.legacy import legacy_check_motion, legacy_draft_brief, legacy_find_directions
@@ -529,6 +530,7 @@ class CutlineService:
             artifacts[f"PAGE-{suffix}.md"] = compile_page_md(plan, compiled_brief)
             artifacts[f"timeline-{suffix}.json"] = json.dumps(compile_timeline(plan, compiled_brief), indent=2) + "\n"
             artifacts[f"tokens-{suffix}.css"] = tokens_css(direction, compiled_brief)
+            artifacts[f"tokens-shadcn-{suffix}.css"] = shadcn_tokens_css(direction, compiled_brief)
             options.append(
                 {
                     "candidate_id": candidate.id,
@@ -676,6 +678,7 @@ class CutlineService:
             "PAGE.md": full.page_md,
             "preview.html": full.preview_html,
             "tokens.css": full.tokens_css,
+            "tokens-shadcn.css": shadcn_tokens_css(direction, compiled_brief),
             "timeline.json": json.dumps(full.timeline, indent=2) + "\n",
             "selection-options.json": json.dumps(options, indent=2) + "\n",
         }

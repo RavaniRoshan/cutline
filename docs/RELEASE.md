@@ -60,7 +60,7 @@ cd /tmp/cutline-fresh
 
 | Suite | Result |
 |---|---|
-| Python (unit, contracts, integration, adversarial, browser) | **189 passed** |
+| Python (unit, contracts, integration, adversarial, browser) | **197 passed, 1 skipped** (the optional live One Page Love smoke test) |
 | Studio TypeScript (Vitest) | **6 passed** |
 | Studio type check | pass |
 | Schema drift | no drift |
@@ -122,7 +122,7 @@ No checklist item is marked PASS on the strength of a mock or an unchecked scree
 | Local browser review | **READY** | visual-drift baseline is optional and not created |
 | Wheel/sdist and static site | **READY (local)** | owner decides whether to publish |
 | Public live reference collection | **BLOCKED** | curator review of real sites, permissions and 30 domains / 60 lessons / 8 roles / 12 motion observations |
-| One Page Love live integration | **NOT RUN** | an enabled endpoint and a live smoke test |
+| One Page Love live integration | **PASS (manual, 2026-12-12)** | Endpoint reached, both tools listed, 3 link-only results returned within the 8 s budget; the reproducible test is network-marked and skipped by default. |
 | Human reference-quality review | **NOT RUN** | two independent reviewers for the 20 prompts |
 | Controlled A/B/C page comparison | **NOT RUN** | ten briefs, three ratings each, real model runs |
 | Firefox and WebKit | **NOT RUN locally** | CI compatibility job |
@@ -141,4 +141,4 @@ No checklist item is marked PASS on the strength of a mock or an unchecked scree
 
 ## Conclusion
 
-The runnable product and its local evidence are complete: 189 Python tests, 6 studio tests, a fresh wheel install, a real MCP client, reviewed defect fixtures, four full pages, a static site and reproducible performance measurements. A broader release claim still depends on the external collection, human evaluation and cross-browser/cross-platform checks listed above.
+The runnable product and its local evidence are complete: 197 Python tests, 6 studio tests, a fresh wheel install, a real MCP client, reviewed defect fixtures, four full pages, a static site and reproducible performance measurements. A broader release claim still depends on the external collection, human evaluation and cross-browser/cross-platform checks listed above.

@@ -10,6 +10,7 @@ from mcp.server.fastmcp import FastMCP, Image
 from mcp.server.fastmcp.exceptions import ToolError
 
 from cutline.adapters.catalog import CatalogIndex, load_catalog
+from cutline.adapters.providers import ProviderRegistry
 from cutline.application.projects import ProjectStore
 from cutline.application.service import CutlineService
 from cutline.domain.models import CutlineError
@@ -34,7 +35,7 @@ def build_server(root: Path | None = None) -> FastMCP:
     catalog = load_catalog()
     index_path = default_data_dir() / "catalog" / "catalog.sqlite"
     index = CatalogIndex(catalog, index_path)
-    service = CutlineService(store, catalog, index)
+    service = CutlineService(store, catalog, index, ProviderRegistry.from_env())
 
     @server.tool()
     def find_directions(

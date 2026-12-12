@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2470C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="Optional remote discovery, what is sent and what is never sent.">
 <title>Providers · Cutline</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
 
 </head>
 <body>
@@ -14,8 +19,17 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
-    <span class="header-note">Local-first · Apache-2.0</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+      </details>
+    </div>
   </div>
 </header>
 <main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / providers</p><h1>Providers</h1></div></section><section class="band"><div class="section-inner reading"><p>Local search is the default and never needs the network. Remote discovery is optional, explicitly enabled, and can disappear without breaking composition.</p>
@@ -25,7 +39,7 @@
 <p>One Page Love publishes an official MCP at <code>https://api.onepagelove.com/mcp</code>. At the time this was written (11 December 2026) it was free during beta, required no One Page Love account or API key, was rate-limited, returned up to 10 references per search, and logged search queries, filters, result counts, request metadata and IP addresses. Its results can include screenshots, source links and reviews; media use remains subject to the original site&#x27;s terms. Verify the current terms at &lt;https://onepagelove.com/mcp&gt; before relying on them.</p>
 <p>Cutline never hard-codes an undocumented remote tool name. The adapter lists the live tools, checks their input schemas, sends only fields the schema declares safe, and rejects unknown actions. If the provider is unavailable, the local results remain.</p>
 <p>Enable the optional adapter explicitly:</p>
-<pre class="code"><code>export CUTLINE_ONEPAGELOVE_ENABLED=1
+<pre class="code" tabindex="0"><code>export CUTLINE_ONEPAGELOVE_ENABLED=1
 # Optional, only if the documented endpoint changes:
 # export CUTLINE_ONEPAGELOVE_ENDPOINT=https://api.onepagelove.com/mcp</code></pre>
 <p>The endpoint must be an exact allowlisted HTTPS origin. There is no API key requirement in the current beta; if that changes, configure the credential through your environment or OS credential store, never in an artifact.</p>
@@ -36,7 +50,7 @@
 <h2>Without a provider</h2>
 <p><code>find_directions</code> and <code>search_references</code> still work offline. Search returns original Cutline studies, a limitation and an optional retry time. The UI and CLI never block on remote discovery.</p>
 <h2>Configuration summary</h2>
-<div class=table-wrap><table><thead><tr><th>Variable</th><th>Purpose</th><th>Default</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Variable</th><th>Purpose</th><th>Default</th></tr></thead><tbody>
 <tr><td><code>CUTLINE_DATA_DIR</code></td><td>Private state and index location</td><td>Platform data directory</td></tr>
 <tr><td><code>CUTLINE_PROJECT_ROOT</code></td><td>Optional project root used by the CLI/service</td><td>none</td></tr>
 <tr><td><code>CUTLINE_ONEPAGELOVE_ENABLED</code></td><td>Enable the optional adapter</td><td>off</td></tr>
@@ -45,11 +59,15 @@
 </tbody></table></div></div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
-    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
-    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+    <div>
+      <div class="footer-brand">Cutline</div>
+      <p class="footer-note">An open-source art direction and motion design assistant for coding agents. Local-first, honestly labeled, working title.</p>
+    </div>
+    <div class="footer-col"><h3>Product</h3><ul class="footer-links"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion reference</a></li><li><a href="../demo/studies.html">Interactive studies</a></li></ul></div><div class="footer-col"><h3>Docs</h3><ul class="footer-links"><li><a href="../docs/quickstart.html">Quick start</a></li><li><a href="../docs/cli.html">CLI</a></li><li><a href="../docs/mcp.html">MCP</a></li><li><a href="../docs/shadcn-astro.html">Astro + shadcn</a></li><li><a href="../docs/privacy.html">Privacy</a></li></ul></div><div class="footer-col"><h3>Project</h3><ul class="footer-links"><li><a href="../docs/release.html">Release report</a></li><li><a href="../docs/status.html">Build status</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></div>
+    <div class="footer-meta"><span>Apache-2.0 · original work</span><span>No analytics · no third-party requests</span><span>Designed with the owner's shadcn theme</span></div>
   </div>
 </footer>
+<script src="../assets/site.js" defer></script>
 
 </body>
 </html>

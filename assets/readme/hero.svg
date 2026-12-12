@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Cutline: give your coding agent an art director</title>
+  <desc id="hero-desc">Two captioned studies of the same Backstop brief: a dark boundary trace and a warm instrument scale. The title reads Cutline, with the promise "Two directions from one sentence" and "A choice your agent can build with".</desc>
+  <rect width="1200" height="380" fill="#F3F0E8"/>
+
+  <!-- cutline registration marks -->
+  <g stroke="#B7B0A3" stroke-width="1.5" fill="none">
+    <path d="M28 52 V28 H52"/><path d="M1148 28 H1172 V52"/>
+    <path d="M28 328 V352 H52"/><path d="M1148 352 H1172 V328"/>
+  </g>
+
+  <!-- title block -->
+  <g>
+    <text x="64" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2" fill="#625D53">OPEN-SOURCE · LOCAL-FIRST · FOR CODING AGENTS</text>
+    <text x="64" y="184" font-family="Georgia, 'Times New Roman', serif" font-size="112" letter-spacing="-5" fill="#191816">Cutline</text>
+    <g>
+      <line x1="64" y1="208" x2="170" y2="208" stroke="#191816" stroke-width="2"/>
+      <line x1="170" y1="196" x2="170" y2="220" stroke="#191816" stroke-width="2"/>
+      <circle cx="170" cy="208" r="4.5" fill="#A34722"/>
+    </g>
+    <text x="64" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="27" fill="#625D53">Two directions from one sentence.</text>
+    <text x="64" y="294" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="27" fill="#625D53">A choice your agent can build with.</text>
+    <text x="64" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.6" fill="#625D53">MCP · CLI · 10 TOOLS · 12 STUDIES · 6 DIRECTIONS</text>
+  </g>
+
+  <!-- shared brief tag -->
+  <g transform="translate(660 16)">
+    <rect width="262" height="28" rx="14" fill="#C8F56A"/>
+    <text x="14" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.8" fill="#191816">SAME BRIEF · SAME CTA</text>
+  </g>
+
+  <!-- study A: boundary trace -->
+  <g transform="translate(660 58)">
+    <rect x="5" y="7" width="292" height="238" rx="10" fill="#191816" opacity="0.10"/>
+    <rect width="292" height="238" rx="10" fill="#101414" stroke="#34403A"/>
+    <clipPath id="card-a-clip"><rect width="292" height="238" rx="10"/></clipPath>
+    <g clip-path="url(#card-a-clip)">
+      <text x="18" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1.4" fill="#9AA8A0">A / SIGNAL</text>
+      <text x="274" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#9AA8A0">01</text>
+      <g fill="#45504B">
+        <circle cx="22" cy="58" r="1.2"/><circle cx="48" cy="58" r="1.2"/><circle cx="74" cy="58" r="1.2"/><circle cx="100" cy="58" r="1.2"/><circle cx="126" cy="58" r="1.2"/>
+        <circle cx="22" cy="84" r="1.2"/><circle cx="48" cy="84" r="1.2"/><circle cx="74" cy="84" r="1.2"/><circle cx="100" cy="84" r="1.2"/><circle cx="126" cy="84" r="1.2"/>
+        <circle cx="22" cy="110" r="1.2"/><circle cx="48" cy="110" r="1.2"/><circle cx="74" cy="110" r="1.2"/><circle cx="100" cy="110" r="1.2"/><circle cx="126" cy="110" r="1.2"/>
+        <circle cx="22" cy="136" r="1.2"/><circle cx="48" cy="136" r="1.2"/><circle cx="74" cy="136" r="1.2"/><circle cx="100" cy="136" r="1.2"/><circle cx="126" cy="136" r="1.2"/>
+      </g>
+      <line x1="210" y1="50" x2="210" y2="184" stroke="#818E83" stroke-width="2"/>
+      <line x1="204" y1="50" x2="218" y2="50" stroke="#818E83" stroke-width="2"/>
+      <line x1="204" y1="184" x2="218" y2="184" stroke="#818E83" stroke-width="2"/>
+      <g stroke="#818E83" stroke-width="1">
+        <line x1="212" y1="62" x2="220" y2="54"/><line x1="212" y1="74" x2="220" y2="66"/><line x1="212" y1="86" x2="220" y2="78"/>
+        <line x1="212" y1="98" x2="220" y2="90"/><line x1="212" y1="110" x2="220" y2="102"/><line x1="212" y1="122" x2="220" y2="114"/>
+        <line x1="212" y1="134" x2="220" y2="126"/><line x1="212" y1="146" x2="220" y2="138"/><line x1="212" y1="158" x2="220" y2="150"/>
+      </g>
+      <g fill="none" stroke="#C1FC77" stroke-width="2.2">
+        <path d="M22 62 C120 62 160 78 210 78"/>
+        <path d="M22 90 C120 90 160 102 210 102"/>
+        <path d="M22 118 C120 118 160 126 210 126"/>
+        <path d="M22 146 C120 146 160 150 210 150"/>
+        <path d="M22 174 C120 174 160 174 210 174"/>
+      </g>
+      <g fill="#C1FC77">
+        <circle cx="22" cy="62" r="3"/><circle cx="22" cy="90" r="3"/><circle cx="22" cy="118" r="3"/><circle cx="22" cy="146" r="3"/><circle cx="22" cy="174" r="3"/>
+        <circle cx="210" cy="78" r="3.4"/><circle cx="210" cy="102" r="3.4"/><circle cx="210" cy="126" r="3.4"/><circle cx="210" cy="150" r="3.4"/><circle cx="210" cy="174" r="3.4"/>
+      </g>
+      <text x="18" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1" fill="#EDF3EE">BOUNDARY TRACE</text>
+      <text x="18" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#9AA8A0">precise / dependable</text>
+    </g>
+  </g>
+
+  <!-- study B: instrument scale -->
+  <g transform="translate(880 170)">
+    <rect x="5" y="7" width="260" height="170" rx="10" fill="#191816" opacity="0.10"/>
+    <rect width="260" height="170" rx="10" fill="#FAF6E9" stroke="#D4CBB5"/>
+    <clipPath id="card-b-clip"><rect width="260" height="170" rx="10"/></clipPath>
+    <g clip-path="url(#card-b-clip)">
+      <text x="18" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1.4" fill="#6E6555">B / PLATE</text>
+      <text x="242" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#6E6555">02</text>
+      <g transform="translate(96 86)">
+        <circle r="42" fill="none" stroke="#2A261D" stroke-width="0.8" opacity="0.8"/>
+        <circle r="32" fill="none" stroke="#2A261D" stroke-width="0.8" opacity="0.7"/>
+        <circle r="38" fill="none" stroke="#2A261D" stroke-width="5" stroke-dasharray="1 5"/>
+        <circle r="26" fill="none" stroke="#857961" stroke-width="3" stroke-dasharray="1 5"/>
+        <g transform="rotate(108)">
+          <path d="M-2.5 9 L0 -38 L2.5 9 Z" fill="#AC3818"/>
+        </g>
+        <circle r="5" fill="#2A261D"/>
+        <circle r="1.8" fill="#FAF6E9"/>
+      </g>
+      <path d="M132 98 L178 118 H236" fill="none" stroke="#AC3818" stroke-width="2"/>
+      <text x="236" y="126" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1" fill="#AC3818">STOP</text>
+      <text x="16" y="148" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="1" fill="#2A261D">INSTRUMENT SCALE</text>
+      <text x="16" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#6E6555">considered · clear</text>
+    </g>
+  </g>
+</svg>

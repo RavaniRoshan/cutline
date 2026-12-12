@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2470C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="The modular monolith, trust boundaries and the shared motion model.">
 <title>Architecture · Cutline</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/fonts.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
 
 </head>
 <body>
@@ -14,12 +19,21 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
-    <span class="header-note">Local-first · Apache-2.0</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+      </details>
+    </div>
   </div>
 </header>
 <main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / architecture</p><h1>Architecture</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline is a modular monolith: a pure decision engine, explicit I/O adapters and one isolated browser worker.</p>
-<pre class="code"><code>MCP client ─┐
+<pre class="code" tabindex="0"><code>MCP client ─┐
             ├─&gt; application use cases ─&gt; domain decisions ─&gt; resolved plan
 CLI ────────┘                                  │
                                                ├─&gt; HTML studio + full page
@@ -29,7 +43,7 @@ Browser worker ─&gt; observations ─&gt; review report</code></pre>
 <h2>Decisions</h2>
 <ol><li><strong>Local-first.</strong> The catalogue, ranking, compilation and review run on this machine. No model call is made by the core. The host agent provides language reasoning.</li><li><strong>Host/server split.</strong> The host agent summarizes the repository, judges content fit and applies changes. The server supplies validated references, constraints, geometry, replayable states, exports and evidence. Repository contents are never transmitted for ranking.</li><li><strong>Ports and adapters.</strong> The domain receives data structures and returns decisions. File access, MCP objects, providers and Playwright stay in adapters.</li><li><strong>One compiler pipeline.</strong> An immutable <code>ResolvedPlan</code> feeds the visual preview, Markdown, CSS, timeline and review assertions. A template cannot invent a timing or colour that the plan does not contain.</li><li><strong>Content addressing.</strong> Normalized inputs, schema versions and renderer versions produce hashes with no timestamps or absolute machine paths. Project revisions are immutable and monotonically numbered.</li><li><strong>Bounded worker.</strong> Browser review runs in a separate process with time, origin and output limits. A crash leaves the MCP process usable.</li></ol>
 <h2>Repository map</h2>
-<div class=table-wrap><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
 <tr><td><code>src/cutline/domain/</code></td><td>Pydantic contracts, vocabulary, ranking, motion evaluator, compiler, recipes, review rules</td></tr>
 <tr><td><code>src/cutline/application/</code></td><td>Project store and use cases</td></tr>
 <tr><td><code>src/cutline/adapters/</code></td><td>MCP, CLI, SQLite catalogue, providers, evidence import, browser review</td></tr>
@@ -50,11 +64,15 @@ Browser worker ─&gt; observations ─&gt; review report</code></pre>
 <p>Hosted accounts, a crawler farm, collaborative cloud editing and a visual website builder are outside this release. See <code>docs/BUILD_STATUS.md</code> for the open gates.</p></div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
-    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
-    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+    <div>
+      <div class="footer-brand">Cutline</div>
+      <p class="footer-note">An open-source art direction and motion design assistant for coding agents. Local-first, honestly labeled, working title.</p>
+    </div>
+    <div class="footer-col"><h3>Product</h3><ul class="footer-links"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion reference</a></li><li><a href="../demo/studies.html">Interactive studies</a></li></ul></div><div class="footer-col"><h3>Docs</h3><ul class="footer-links"><li><a href="../docs/quickstart.html">Quick start</a></li><li><a href="../docs/cli.html">CLI</a></li><li><a href="../docs/mcp.html">MCP</a></li><li><a href="../docs/shadcn-astro.html">Astro + shadcn</a></li><li><a href="../docs/privacy.html">Privacy</a></li></ul></div><div class="footer-col"><h3>Project</h3><ul class="footer-links"><li><a href="../docs/release.html">Release report</a></li><li><a href="../docs/status.html">Build status</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></div>
+    <div class="footer-meta"><span>Apache-2.0 · original work</span><span>No analytics · no third-party requests</span><span>Designed with the owner's shadcn theme</span></div>
   </div>
 </footer>
+<script src="../assets/site.js" defer></script>
 
 </body>
 </html>

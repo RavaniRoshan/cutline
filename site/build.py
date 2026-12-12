@@ -73,7 +73,7 @@ def markdown(text: str) -> str:
             while index < len(lines) and not lines[index].startswith("```"):
                 code.append(lines[index])
                 index += 1
-            out.append(f'<pre class="code{" mermaid" if language == "mermaid" else ""}"><code>{esc(chr(10).join(code))}</code></pre>')
+            out.append(f'<pre class="code{" mermaid" if language == "mermaid" else ""}" tabindex="0"><code>{esc(chr(10).join(code))}</code></pre>')
             index += 1
             continue
         if not line.strip():
@@ -95,7 +95,7 @@ def markdown(text: str) -> str:
             while index < len(lines) and lines[index].lstrip().startswith("|"):
                 rows.append([cell.strip() for cell in lines[index].strip().strip("|").split("|")])
                 index += 1
-            out.append("<div class=table-wrap><table><thead><tr>" + "".join(f"<th>{inline(cell)}</th>" for cell in header) + "</tr></thead><tbody>")
+            out.append('<div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr>' + "".join(f"<th>{inline(cell)}</th>" for cell in header) + "</tr></thead><tbody>")
             for row in rows:
                 out.append("<tr>" + "".join(f"<td>{inline(cell)}</td>" for cell in row) + "</tr>")
             out.append("</tbody></table></div>")
@@ -140,22 +140,56 @@ NAV = [
     ("Gallery", "gallery.html"),
     ("Motion", "motion.html"),
     ("Docs", "docs/index.html"),
-    ("Install", "docs/quickstart.html"),
 ]
+
+FOOTER_GROUPS = {
+    "Product": [
+        ("Directions", "index.html#directions"),
+        ("Gallery", "gallery.html"),
+        ("Motion reference", "motion.html"),
+        ("Interactive studies", "demo/studies.html"),
+    ],
+    "Docs": [
+        ("Quick start", "docs/quickstart.html"),
+        ("CLI", "docs/cli.html"),
+        ("MCP", "docs/mcp.html"),
+        ("Astro + shadcn", "docs/shadcn-astro.html"),
+        ("Privacy", "docs/privacy.html"),
+    ],
+    "Project": [
+        ("Release report", "docs/release.html"),
+        ("Build status", "docs/status.html"),
+        ("Contributing", "docs/contributing.html"),
+        ("Troubleshooting", "docs/troubleshooting.html"),
+        ("Changelog", "docs/changelog.html"),
+    ],
+}
 
 
 def layout(title: str, body: str, *, depth: int = 0, description: str = "", extra_head: str = "", extra_scripts: str = "") -> str:
     up = "../" * depth
     nav = "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in NAV)
+    menu_items = nav + f'<li><a class="nav-cta" href="{up}docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li>'
+    footer_cols = "".join(
+        f'<div class="footer-col"><h3>{esc(group)}</h3><ul class="footer-links">'
+        + "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in links)
+        + "</ul></div>"
+        for group, links in FOOTER_GROUPS.items()
+    )
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2470C">
+<link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{esc(description)}">
 <title>{esc(title)} · Cutline</title>
+<link rel="stylesheet" href="{up}assets/theme.css">
+<link rel="stylesheet" href="{up}assets/fonts.css">
 <link rel="stylesheet" href="{up}assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
 {extra_head}
 </head>
 <body>
@@ -164,17 +198,30 @@ def layout(title: str, body: str, *, depth: int = 0, description: str = "", extr
   <div class="header-inner">
     <a class="brand" href="{up}index.html"><i aria-hidden="true"></i>Cutline</a>
     <nav aria-label="Primary"><ul class="nav">{nav}</ul></nav>
-    <span class="header-note">Local-first · Apache-2.0</span>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-cta" href="{up}docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel"><ul>{menu_items}</ul></div>
+      </details>
+    </div>
   </div>
 </header>
 <main id="main">{body}</main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
-    <nav aria-label="Footer"><ul class="footer-links"><li><a href="{up}docs/index.html">Documentation</a></li><li><a href="{up}docs/quickstart.html">Installation</a></li><li><a href="{up}docs/contributing.html">Contributing</a></li><li><a href="{up}docs/privacy.html">Privacy</a></li><li><a href="{up}docs/providers.html">Providers</a></li><li><a href="{up}docs/changelog.html">Changelog</a></li></ul></nav>
-    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+    <div>
+      <div class="footer-brand">Cutline</div>
+      <p class="footer-note">An open-source art direction and motion design assistant for coding agents. Local-first, honestly labeled, working title.</p>
+    </div>
+    {footer_cols}
+    <div class="footer-meta"><span>Apache-2.0 · original work</span><span>No analytics · no third-party requests</span><span>Designed with the owner's shadcn theme</span></div>
   </div>
 </footer>
+<script src="{up}assets/site.js" defer></script>
 {extra_scripts}
 </body>
 </html>"""
@@ -202,6 +249,91 @@ def study_preview(study_id: str, *, candidate_index: int = 0, compact: bool = Fa
 </div>"""
 
 
+
+def study_slip(study_id: str, candidate_index: int, letter: str, variant: str) -> str:
+    study = get_study(study_id)
+    candidate = study.candidates[candidate_index]
+    direction = get_direction(candidate.direction_id)
+    visual = render_visual(study, candidate, direction)
+    tokens = resolve_tokens(direction)
+    return f"""
+      <div class="study-slip {variant}" style="{esc(tokens.as_css_vars())}">
+        <div class="slip-head"><span>{esc(letter)} / {esc(direction.name)}</span><span>0{candidate_index + 1}</span></div>
+        <div class="slip-foot"><b>{esc(candidate.treatment_id.replace('-', ' '))}</b><span>{esc(' / '.join(study.desired_feeling[:2]))}</span></div>
+        <svg viewBox="0 0 560 340" role="img" aria-label="{esc(visual.alt)}">{visual.svg}</svg>
+      </div>"""
+
+
+def mini_study(study_id: str, candidate_index: int, label: str) -> str:
+    study = get_study(study_id)
+    candidate = study.candidates[candidate_index]
+    direction = get_direction(candidate.direction_id)
+    visual = render_visual(study, candidate, direction)
+    tokens = resolve_tokens(direction)
+    return (
+        f'<div><div class="mini-study-art" style="{esc(tokens.as_css_vars())}">'
+        f'<svg viewBox="0 0 560 340" role="img" aria-label="{esc(visual.alt)}">{visual.svg}</svg></div>'
+        f'<p class="mini-label">{esc(label)}</p></div>'
+    )
+
+
+def cta_art() -> str:
+    routes = "".join(
+        f'<path d="M18 {70 + index * 38} H120 C240 {70 + index * 38} 250 {150 + index * 10} 340 {150 + index * 10} H404" fill="none" stroke="currentColor" stroke-width="1.4" opacity="{0.9 - index * 0.1:.2f}"/>'
+        for index in range(6)
+    )
+    return f"""<svg viewBox="0 0 520 360" aria-hidden="true" focusable="false">
+      <g>{routes}</g>
+      <line x1="404" y1="34" x2="404" y2="326" stroke="currentColor" stroke-width="2"/>
+      <line x1="394" y1="34" x2="414" y2="34" stroke="currentColor" stroke-width="2"/>
+      <line x1="394" y1="326" x2="414" y2="326" stroke="currentColor" stroke-width="2"/>
+      <circle cx="404" cy="188" r="7" fill="currentColor"/>
+    </svg>"""
+
+
+def _highlight_css(line: str) -> str:
+    if line.strip().startswith("/*"):
+        return f'<span class="c">{esc(line)}</span>'
+    match = re.match(r"^(\s*)(--[a-z0-9-]+)(:\s*)([^;]+)(;.*)$", line)
+    if match:
+        return (
+            f'{esc(match.group(1))}<span class="k">{esc(match.group(2))}</span>'
+            f'{esc(match.group(3))}<span class="v">{esc(match.group(4))}</span>{esc(match.group(5))}'
+        )
+    return esc(line)
+
+
+def shadcn_excerpt() -> str:
+    from cutline.domain.compiler import shadcn_tokens_css
+
+    css = shadcn_tokens_css(get_direction("signal"), backstop_brief())
+    root_part = css.split("@theme inline", 1)[0]
+    keep = re.compile(r"^\s*--(background|foreground|primary|primary-foreground|accent|border|ring|radius|font-sans|font-serif|font-mono):")
+    lines = [line for line in root_part.splitlines() if keep.match(line)]
+    snippet = [
+        "/* excerpt · tokens-shadcn.css · signal direction */",
+        ":root {",
+        *lines,
+        "}",
+        "",
+        "@theme inline {",
+        "  --color-background: var(--background);",
+        "  --color-primary: var(--primary);",
+        "  --radius-lg: var(--radius);",
+        "}",
+    ]
+    return "\n".join(snippet)
+
+
+def theme_css_vars() -> dict[str, str]:
+    """Read the owner-supplied static theme values for swatches and labels."""
+    text = (SRC / "theme.css").read_text(encoding="utf-8")
+    root = text.split(".dark", 1)[0]
+    values = dict(re.findall(r"--([a-z0-9-]+):\s*([^;]+);", root))
+    return values
+
+
+
 def build() -> dict[str, Any]:
     catalog = load_catalog()
     manifest = catalog_manifest(catalog)
@@ -210,7 +342,9 @@ def build() -> dict[str, Any]:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / "assets").mkdir()
-    shutil.copyfile(SRC / "site.css", OUT / "assets" / "site.css")
+    for name in ("site.css", "theme.css", "fonts.css", "site.js", "favicon.svg"):
+        shutil.copyfile(SRC / name, OUT / "assets" / name)
+    shutil.copytree(SRC / "fonts", OUT / "assets" / "fonts")
     shutil.copyfile(package_assets_dir() / "cutline-catalog.js", OUT / "assets" / "cutline-catalog.js")
     studies = sorted(p.stem for p in (ROOT / "catalog" / "studies").glob("*.json"))
     directions = catalog.directions
@@ -231,70 +365,209 @@ def build() -> dict[str, Any]:
         f'<li><a class="mini-study" href="studies/{esc(study_id)}.html"><span class="mini-index">0{index + 1}</span><strong>{esc(get_study(study_id).product)}</strong><span>{esc(get_study(study_id).purpose.value)} · {esc(get_study(study_id).headline)}</span></a></li>'
         for index, study_id in enumerate(studies[:6])
     )
+    install = "uv sync --all-extras --frozen && uv run cutline demo --fixture backstop --offline"
+    slips = study_slip("s01-request-budget", 0, "A", "slip-a") + study_slip("s01-request-budget", 1, "B", "slip-b")
+    direction_order = ["signal", "plate", "press", "atelier", "workbench", "story"]
+    direction_cards = "".join(
+        f"""<li class="direction-card">
+          <div class="swatches" aria-hidden="true"><i style="background:{esc(d.colors.surface)}"></i><i style="background:{esc(d.colors.raised_surface)}"></i><i style="background:{esc(d.colors.action)}"></i><i style="background:{esc(d.colors.explanatory_accent)}"></i></div>
+          <span class="mini-label">0{index + 1} · {esc(d.id.value)}</span>
+          <h3 style="font-family:{esc(d.typography.display.font_family)}">{esc(d.name)}</h3>
+          <p>{esc(d.intent)} {esc(d.uses[:110])}</p>
+          <span class="mini-label">{esc(d.id.value)} · {esc(d.example_study_id or 'authored example')}</span>
+        </li>"""
+        for index, d in enumerate(directions[key] for key in direction_order)
+    )
+    excerpt = shadcn_excerpt()
+    excerpt_html = "\n".join(_highlight_css(line) for line in excerpt.splitlines())
+    mapping = [
+        ("--primary", "Cutline action", "var(--primary)"),
+        ("--background", "surface", "var(--background)"),
+        ("--accent", "raised surface", "var(--accent)"),
+        ("--muted-foreground", "muted text", "var(--muted-foreground)"),
+        ("--ring", "focus", "var(--ring)"),
+    ]
+    mapping_rows = "".join(
+        f'<li><span class="swatch" style="background:{esc(swatch)}"></span><span class="from">{esc(name)}</span><span class="to">{esc(role)}</span></li>'
+        for name, role, swatch in mapping
+    )
     home_body = f"""
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">Open source · local-first · for coding agents</p>
-      <h1>Give your coding agent an art director.</h1>
-      <p class="hero-lede">Start with one sentence about a product. Cutline finds relevant references without asking for URLs, composes two materially different studies of the same story, records the direction you choose and compiles a complete page plan, portable preview and design tokens.</p>
-      <div class="hero-actions"><a class="button" href="#try">Try the studies</a><a class="text-action" href="docs/quickstart.html">Read the quick start</a></div>
+      <span class="eyebrow-pill">Open source · local-first · for coding agents</span>
+      <h1>Give your coding agent an <em>art director.</em></h1>
+      <p class="hero-lede">One sentence about a product becomes two materially different studies, a recorded choice, and a complete page plan your agent can build. No URLs, accounts or paid gallery required.</p>
+      <div class="hero-actions">
+        <a class="button" href="#try">Try the studies <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="text-action" href="docs/quickstart.html">Read the quick start</a>
+      </div>
       <div class="install-block">
         <p class="mini-label">Verified in this source checkout</p>
-        <div class="command-row"><code id="install-command">{esc(install)}</code><button type="button" class="copy" data-copy-target="install-command">Copy</button></div>
-        <p class="command-note">No API key. No gallery account. A browser is optional for text and exports.</p>
+        <div class="command-row"><code id="install-command" tabindex="0" aria-label="Install command">{esc(install)}</code><button class="copy" type="button" data-copy-target="install-command">Copy</button></div>
+        <p class="command-note">A browser is optional for text, exports and the CLI. No API key is needed.</p>
       </div>
     </div>
-    <figure class="hero-figure">
-      {study_preview("s01-request-budget")}
-      <figcaption class="figure-caption">One of two studies. The other direction uses an instrument scale. Both carry the same product facts, copy and action.</figcaption>
-    </figure>
+    <div class="hero-board-wrap">
+      <div class="hero-board">
+        <span class="study-chip">Same brief · same CTA</span>
+        {slips}
+      </div>
+      <div class="hero-board-caption"><span>Two directions, one product story</span><span>Authored timings · offline</span></div>
+    </div>
   </div>
 </section>
+<div class="metric-band" aria-label="Actual catalogue counts">
+  <div class="metric-inner">
+    <div class="metric"><strong>{counts.directions:02d}</strong><span>Directions</span></div>
+    <div class="metric"><strong>{counts.original_studies:02d}</strong><span>Original studies</span></div>
+    <div class="metric"><strong>{len({get_study(item).purpose for item in studies}):02d}</strong><span>Story purposes</span></div>
+    <div class="metric"><strong>10</strong><span>MCP tools</span></div>
+    <div class="metric"><strong>{counts.original_recipes:02d}</strong><span>Recipes</span></div>
+  </div>
+</div>
 
 <section class="band" id="try">
   <div class="section-inner">
-    <div class="section-head"><div><p class="eyebrow">01 / Try it</p><h2>Your sentence, two directions.</h2></div><p class="section-lede">The embedded studio is the real product surface: edit the brief facts, play or scrub both studies, inspect timeline landmarks and create a portable selection. No network is used.</p></div>
-    <div class="embed-frame">
-      <iframe src="demo/studies.html" title="Cutline interactive direction studies for Backstop"></iframe>
+    <div class="section-head">
+      <div><p class="eyebrow">01 / The comparison</p><h2>Two directions. One decision.</h2></div>
+      <p class="section-lede">The embedded studio is the real product surface, not a video. Edit the brief facts, play or scrub both studies, inspect the timeline landmarks and export a portable selection. Everything here runs offline.</p>
+    </div>
+    <div class="tray embed-frame">
+      <div class="surface">
+        <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-url">studies.html · Backstop · revision 1</span><span class="browser-tag">Interactive · no network</span></div>
+        <iframe src="demo/studies.html" title="Cutline interactive direction studies for Backstop"></iframe>
+      </div>
     </div>
     <p class="embed-note">Prefer a full window? <a href="demo/studies.html">Open the studies directly</a>. The file also works from <code>file://</code> after download.</p>
   </div>
 </section>
 
-<section class="band alt" id="directions">
+<section class="band tint">
   <div class="section-inner">
-    <div class="section-head"><div><p class="eyebrow">02 / Six starting families</p><h2>A direction is more than a palette.</h2></div><p class="section-lede">Each family changes composition, type, visual device and motion together. Content, assets and the story still decide the geometry.</p></div>
+    <div class="section-head">
+      <div><p class="eyebrow">02 / The mechanism</p><h2>From a doubt to a buildable plan.</h2></div>
+      <p class="section-lede">Cutline does not generate a mood board. It resolves facts, references, layout, type, colour and motion into one plan, then derives every artifact from it.</p>
+    </div>
+    <div class="bento">
+      <article class="bento-card wide">
+        <div><span class="step-number">01 · Brief</span><h3>Start with a doubt.</h3><p>One sentence, the visitor's question, the action and a state change. Missing commercial facts stay missing.</p></div>
+        <div class="bento-art mini-brief" aria-label="Example brief fields">
+          <div class="mini-brief-row"><span>Product</span><b>Backstop</b></div>
+          <div class="mini-brief-row"><span>Action</span><b>Read the example</b></div>
+          <div class="mini-brief-row"><span>States</span><b>Agent requests → Budget reached</b></div>
+          <div class="doubt">Will another request cross the boundary?</div>
+        </div>
+      </article>
+      <article class="bento-card narrow">
+        <div><span class="step-number">02 · References</span><h3>Rank what to borrow.</h3><p>Each reference gets one job and a reason to reject it. No gallery dump, no invented observation.</p></div>
+        <div class="bento-art ref-row">
+          <span class="ref-chip">Trace · explanation</span><span class="ref-chip">Gauge · precision</span><span class="ref-chip">Rail · sequence</span><span class="ref-chip">Index · art direction</span>
+        </div>
+      </article>
+      <article class="bento-card narrow ink">
+        <div><span class="step-number">03 · Studies</span><h3>Same copy. New device.</h3><p>At least two of composition, visual device and sequence must differ. A colour swap is rejected.</p></div>
+        <div class="bento-art mini-studies">{mini_study("s01-request-budget", 0, "A / boundary trace")}{mini_study("s01-request-budget", 1, "B / instrument scale")}</div>
+      </article>
+      <article class="bento-card wide">
+        <div><span class="step-number">04 · Plan</span><h3>Compile once, then hand off.</h3><p>The same resolved plan feeds the preview, Markdown, tokens, timeline and review assertions. A template cannot invent a timing.</p></div>
+        <div class="bento-art artifact-stack">
+          <div class="artifact-row accent"><b>DESIGN.md</b><span>tokens + rationale</span></div>
+          <div class="artifact-row"><b>MOTION.md</b><span>trigger · curve · reduced</span></div>
+          <div class="artifact-row"><b>PAGE.md</b><span>sections · acceptance</span></div>
+          <div class="artifact-row"><b>preview.html</b><span>settled + interactive</span></div>
+          <div class="artifact-row"><b>tokens-shadcn.css</b><span>your block system</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="directions">
+  <div class="section-inner">
+    <div class="section-head">
+      <div><p class="eyebrow">03 / Six starting families</p><h2>A direction is more than a palette.</h2></div>
+      <p class="section-lede">Each family changes composition, type, visual device and motion together. Product content, assets and brand locks still decide the geometry.</p>
+    </div>
     <ul class="direction-grid">{direction_cards}</ul>
   </div>
 </section>
 
+<section class="band tint">
+  <div class="section-inner">
+    <div class="split">
+      <div>
+        <p class="eyebrow">04 / For Astro + shadcn</p>
+        <h2>Keep your blocks. Change the argument.</h2>
+        <p class="section-lede">Cutline compiles a direction into <code>tokens-shadcn.css</code>: the shadcn variable contract plus the <code>@theme inline</code> bridge Tailwind v4 expects. Drop it into an Astro project, keep your shadcn blocks, and let the direction govern the theme.</p>
+        <ul class="mapping-list">{mapping_rows}</ul>
+        <p><a class="text-action" href="docs/shadcn-astro.html">Read the Astro + shadcn guide</a></p>
+      </div>
+      <div class="code-card">
+        <div class="code-head"><span>tokens-shadcn.css · excerpt</span><button type="button" data-copy-target="shadcn-excerpt">Copy</button></div>
+        <pre class="code-body" id="shadcn-excerpt" tabindex="0" aria-label="shadcn token excerpt"><code>{excerpt_html}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="section-inner">
-    <div class="section-head"><div><p class="eyebrow">03 / Original collection</p><h2>Twelve studies, counted honestly.</h2></div><p class="section-lede">Original work is counted separately from live references. The public live collection is a development build until real reviewed sources exist.</p></div>
-    <div class="count-strip"><div><strong>{counts.original_studies}</strong><span>original studies</span></div><div><strong>{counts.original_lessons}</strong><span>original lessons</span></div><div><strong>{counts.live_lessons}</strong><span>live references</span></div><div><strong>{counts.directions}</strong><span>directions</span></div><div><strong>{counts.original_recipes}</strong><span>recipes</span></div></div>
-    <ul class="mini-gallery">{gallery_cards}</ul>
-    <p class="small-note">The public collection gate is <strong>{esc(manifest["public_collection_gate"]["status"])}</strong>: {esc("; ".join(manifest["public_collection_gate"]["open"]) or "all listed gates met")}. No live site was invented to fill it.</p>
-    <a class="text-action" href="gallery.html">Open the gallery →</a>
-  </div>
-</section>
-
-<section class="band dark">
-  <div class="section-inner split">
-    <div><p class="eyebrow">04 / What it refuses to do</p><h2>No fake proof. No hidden model call.</h2><p>The host agent supplies language judgment. Cutline supplies validated references, exact geometry, replayable states and evidence. Illustrative examples are labeled. A missing measurement stays unknown. Remote research is off unless you configure it.</p></div>
-    <ul class="principle-list"><li><strong>Two studies, one story.</strong> Same facts and CTA; different composition, device and sequence.</li><li><strong>A plan, not a vibe.</strong> One resolved plan feeds the preview, Markdown, tokens and timeline.</li><li><strong>Accessible by default.</strong> Settled results are readable without JavaScript; motion has a reduced state.</li><li><strong>Local.</strong> The core needs no paid API, account or hosted database.</li></ul>
+    <div class="status-panel">
+      <div>
+        <p class="eyebrow">05 / Status</p>
+        <h2>What is real, what is open.</h2>
+        <p class="section-lede">The offline original collection is complete. The public live collection is a development build until real reviewed sources exist. No gap was filled with an invented site, metric or rating.</p>
+        <a class="text-action" href="docs/release.html">Read the release report</a>
+      </div>
+      <div class="status-cols">
+        <div class="status-col">
+          <h3>Verified here</h3>
+          <ul class="status-list">
+            <li><span class="yes">✓</span>197 Python tests, including 30 browser tests; 6 studio tests</li>
+            <li><span class="yes">✓</span>12 studies across 6 directions and all 5 purposes</li>
+            <li><span class="yes">✓</span>Fresh wheel install and a real stdio MCP client</li>
+            <li><span class="yes">✓</span>Search p95 65.5 ms · page runtime 2.96 KiB gzip</li>
+          </ul>
+        </div>
+        <div class="status-col">
+          <h3>Still open</h3>
+          <ul class="status-list">
+            <li><span class="open">○</span>Live references: 0/30 domains, 0/60 lessons (gate open)</li>
+            <li><span class="open">○</span>Human evaluation and the A/B/C comparison: not run</li>
+            <li><span class="open">○</span>Firefox/WebKit; Windows/macOS not exercised locally</li>
+            <li><span class="open">○</span>Live One Page Love check; approved visual-drift baseline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="band">
-  <div class="section-inner two-col">
-    <div><p class="eyebrow">05 / Start</p><h2>Three commands.</h2><pre class="code"><code>uv sync --all-extras --frozen
-pnpm --dir studio install --frozen-lockfile
-uv run cutline demo --fixture backstop --offline</code></pre><p>Open <code>artifacts/demo-backstop/studies.html</code>.</p></div>
-    <div><p class="eyebrow">06 / Handoff</p><h2>Then give it to your agent.</h2><p>Register the MCP server or call the CLI. The companion workflow reads the product first, assigns a job to each reference and verifies the rendered result.</p><pre class="code"><code>codex mcp add cutline -- cutline serve --stdio
-claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre><p class="small-note">Client syntax changes. Verify the current help before release.</p></div>
+  <div class="section-inner">
+    <div class="cta-panel">
+      <div class="cta-art" aria-hidden="true">{cta_art()}</div>
+      <div>
+        <p class="eyebrow">Start</p>
+        <h2>Give your agent a direction.</h2>
+        <p>One sentence in. Two studies, a recorded choice and a plan your agent can build out. The core runs locally.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="docs/quickstart.html">Read the quick start <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button ghost" href="docs/release.html">Release report <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </div>
 </section>"""
+    write(
+        OUT / "index.html",
+        layout(
+            "Give your coding agent an art director",
+            home_body,
+            description="Cutline is a free, local-first art direction and motion design assistant for coding agents.",
+        ),
+    )
     write(OUT / "index.html", layout("Give your coding agent an art director", home_body, description="Cutline is a free, local-first art direction and motion design assistant for coding agents.", extra_scripts=f'<script>document.querySelectorAll("[data-copy-target]").forEach(button => button.addEventListener("click", async () => {{ const target = document.getElementById(button.dataset.copyTarget); if (!target) return; try {{ await navigator.clipboard.writeText(target.textContent); button.textContent = "Copied"; }} catch {{ button.textContent = "Select and copy"; const range = document.createRange(); range.selectNodeContents(target); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); }} }}));</script>'))
 
     # -- gallery -----------------------------------------------------------
@@ -364,7 +637,7 @@ claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre><p
                     f"<tr><td><code>{esc(track.target)}</code></td><td>{esc(track.property)}</td><td>{track.start_ms} ms</td><td>{track.duration_ms} ms</td><td><code>{esc(track.ease)}</code></td></tr>"
                     for track in scene.tracks
                 )
-                detail = f'<p class="small-note">{esc(scene.reason)}</p><div class="table-wrap"><table><thead><tr><th>Target</th><th>Property</th><th>Start</th><th>Duration</th><th>Ease</th></tr></thead><tbody>{tracks}</tbody></table></div><p class="small-note">Trigger {esc(scene.trigger.kind)} · {scene.duration_ms} ms total · reduced: {esc(scene.reduced.mode)} · interruption: {esc(scene.interruption)} · replay: {esc(scene.replay)}</p>'
+                detail = f'<p class="small-note">{esc(scene.reason)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Motion tracks"><table><thead><tr><th>Target</th><th>Property</th><th>Start</th><th>Duration</th><th>Ease</th></tr></thead><tbody>{tracks}</tbody></table></div><p class="small-note">Trigger {esc(scene.trigger.kind)} · {scene.duration_ms} ms total · reduced: {esc(scene.reduced.mode)} · interruption: {esc(scene.interruption)} · replay: {esc(scene.replay)}</p>'
             else:
                 detail = '<p class="small-note">Static composition, compared as a still. No decorative entrance.</p>'
             rows.append(f"<li><h3>{esc(candidate.label)}</h3><p class=\"mini-label\">{esc(direction.name)} · {esc(candidate.treatment_id)}</p>{detail}<p class=\"small-note\"><strong>Fallback:</strong> {esc(direction.fallback)}</p></li>")
@@ -387,6 +660,7 @@ claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre><p
         "contributing": ROOT / "docs" / "contributing.md",
         "troubleshooting": ROOT / "docs" / "troubleshooting.md",
         "architecture": ROOT / "docs" / "architecture.md",
+        "shadcn-astro": ROOT / "docs" / "shadcn-astro.md",
         "changelog": ROOT / "CHANGELOG.md",
         "status": ROOT / "docs" / "BUILD_STATUS.md",
         "release": ROOT / "docs" / "RELEASE.md",
@@ -401,6 +675,7 @@ claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre><p
         "contributing": "Contributing",
         "troubleshooting": "Troubleshooting",
         "architecture": "Architecture",
+        "shadcn-astro": "Astro + shadcn",
         "changelog": "Changelog",
         "status": "Build status",
         "release": "Release report",
@@ -450,6 +725,7 @@ def _doc_blurb(key: str) -> str:
         "contributing": "Add a reviewed lesson or a motion recipe, and keep the proof honest.",
         "troubleshooting": "Browser, index, revision, DESIGN.md merge and path problems.",
         "architecture": "The modular monolith, trust boundaries and the shared motion model.",
+        "shadcn-astro": "Use Cutline's exported shadcn/Tailwind v4 tokens in an Astro project.",
         "changelog": "What changed in this development release.",
         "status": "Milestone gates, verified evidence, open external dependencies and remaining human checks.",
         "release": "Final sign-off, test results, release readiness and remaining risks.",

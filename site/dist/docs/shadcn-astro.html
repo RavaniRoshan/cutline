@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2470C">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Use Cutline&#x27;s exported shadcn/Tailwind v4 tokens in an Astro project.">
+<title>Astro + shadcn · Cutline</title>
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add("js");</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <details class="nav-menu">
+        <summary>Menu</summary>
+        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / shadcn-astro</p><h1>Astro + shadcn</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline does not install shadcn or replace your components. It exports a theme that fits the shadcn/Tailwind v4 variable contract, so your existing blocks keep their structure while the direction changes the argument.</p>
+<h2>What Cutline writes</h2>
+<p>Every selected revision includes <code>tokens-shadcn.css</code>:</p>
+<pre class="code" tabindex="0"><code>:root {
+  --background: #101414;       /* Cutline surface */
+  --foreground: #EDF3EE;       /* Cutline body */
+  --primary: #C1FC77;          /* Cutline action */
+  --primary-foreground: #101414;
+  --radius: 10px;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Arial, Helvetica, sans-serif;
+  --font-mono: &quot;Courier New&quot;, Courier, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --radius-lg: var(--radius);
+}</code></pre>
+<p>Values come from the chosen Cutline direction and any brand locks in the brief. The exported file also includes the rest of the shadcn roles (<code>card</code>, <code>popover</code>, <code>secondary</code>, <code>muted</code>, <code>accent</code>, <code>destructive</code>, <code>border</code>, <code>input</code>, <code>ring</code>, five chart roles) and the <code>@theme inline</code> bridge Tailwind v4 expects. Comments map each variable back to its Cutline role.</p>
+<p>One theme is exported. A <code>.dark</code> variant is a decision for your design system; Cutline does not invert a palette and call it dark mode.</p>
+<h2>Astro setup</h2>
+<p>Create or use an Astro project with Tailwind v4 and shadcn:</p>
+<pre class="code" tabindex="0"><code>npm create astro@latest my-site
+cd my-site
+npx shadcn@latest init -d --template astro</code></pre>
+<p>Copy the exported file next to your global styles, then import it <strong>after</strong> Tailwind and your shadcn base variables:</p>
+<pre class="code" tabindex="0"><code>---
+import &quot;../styles/global.css&quot;;
+---</code></pre>
+<pre class="code" tabindex="0"><code>/* src/styles/global.css */
+@import &quot;tailwindcss&quot;;
+@import &quot;./tokens-shadcn.css&quot;;</code></pre>
+<p>Add components from the registry as usual:</p>
+<pre class="code" tabindex="0"><code>npx shadcn@latest add button card badge separator</code></pre>
+<p>Then use them with real content:</p>
+<pre class="code" tabindex="0"><code>---
+import { Button } from &quot;@/components/ui/button&quot;;
+import { Card, CardContent, CardHeader, CardTitle } from &quot;@/components/ui/card&quot;;
+---
+
+&lt;section class=&quot;mx-auto max-w-5xl px-6 py-24&quot;&gt;
+  &lt;p class=&quot;font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground&quot;&gt;One direction&lt;/p&gt;
+  &lt;h1 class=&quot;mt-4 font-serif text-5xl leading-[0.98] tracking-tight&quot;&gt;A hard limit should look like a decision.&lt;/h1&gt;
+  &lt;div class=&quot;mt-8 grid gap-4 md:grid-cols-2&quot;&gt;
+    &lt;Card&gt;
+      &lt;CardHeader&gt;&lt;CardTitle&gt;The trace&lt;/CardTitle&gt;&lt;/CardHeader&gt;
+      &lt;CardContent class=&quot;pt-0 text-muted-foreground&quot;&gt;Requests advance and stop at one fixed boundary.&lt;/CardContent&gt;
+    &lt;/Card&gt;
+    &lt;Card&gt;
+      &lt;CardHeader&gt;&lt;CardTitle&gt;The instrument&lt;/CardTitle&gt;&lt;/CardHeader&gt;
+      &lt;CardContent class=&quot;pt-0 text-muted-foreground&quot;&gt;A pointer reaches the threshold and the annotation names it.&lt;/CardContent&gt;
+    &lt;/Card&gt;
+  &lt;/div&gt;
+  &lt;Button class=&quot;mt-8 rounded-full&quot;&gt;Read the example&lt;/Button&gt;
+&lt;/section&gt;</code></pre>
+<h2>Keep the design honest</h2>
+<ul><li>Use the direction&#x27;s composition as well as its colours. A shadcn block with the default grid and a new primary colour is still the default page.</li><li>Keep your accessibility behaviour: focus states, labels, reduced motion and the no-JS result. <code>tokens-shadcn.css</code> changes theme values only.</li><li>Replace placeholder cards with real product states or clearly labeled examples.</li><li>Do not add a customer, price or benchmark that the brief did not supply.</li><li>Inspect the page at 390 and 1440 px after the theme change. A component library does not guarantee a composition.</li></ul>
+<h2>The site&#x27;s own theme</h2>
+<p>The Cutline product site you are reading uses a warm orange shadcn preset supplied by the project owner, with self-hosted Plus Jakarta Sans, Lora and IBM Plex Mono. It is a demonstration of the same variable contract, not a Cutline direction and not a required style for your project. The theme source lives at <code>site/src/theme.css</code>; the three font families are self-hosted under the SIL Open Font License.</p></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Cutline</div>
+      <p class="footer-note">An open-source art direction and motion design assistant for coding agents. Local-first, honestly labeled, working title.</p>
+    </div>
+    <div class="footer-col"><h3>Product</h3><ul class="footer-links"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion reference</a></li><li><a href="../demo/studies.html">Interactive studies</a></li></ul></div><div class="footer-col"><h3>Docs</h3><ul class="footer-links"><li><a href="../docs/quickstart.html">Quick start</a></li><li><a href="../docs/cli.html">CLI</a></li><li><a href="../docs/mcp.html">MCP</a></li><li><a href="../docs/shadcn-astro.html">Astro + shadcn</a></li><li><a href="../docs/privacy.html">Privacy</a></li></ul></div><div class="footer-col"><h3>Project</h3><ul class="footer-links"><li><a href="../docs/release.html">Release report</a></li><li><a href="../docs/status.html">Build status</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/troubleshooting.html">Troubleshooting</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></div>
+    <div class="footer-meta"><span>Apache-2.0 · original work</span><span>No analytics · no third-party requests</span><span>Designed with the owner's shadcn theme</span></div>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+
+</body>
+</html>

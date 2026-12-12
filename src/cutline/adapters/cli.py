@@ -17,6 +17,7 @@ from cutline.adapters.catalog import (
     removal_plan,
     request_removal,
 )
+from cutline.adapters.providers import ProviderRegistry
 from cutline.application.projects import ProjectStore
 from cutline.application.service import CutlineService
 from cutline.data import (
@@ -27,7 +28,7 @@ from cutline.data import (
     get_study,
     package_assets_dir,
 )
-from cutline.domain.compiler import compose_full_page, compose_study_pair
+from cutline.domain.compiler import compose_full_page, compose_study_pair, shadcn_tokens_css
 from cutline.domain.models import Brief, CutlineError
 from cutline.paths import default_data_dir
 
@@ -47,7 +48,7 @@ def _service(args: argparse.Namespace) -> CutlineService:
     catalog = load_catalog()
     index_path = default_data_dir() / "catalog" / "catalog.sqlite"
     index = CatalogIndex(catalog, index_path)
-    return CutlineService(_store(args), catalog, index)
+    return CutlineService(_store(args), catalog, index, ProviderRegistry.from_env())
 
 
 def _authorized(path: str | Path, root: str | Path | None = None) -> Path:
@@ -392,6 +393,7 @@ def cmd_demo(args: argparse.Namespace) -> int:
         "MOTION.md": full.motion_md,
         "PAGE.md": full.page_md,
         "tokens.css": full.tokens_css,
+        "tokens-shadcn.css": shadcn_tokens_css(get_direction(first.direction_id), brief),
         "timeline.json": json.dumps(full.timeline, indent=2) + "\n",
         "brief.json": brief.model_dump_json(indent=2) + "\n",
     }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cutline">
+  <rect width="64" height="64" rx="16" fill="#F2470C"/>
+  <g fill="#0B0A09">
+    <path d="M16 19 L44 13 L44 19 L16 25 Z"/>
+    <path d="M16 30 L48 23 L48 29 L16 36 Z"/>
+    <path d="M16 41 L52 33 L52 39 L16 47 Z"/>
+  </g>
+</svg>
