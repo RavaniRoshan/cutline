@@ -19,38 +19,48 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / contributing</p><h1>Contributing</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline accepts two kinds of contribution: data records and code. Review them separately.</p>
-<h2>Before you start</h2>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / contributing</p><h1>Contributing</h1><p class="small-note">Add a reviewed lesson or a motion recipe, and keep the proof honest.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contributing.html" aria-current="page">Contributing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#before-you-start">Before you start</a></li><li class="level-2"><a href="#a-new-section-lesson">A new section lesson</a></li><li class="level-2"><a href="#a-motion-recipe">A motion recipe</a></li><li class="level-2"><a href="#code">Code</a></li><li class="level-2"><a href="#removal-and-corrections">Removal and corrections</a></li><li class="level-2"><a href="#review-checklist">Review checklist</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><p>Cutline accepts two kinds of contribution: data records and code. Review them separately.</p>
+<h2 id="before-you-start">Before you start</h2>
 <pre class="code" tabindex="0"><code>uv sync --all-extras --frozen
 pnpm --dir studio install --frozen-lockfile
 pnpm --dir studio build
 uv run pytest -m &quot;not browser&quot;</code></pre>
 <p>Add a passing test and, for a real fix, one intentionally failing test that demonstrates the defect it repairs. Keep the change narrow.</p>
-<h2>A new section lesson</h2>
+<h2 id="a-new-section-lesson">A new section lesson</h2>
 <p>A section contribution is a JSON record in <code>catalog/sections/</code> (or staged with <code>cutline catalog add --file</code>). Include:</p>
 <ul><li>The canonical source link and the date you actually inspected it.</li><li>The section role and the visitor question.</li><li>What you observed, why it helps, and a case where it fails.</li><li>The evidence category (<code>observed_dom</code>, <code>observed_event</code>, <code>sampled_frames</code>, <code>inferred</code>, <code>authored</code> or <code>unknown</code>).</li><li>Per-field media permissions and attribution.</li><li>A text alternative for every visual.</li></ul>
 <p>Do not invent an observation from a brand&#x27;s reputation. Do not copy a gallery&#x27;s review, arrangement or images. A link does not grant rights to its media. If you did not open the page, say so.</p>
 <pre class="code" tabindex="0"><code>uv run cutline catalog add --file my-record.json
 uv run cutline catalog validate --strict</code></pre>
 <p>The record stays <code>pending</code> in staging until a curator reviews it.</p>
-<h2>A motion recipe</h2>
+<h2 id="a-motion-recipe">A motion recipe</h2>
 <p>Include the starting and ending state, trigger, tracks, interruption, mobile behavior, static fallback and a reproducible demo. Timings are authored proposals; a screenshot cannot establish an easing curve. Never infer an exact library or shader from pixels.</p>
-<h2>Code</h2>
+<h2 id="code">Code</h2>
 <ul><li>Python: Ruff line length 100 (long authored HTML strings are exempt), type-friendly Pydantic v2 boundaries. Run <code>uv run ruff check src scripts tests</code>.</li><li>TypeScript: strict mode. Run <code>pnpm --dir studio run typecheck</code> and <code>pnpm --dir studio test</code>.</li><li>Public contracts: change the Pydantic model, regenerate with <code>uv run python scripts/generate_schemas.py</code>, and commit the generated JSON Schema and TypeScript views. Add a change-log entry.</li><li>Never add a dependency for a capability the standard library already provides.</li><li>Do not add network access to the core path.</li></ul>
-<h2>Removal and corrections</h2>
+<h2 id="removal-and-corrections">Removal and corrections</h2>
 <p>If you own material that should be corrected or removed, open a removal request with the record ID, the affected media, and the requested action. Use this template:</p>
 <pre class="code" tabindex="0"><code>Record ID:
 URL or media:
@@ -59,8 +69,9 @@ Requested action (correct / remove metadata / remove media / remove record):
 Evidence:
 Date:</code></pre>
 <p>A maintainer will verify the record, generate a removal manifest, invalidate dependent thumbnails and reindex. Nothing is sent to the source automatically.</p>
-<h2>Review checklist</h2>
-<ul><li>[ ] The change is scoped to the issue.</li><li>[ ] No customer, price, benchmark or measurement was invented.</li><li>[ ] Illustrative examples are labeled in the UI.</li><li>[ ] Reduced motion, keyboard, touch and no-JS behavior were checked where applicable.</li><li>[ ] Tests pass and the generated contracts have no drift.</li><li>[ ] No secret or machine path is in an artifact.</li></ul></div></section></main>
+<h2 id="review-checklist">Review checklist</h2>
+<ul><li>[ ] The change is scoped to the issue.</li><li>[ ] No customer, price, benchmark or measurement was invented.</li><li>[ ] Illustrative examples are labeled in the UI.</li><li>[ ] Reduced motion, keyboard, touch and no-JS behavior were checked where applicable.</li><li>[ ] Tests pass and the generated contracts have no drift.</li><li>[ ] No secret or machine path is in an artifact.</li></ul></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

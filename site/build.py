@@ -19,7 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from cutline.adapters.catalog import catalog_manifest, load_catalog  # noqa: E402
-from cutline.data import backstop_brief, catalog_version, get_direction, get_study, package_assets_dir  # noqa: E402
+from cutline.data import (  # noqa: E402
+    backstop_brief,
+    catalog_version,
+    get_direction,
+    get_study,
+    package_assets_dir,
+)
 from cutline.domain.color import resolve_tokens  # noqa: E402
 from cutline.domain.compiler import compose_study_pair  # noqa: E402
 from cutline.html.visuals import render_visual  # noqa: E402
@@ -51,8 +57,9 @@ def _doc_href(href: str) -> str:
     return href
 
 
-def markdown(text: str) -> str:
+def markdown(text: str, toc: list[dict[str, Any]] | None = None) -> str:
     lines = text.splitlines()
+    used_ids: set[str] = set()
     out: list[str] = []
     index = 0
     paragraph: list[str] = []
@@ -84,7 +91,18 @@ def markdown(text: str) -> str:
         if heading:
             flush()
             level = len(heading.group(1))
-            out.append(f"<h{level}>{inline(heading.group(2))}</h{level}>")
+            title = heading.group(2).strip()
+            plain = re.sub(r"[`*_\[\]()]", "", title)
+            slug = re.sub(r"[^a-z0-9]+", "-", plain.lower()).strip("-") or f"section-{index}"
+            base_slug = slug
+            counter = 2
+            while slug in used_ids:
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            used_ids.add(slug)
+            if toc is not None:
+                toc.append({"level": level, "title": plain, "id": slug})
+            out.append(f'<h{level} id="{slug}">{inline(title)}</h{level}>')
             index += 1
             continue
         if line.lstrip().startswith("|") and index + 1 < len(lines) and re.match(r"^\s*\|?[\s:|-]+\|", lines[index + 1]):
@@ -166,10 +184,22 @@ FOOTER_GROUPS = {
 }
 
 
-def layout(title: str, body: str, *, depth: int = 0, description: str = "", extra_head: str = "", extra_scripts: str = "") -> str:
+def layout(
+    title: str,
+    body: str,
+    *,
+    depth: int = 0,
+    description: str = "",
+    extra_head: str = "",
+    extra_scripts: str = "",
+    current: str | None = None,
+) -> str:
     up = "../" * depth
-    nav = "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in NAV)
-    menu_items = nav + f'<li><a class="nav-cta" href="{up}docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li>'
+    nav_items = "".join(
+        f'<li><a href="{up}{href}"{" aria-current=\"page\"" if current == label else ""}><span class="index">0{index + 1}</span>{esc(label)}</a></li>'
+        for index, (label, href) in enumerate(NAV)
+    )
+    menu_items = nav_items + f'<li><a class="menu-cta" href="{up}docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li>'
     footer_cols = "".join(
         f'<div class="footer-col"><h3>{esc(group)}</h3><ul class="footer-links">'
         + "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in links)
@@ -197,18 +227,20 @@ def layout(title: str, body: str, *, depth: int = 0, description: str = "", extr
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{up}index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav">{nav}</ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav">{nav_items}</ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="{up}docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="{up}docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul>{menu_items}</ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul>{menu_items}</ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
 <main id="main">{body}</main>
 <footer class="site-footer">
@@ -274,6 +306,19 @@ def mini_study(study_id: str, candidate_index: int, label: str) -> str:
         f'<div><div class="mini-study-art" style="{esc(tokens.as_css_vars())}">'
         f'<svg viewBox="0 0 560 340" role="img" aria-label="{esc(visual.alt)}">{visual.svg}</svg></div>'
         f'<p class="mini-label">{esc(label)}</p></div>'
+    )
+
+
+def study_art_only(study_id: str, candidate_index: int = 0) -> str:
+    study = get_study(study_id)
+    candidate = study.candidates[candidate_index]
+    direction = get_direction(candidate.direction_id)
+    visual = render_visual(study, candidate, direction)
+    tokens = resolve_tokens(direction)
+    return (
+        f'<div class="card-art" style="{esc(tokens.as_css_vars())}">'
+        f'<svg viewBox="0 0 560 340" role="img" aria-label="{esc(visual.alt)}">{visual.svg}</svg>'
+        "</div>"
     )
 
 
@@ -361,10 +406,6 @@ def build() -> dict[str, Any]:
         f"""<li class="direction-card"><span class="swatches" aria-hidden="true"><i style="background:{esc(d.colors.surface)}"></i><i style="background:{esc(d.colors.action)}"></i><i style="background:{esc(d.colors.explanatory_accent)}"></i></span><h3>{esc(d.name)}</h3><p>{esc(d.intent)}</p><span class="mini-label">{esc(d.id.value)} · {esc(', '.join(p.value for p in d.applicable_purposes[:3]))}</span></li>"""
         for d in (directions[key] for key in direction_order)
     )
-    gallery_cards = "".join(
-        f'<li><a class="mini-study" href="studies/{esc(study_id)}.html"><span class="mini-index">0{index + 1}</span><strong>{esc(get_study(study_id).product)}</strong><span>{esc(get_study(study_id).purpose.value)} · {esc(get_study(study_id).headline)}</span></a></li>'
-        for index, study_id in enumerate(studies[:6])
-    )
     install = "uv sync --all-extras --frozen && uv run cutline demo --fixture backstop --offline"
     slips = study_slip("s01-request-budget", 0, "A", "slip-a") + study_slip("s01-request-budget", 1, "B", "slip-b")
     direction_order = ["signal", "plate", "press", "atelier", "workbench", "story"]
@@ -394,26 +435,31 @@ def build() -> dict[str, Any]:
     home_body = f"""
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-copy">
+    <div class="hero-eyebrow">
       <span class="eyebrow-pill">Open source · local-first · for coding agents</span>
+      <span class="hero-index">Design review desk / 01</span>
+    </div>
+    <div class="hero-masthead">
       <h1>Give your coding agent an <em>art director.</em></h1>
-      <p class="hero-lede">One sentence about a product becomes two materially different studies, a recorded choice, and a complete page plan your agent can build. No URLs, accounts or paid gallery required.</p>
-      <div class="hero-actions">
-        <a class="button" href="#try">Try the studies <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="text-action" href="docs/quickstart.html">Read the quick start</a>
-      </div>
-      <div class="install-block">
-        <p class="mini-label">Verified in this source checkout</p>
-        <div class="command-row"><code id="install-command" tabindex="0" aria-label="Install command">{esc(install)}</code><button class="copy" type="button" data-copy-target="install-command">Copy</button></div>
-        <p class="command-note">A browser is optional for text, exports and the CLI. No API key is needed.</p>
+      <div class="hero-aside">
+        <p class="hero-lede">One sentence about a product becomes two materially different studies, a recorded choice, and a complete page plan your agent can build. No URLs, accounts or paid gallery required.</p>
+        <div class="hero-actions">
+          <a class="button" href="#try">Try the studies <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="text-action" href="docs/quickstart.html">Read the quick start</a>
+        </div>
+        <div class="install-block">
+          <p class="mini-label">Verified in this source checkout</p>
+          <div class="command-row"><code id="install-command" tabindex="0" aria-label="Install command">{esc(install)}</code><button class="copy" type="button" data-copy-target="install-command">Copy</button></div>
+          <p class="command-note">A browser is optional for text, exports and the CLI. No API key is needed.</p>
+        </div>
       </div>
     </div>
-    <div class="hero-board-wrap">
-      <div class="hero-board">
+    <div class="hero-shelf-wrap">
+      <div class="hero-shelf">
         <span class="study-chip">Same brief · same CTA</span>
         {slips}
       </div>
-      <div class="hero-board-caption"><span>Two directions, one product story</span><span>Authored timings · offline</span></div>
+      <div class="hero-shelf-caption"><span>Fig. 01 · Two directions from one sentence</span><span>Authored timings · offline · 390 / 1440 px</span></div>
     </div>
   </div>
 </section>
@@ -568,7 +614,7 @@ def build() -> dict[str, Any]:
             description="Cutline is a free, local-first art direction and motion design assistant for coding agents.",
         ),
     )
-    write(OUT / "index.html", layout("Give your coding agent an art director", home_body, description="Cutline is a free, local-first art direction and motion design assistant for coding agents.", extra_scripts=f'<script>document.querySelectorAll("[data-copy-target]").forEach(button => button.addEventListener("click", async () => {{ const target = document.getElementById(button.dataset.copyTarget); if (!target) return; try {{ await navigator.clipboard.writeText(target.textContent); button.textContent = "Copied"; }} catch {{ button.textContent = "Select and copy"; const range = document.createRange(); range.selectNodeContents(target); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); }} }}));</script>'))
+    write(OUT / "index.html", layout("Give your coding agent an art director", home_body, description="Cutline is a free, local-first art direction and motion design assistant for coding agents.", extra_scripts='<script>document.querySelectorAll("[data-copy-target]").forEach(button => button.addEventListener("click", async () => { const target = document.getElementById(button.dataset.copyTarget); if (!target) return; try { await navigator.clipboard.writeText(target.textContent); button.textContent = "Copied"; } catch { button.textContent = "Select and copy"; const range = document.createRange(); range.selectNodeContents(target); const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range); } }));</script>'))
 
     # -- gallery -----------------------------------------------------------
     cards = []
@@ -583,13 +629,39 @@ def build() -> dict[str, Any]:
         )
     purposes = sorted({get_study(item).purpose.value for item in studies})
     feelings = sorted({feeling for item in studies for feeling in get_study(item).desired_feeling})
-    directions_options = "".join(f'<option value="{esc(key)}">{esc(value.name)}</option>' for key, value in directions.items())
+    cards = []
+    for index, study_id in enumerate(studies):
+        study = get_study(study_id)
+        direction = get_direction(study.candidates[0].direction_id)
+        feature = index in {0, 7}
+        search = " ".join([study.product, study.headline, study.summary, study.purpose.value, *study.desired_feeling, direction.name])
+        cards.append(
+            f"""<li class="gallery-card{' feature' if feature else ''}" data-catalog-card data-search="{esc(search.lower())}" data-section="{esc(direction.id.value)}" data-purpose="{esc(study.purpose.value)}" data-feeling="{esc('|'.join(study.desired_feeling))}" data-source="original">
+            <a href="studies/{esc(study_id)}.html">
+              <div class="card-copy"><span class="card-stripe" style="--stripe:{esc(direction.colors.action)}"></span><span class="mini-label">{esc(study.purpose.value)} · {esc(direction.name)}</span><h2>{esc(study.headline)}</h2><p>{esc(study.summary)}</p><span class="card-meta">{esc(study.product)} · {esc(', '.join(study.desired_feeling))}</span></div>
+              {study_art_only(study_id) if feature else ''}
+            </a>
+            </li>"""
+        )
     gallery_body = f"""
-<section class="page-hero"><div class="section-inner"><p class="eyebrow">Original collection · {counts.original_studies} studies</p><h1>A gallery of mechanisms, not screenshots.</h1><p class="hero-lede">Every entry is an original Cutline study with a labeled purpose, a text alternative and a reason to reject the tempting pattern. Live third-party references are counted separately and none are claimed here.</p></div></section>
+<section class="page-hero gallery-hero">
+  <div class="section-inner gallery-hero-inner">
+    <div>
+      <p class="eyebrow">Original collection · {counts.original_studies} studies</p>
+      <h1>A gallery of mechanisms, not screenshots.</h1>
+      <p class="hero-lede">Every entry is an original Cutline study with a labeled purpose, a text alternative and a reason to reject the tempting pattern. Live third-party references are counted separately and none are claimed here.</p>
+    </div>
+    <dl class="collection-stats">
+      <div><dt>Original studies</dt><dd>{counts.original_studies}</dd></div>
+      <div><dt>Directions</dt><dd>{counts.directions}</dd></div>
+      <div><dt>Live references</dt><dd>{counts.live_lessons}</dd></div>
+    </dl>
+  </div>
+</section>
 <section class="band"><div class="section-inner">
 <form class="filters" id="catalog-filters" role="search" aria-label="Filter studies">
   <div class="field"><label for="catalog-search">Search</label><input id="catalog-search" type="search" name="q" placeholder="onboarding, editorial, chart…" autocomplete="off"></div>
-  <div class="field"><label for="filter-section">Direction</label><select id="filter-section" name="section"><option value="">All</option>{directions_options}</select></div>
+  <div class="field"><label for="filter-section">Direction</label><select id="filter-section" name="section"><option value="">All</option>{''.join(f'<option value="{esc(key)}">{esc(value.name)}</option>' for key, value in directions.items())}</select></div>
   <div class="field"><label for="filter-purpose">Purpose</label><select id="filter-purpose" name="purpose"><option value="">All</option>{''.join(f'<option value="{esc(value)}">{esc(value)}</option>' for value in purposes)}</select></div>
   <div class="field"><label for="filter-feeling">Feeling</label><select id="filter-feeling" name="feeling"><option value="">All</option>{''.join(f'<option value="{esc(value)}">{esc(value)}</option>' for value in feelings)}</select></div>
   <button type="button" id="catalog-reset">Reset</button>
@@ -598,37 +670,92 @@ def build() -> dict[str, Any]:
 <noscript><p class="small-note">Filters need JavaScript. All {len(cards)} studies are shown.</p></noscript>
 <ul class="gallery-grid">{''.join(cards)}</ul>
 <p class="empty-state" id="catalog-empty" hidden>No study matches those filters.</p>
+<p class="small-note">Counts come from catalogue records. The public live-reference collection stays open until real reviewed sources exist; no third-party screenshot is bundled.</p>
 </div></section>"""
-    write(OUT / "gallery.html", layout("Gallery", gallery_body, description="Original Cutline direction studies with filters.", extra_scripts='<script src="assets/cutline-catalog.js"></script>'))
+    write(OUT / "gallery.html", layout("Gallery", gallery_body, description="Original Cutline direction studies with filters.", current="Gallery", extra_scripts='<script src="assets/cutline-catalog.js"></script>'))
 
     # -- study pages ------------------------------------------------------
-    for study_id in studies:
+    for study_index, study_id in enumerate(studies):
         study = get_study(study_id)
-        previews = "".join(study_preview(study_id, candidate_index=index) for index in range(min(2, len(study.candidates))))
+        index = study_index + 1
+        lead_direction = get_direction(study.candidates[0].direction_id)
+        hero_style = (
+            f"--study-surface:{lead_direction.colors.surface};"
+            f"--study-ink:{lead_direction.colors.body};"
+            f"--study-muted:{lead_direction.colors.muted};"
+            f"--study-accent:{lead_direction.colors.action};"
+            f"--study-border:{lead_direction.colors.border};"
+        )
+        preview_blocks = "".join(
+            f'<div class="specimen"><p class="specimen-label"><span>{chr(65 + candidate_index)}</span>{esc(candidate.label)}</p>'
+            f'{study_preview(study_id, candidate_index=candidate_index)}'
+            f'<p class="specimen-note">{esc(candidate.rationale)} Reject when: {esc(candidate.reject_when)}</p></div>'
+            for candidate_index, candidate in enumerate(study.candidates[:2])
+        )
         candidate_notes = "".join(
             f"<li><strong>{esc(candidate.label)}</strong><span>{esc(candidate.rationale)}</span><em>Reject when: {esc(candidate.reject_when)}</em></li>"
-            for candidate in study.candidates
+            for candidate in study.candidates[:2]
         )
         direction_notes = "".join(
             f"<li><strong>{esc(get_direction(candidate.direction_id).name)}</strong><span>{esc(get_direction(candidate.direction_id).uses)}</span><em>Avoid: {esc(get_direction(candidate.direction_id).avoid)}</em></li>"
             for candidate in study.candidates[:2]
         )
+        scene = render_visual(study, study.candidates[0], lead_direction).scene
+        motion_line = (
+            f"{scene.duration_ms} ms authored {scene.purpose.value} scene; reduced motion settles to {scene.reduced.mode}."
+            if scene
+            else "Static composition; compared as a still."
+        )
+        next_study = studies[(study_index + 1) % len(studies)]
         body = f"""
-<section class="page-hero study-hero"><div class="section-inner"><p class="eyebrow"><a href="../gallery.html">Gallery</a> / {esc(study.purpose.value)} / {esc(study.evidence_kind.value)}</p><h1>{esc(study.headline)}</h1><p class="hero-lede">{esc(study.summary)}</p><p class="small-note">{esc(study.disclosure or "Authored study.")} · {esc(study.product)}</p></div></section>
-<section class="band"><div class="section-inner">{previews}</div></section>
-<section class="band alt"><div class="section-inner two-col">
-  <div><p class="eyebrow">Why these two</p><h2>Same facts, different mechanisms.</h2><ul class="note-list">{candidate_notes}</ul></div>
-  <div><p class="eyebrow">Direction notes</p><h2>What transfers, what does not.</h2><ul class="note-list">{direction_notes}</ul><p class="small-note">Rejected pattern: {esc(study.rejected_pattern)}</p><p class="small-note">No external page was inspected for this record. The illustration and timings are authored.</p></div>
+<section class="page-hero study-hero" style="{esc(hero_style)}">
+  <div class="section-inner study-hero-inner">
+    <div class="study-hero-main">
+      <p class="eyebrow"><a href="../gallery.html">Gallery</a> / {esc(study.purpose.value)} / {index:02d}</p>
+      <h1>{esc(study.headline)}</h1>
+      <p class="hero-lede">{esc(study.summary)}</p>
+    </div>
+    <aside class="study-hero-ledger" aria-label="Study facts">
+      <dl>
+        <div><dt>Direction</dt><dd>{esc(lead_direction.name)}</dd></div>
+        <div><dt>Purpose</dt><dd>{esc(study.purpose.value)}</dd></div>
+        <div><dt>Evidence</dt><dd>{esc(study.evidence_kind.value)}</dd></div>
+        <div><dt>Product</dt><dd>{esc(study.product)}</dd></div>
+        <div><dt>Disclosure</dt><dd>{esc(study.disclosure or "Authored study.")}</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+<section class="band study-specimens"><div class="section-inner">
+  <div class="section-head"><div><p class="eyebrow">01 / Two candidates</p><h2>Same story, two devices.</h2></div><p class="section-lede">The copy, product facts and action are identical. The composition, illustration mechanism and motion sequence are not.</p></div>
+  <div class="specimen-stack">{preview_blocks}</div>
 </div></section>
-<section class="band"><div class="section-inner"><p class="eyebrow">Continue</p><div class="next-row"><a class="text-action" href="../motion.html#{esc(study_id)}">Motion reference →</a><a class="text-action" href="../demo/studies.html">Play the studies →</a></div></div></section>"""
-        write(OUT / "studies" / f"{study_id}.html", layout(study.headline, body, depth=1, description=study.summary))
+<section class="band tint"><div class="section-inner">
+  <div class="study-quote"><p class="eyebrow">02 / The lesson</p><blockquote>{esc(study.captions[0] if study.captions else study.summary)}</blockquote><p class="small-note">{esc(study.rejected_pattern)}</p></div>
+  <div class="two-col" style="margin-top:clamp(2rem,4vw,3.5rem)">
+    <div><p class="eyebrow">Why these two</p><h2>Different mechanisms.</h2><ul class="note-list">{candidate_notes}</ul></div>
+    <div><p class="eyebrow">Direction notes</p><h2>What transfers.</h2><ul class="note-list">{direction_notes}</ul><p class="small-note">No external page was inspected for this record. The illustration and timings are authored.</p></div>
+  </div>
+  <dl class="fact-ledger">
+    <div><dt>Motion</dt><dd>{esc(motion_line)}</dd></div>
+    <div><dt>Mobile</dt><dd>{esc(lead_direction.composition_mobile)}</dd></div>
+    <div><dt>Accessibility</dt><dd>{esc(lead_direction.uses)} The settled result is readable without motion.</dd></div>
+    <div><dt>Fallback</dt><dd>{esc(lead_direction.fallback)}</dd></div>
+    <div><dt>Rights</dt><dd>Original Cutline geometry and copy, Apache-2.0. No third-party media is bundled.</dd></div>
+    <div><dt>Audience</dt><dd>{esc(", ".join(study.audience))}</dd></div>
+  </dl>
+</div></section>
+<section class="band"><div class="section-inner"><p class="eyebrow">Continue</p><div class="next-row"><a class="text-action" href="../motion.html#{esc(study_id)}">Motion reference</a><a class="text-action" href="../demo/studies.html">Play the studies</a><a class="text-action" href="{esc(next_study)}.html">Next: {esc(get_study(next_study).product)}</a></div></div></section>"""
+        write(OUT / "studies" / f"{study_id}.html", layout(study.headline, body, depth=1, description=study.summary, current="Gallery"))
 
     # -- motion index -----------------------------------------------------
     motion_sections = []
-    for study_id in studies:
+    jump_links = []
+    for motion_index, study_id in enumerate(studies, start=1):
         study = get_study(study_id)
+        jump_links.append(f'<li><a href="#{esc(study_id)}"><span class="n">{motion_index:02d}</span>{esc(study.product)}</a></li>')
         rows = []
-        for candidate in study.candidates:
+        for candidate in study.candidates[:2]:
             direction = get_direction(candidate.direction_id)
             visual = render_visual(study, candidate, direction)
             scene = visual.scene
@@ -640,14 +767,25 @@ def build() -> dict[str, Any]:
                 detail = f'<p class="small-note">{esc(scene.reason)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Motion tracks"><table><thead><tr><th>Target</th><th>Property</th><th>Start</th><th>Duration</th><th>Ease</th></tr></thead><tbody>{tracks}</tbody></table></div><p class="small-note">Trigger {esc(scene.trigger.kind)} · {scene.duration_ms} ms total · reduced: {esc(scene.reduced.mode)} · interruption: {esc(scene.interruption)} · replay: {esc(scene.replay)}</p>'
             else:
                 detail = '<p class="small-note">Static composition, compared as a still. No decorative entrance.</p>'
-            rows.append(f"<li><h3>{esc(candidate.label)}</h3><p class=\"mini-label\">{esc(direction.name)} · {esc(candidate.treatment_id)}</p>{detail}<p class=\"small-note\"><strong>Fallback:</strong> {esc(direction.fallback)}</p></li>")
+            rows.append(f'<li><h3>{esc(candidate.label)}</h3><p class="mini-label">{esc(direction.name)} · {esc(candidate.treatment_id)}</p>{detail}<p class="small-note"><strong>Fallback:</strong> {esc(direction.fallback)}</p></li>')
         motion_sections.append(
-            f'<section class="motion-group" id="{esc(study_id)}"><div class="motion-head"><p class="eyebrow">{esc(study.purpose.value)} · {esc(study.product)}</p><h2>{esc(study.headline)}</h2><a class="text-action" href="studies/{esc(study_id)}.html">Study →</a></div><ul class="motion-list">{"".join(rows)}</ul></section>'
+            f'<section class="motion-group" id="{esc(study_id)}"><div class="motion-rail"><span class="motion-number">{motion_index:02d}</span><p class="eyebrow">{esc(study.purpose.value)} · {esc(study.evidence_kind.value)}</p><h2>{esc(study.headline)}</h2><p class="small-note">{esc(study.summary)}</p><a class="text-action" href="studies/{esc(study_id)}.html">Study</a></div><ul class="motion-list">{"".join(rows)}</ul></section>'
         )
     motion_body = f"""
-<section class="page-hero"><div class="section-inner"><p class="eyebrow">Motion reference</p><h1>Every timing has a reason and a fallback.</h1><p class="hero-lede">Authored Cutline defaults, not observations of a reference site. Reduced motion settles each scene and keeps the labeled result. No perpetual loop runs after the final frame.</p></div></section>
+<section class="page-hero motion-hero">
+  <div class="section-inner motion-hero-inner">
+    <div><p class="eyebrow">Motion reference</p><h1>Every timing has a reason and a fallback.</h1><p class="hero-lede">Authored Cutline defaults, not observations of a reference site. Reduced motion settles each scene and keeps the labeled result. No perpetual loop runs after the final frame.</p></div>
+    <nav class="motion-jump" aria-label="Studies"><p class="mini-label" style="color:#B8B1A6">Jump to a study</p><ol>{''.join(jump_links)}</ol></nav>
+  </div>
+</section>
+<section class="band motion-legend"><div class="section-inner"><div class="legend-grid">
+  <div class="legend-item"><strong>Authored</strong><span>Proposed by Cutline. Not a measurement of any site.</span></div>
+  <div class="legend-item"><strong>Observed</strong><span>Browser, DOM or event evidence from this run.</span></div>
+  <div class="legend-item"><strong>Unknown</strong><span>No measurement. It is not a pass and not a failure.</span></div>
+  <div class="legend-item"><strong>The table</strong><span>Target, property, start, duration and named easing for each track.</span></div>
+</div></div></section>
 <section class="band"><div class="section-inner">{''.join(motion_sections)}</div></section>"""
-    write(OUT / "motion.html", layout("Motion reference", motion_body, description="Authored motion sequences with reasons, timings and fallbacks."))
+    write(OUT / "motion.html", layout("Motion reference", motion_body, description="Authored motion sequences with reasons, timings and fallbacks.", current="Motion"))
 
     # -- docs -------------------------------------------------------------
     doc_sources = {
@@ -681,28 +819,57 @@ def build() -> dict[str, Any]:
         "release": "Release report",
     }
     doc_links = "".join(
-        f'<li><a href="{esc(key)}.html"><strong>{esc(doc_titles[key])}</strong><span>{esc(_doc_blurb(key))}</span></a></li>'
+        f'<li{" class=\"feature\"" if key == "quickstart" else ""}><a href="{esc(key)}.html"><strong>{esc(doc_titles[key])}</strong><span>{esc(_doc_blurb(key))}</span></a></li>'
         for key in doc_sources
         if key != "index"
     )
     index_body = f"""
 <section class="page-hero"><div class="section-inner"><p class="eyebrow">Documentation</p><h1>Everything needed to run it.</h1><p class="hero-lede">Source installation, the complete CLI and MCP surface, provider and privacy boundaries, contribution rules and the honest build status.</p></div></section>
 <section class="band"><div class="section-inner"><ul class="doc-index">{doc_links}</ul></div></section>"""
-    write(OUT / "docs" / "index.html", layout(doc_titles["index"], index_body, depth=1, description="Cutline documentation index."))
+    write(OUT / "docs" / "index.html", layout(doc_titles["index"], index_body, depth=1, description="Cutline documentation index.", current="Docs"))
     for key, source in doc_sources.items():
         if key == "index":
             continue
         assert source is not None
         text = source.read_text(encoding="utf-8")
-        # The first heading is rendered by the page hero.
         first_heading = re.search(r"^#\s+(.+)$", text, re.MULTILINE)
         if first_heading:
             text = text[: first_heading.start()] + text[first_heading.end():]
-        body = f'<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / {esc(key)}</p><h1>{esc(doc_titles[key])}</h1></div></section><section class="band"><div class="section-inner reading">{markdown(text)}</div></section>'
-        write(OUT / "docs" / f"{key}.html", layout(doc_titles[key], body, depth=1, description=_doc_blurb(key)))
+        toc: list[dict[str, Any]] = []
+        rendered = markdown(text, toc)
+        rail_links = "".join(
+            f'<li><a href="{other}.html"{" aria-current=\"page\"" if other == key else ""}>{esc(doc_titles[other])}</a></li>'
+            for other in doc_sources
+            if other != "index"
+        )
+        toc_html = ""
+        toc_rows = [row for row in toc if 2 <= row["level"] <= 3]
+        if toc_rows:
+            toc_html = '<p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc">' + "".join(
+                f'<li class="level-{row["level"]}"><a href="#{esc(row["id"])}">{esc(row["title"])}</a></li>'
+                for row in toc_rows
+            ) + "</ul></nav>"
+        body = f"""
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / {esc(key)}</p><h1>{esc(doc_titles[key])}</h1><p class="small-note">{esc(_doc_blurb(key))}</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul>{rail_links}</ul></nav>
+    {toc_html}
+  </aside>
+  <article class="reading docs-reading">{rendered}</article>
+</div></section>"""
+        write(OUT / "docs" / f"{key}.html", layout(doc_titles[key], body, depth=1, description=_doc_blurb(key), current="Docs"))
 
     # -- 404 and redirects ------------------------------------------------
-    write(OUT / "404.html", layout("Not found", '<section class="page-hero"><div class="section-inner"><p class="eyebrow">404</p><h1>That page is not here.</h1><p class="hero-lede">Return to the <a href="index.html">product site</a> or the <a href="gallery.html">gallery</a>.</p></div></section>', description="Not found."))
+    write(
+        OUT / "404.html",
+        layout(
+            "Not found",
+            '<section class="page-hero error-hero"><div class="section-inner"><p class="eyebrow">404 / Not found</p><h1>That page was cut.</h1><p class="hero-lede">The address does not exist in this build. Return to the product site, browse the gallery, or read the quick start.</p><div class="hero-actions"><a class="button" href="index.html">Back to the site <span class="arrow" aria-hidden="true">→</span></a><a class="text-action" href="gallery.html">Browse the gallery</a></div></div></section>',
+            description="Not found.",
+        ),
+    )
     write(OUT / "robots.txt", "User-agent: *\nDisallow:\n")
     report = {
         "pages": sum(1 for _ in OUT.rglob("*.html")),

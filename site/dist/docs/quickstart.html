@@ -19,23 +19,33 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / quickstart</p><h1>Quick start</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline runs locally. No account, API key or paid gallery is required for the core workflow.</p>
-<h2>Requirements</h2>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / quickstart</p><h1>Quick start</h1><p class="small-note">Install from source or a wheel, then generate the first pair of studies.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html" aria-current="page">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#requirements">Requirements</a></li><li class="level-2"><a href="#from-a-wheel">From a wheel</a></li><li class="level-2"><a href="#from-source">From source</a></li><li class="level-2"><a href="#a-project-root">A project root</a></li><li class="level-2"><a href="#paths-with-spaces">Paths with spaces</a></li><li class="level-2"><a href="#windows-and-wsl">Windows and WSL</a></li><li class="level-2"><a href="#uninstall-and-data">Uninstall and data</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><p>Cutline runs locally. No account, API key or paid gallery is required for the core workflow.</p>
+<h2 id="requirements">Requirements</h2>
 <ul><li>Python 3.12 (the tested version).</li><li>A modern browser for the generated HTML.</li><li>Optional: Node 20+ and pnpm for building the studio from source.</li><li>Optional: Playwright Chromium for MCP image previews and browser review.</li></ul>
-<h2>From a wheel</h2>
+<h2 id="from-a-wheel">From a wheel</h2>
 <pre class="code" tabindex="0"><code>python -m venv .venv
 # Linux / macOS
 . .venv/bin/activate
@@ -52,7 +62,7 @@ playwright install chromium
 # If Chromium is already installed elsewhere:
 # export CHROMIUM_PATH=/path/to/chrome        (Linux/macOS)
 # $env:CHROMIUM_PATH=&quot;C:\path\to\chrome.exe&quot;  (PowerShell)</code></pre>
-<h2>From source</h2>
+<h2 id="from-source">From source</h2>
 <pre class="code" tabindex="0"><code>uv sync --all-extras --frozen
 pnpm --dir studio install --frozen-lockfile
 pnpm --dir studio build
@@ -64,26 +74,27 @@ uv run cutline demo --fixture backstop --offline
 uv run pytest
 pnpm --dir studio test</code></pre>
 <p>A first-time builder creating the repository generates <code>uv.lock</code> and <code>studio/pnpm-lock.yaml</code> before using frozen installs.</p>
-<h2>A project root</h2>
+<h2 id="a-project-root">A project root</h2>
 <p>Cutline keeps generated state in <code>.cutline/</code> when a root is configured, and in the private per-user data directory otherwise.</p>
 <pre class="code" tabindex="0"><code>cutline init --root .
 cutline compose --brief examples/backstop/brief.json --pair signal,plate --root .</code></pre>
 <p><code>.cutline/</code> is ignored by the supplied <code>.gitignore</code>. Add it to your own ignore file if you copy the project elsewhere.</p>
-<h2>Paths with spaces</h2>
+<h2 id="paths-with-spaces">Paths with spaces</h2>
 <p>Quote every path:</p>
 <pre class="code" tabindex="0"><code>cutline --root &quot;/home/me/My Projects/cutline&quot; demo --fixture backstop --offline --out &quot;/home/me/My Projects/demo&quot;</code></pre>
 <p>PowerShell:</p>
 <pre class="code" tabindex="0"><code>cutline --root &quot;C:\Users\me\My Projects\cutline&quot; demo --fixture backstop --offline --out &quot;C:\Users\me\My Projects\demo&quot;</code></pre>
-<h2>Windows and WSL</h2>
+<h2 id="windows-and-wsl">Windows and WSL</h2>
 <p>Cutline supports native Windows paths and WSL. Decide which environment owns the executable and the files:</p>
 <ul><li>If the MCP client runs natively on Windows, register the Windows executable and Windows paths.</li><li>If the client runs inside WSL, register the WSL executable and <code>/home/...</code> paths.</li><li>Do not mix an executable from one environment with project files from another.</li></ul>
 <p>The default data directory is <code>%LOCALAPPDATA%\Cutline</code> on Windows, <code>~/Library/Application Support/Cutline</code> on macOS, and <code>$XDG_DATA_HOME/cutline</code> (or <code>~/.local/share/cutline</code>) on Linux/WSL. Override it with <code>CUTLINE_DATA_DIR</code>.</p>
-<h2>Uninstall and data</h2>
+<h2 id="uninstall-and-data">Uninstall and data</h2>
 <pre class="code" tabindex="0"><code>pip uninstall cutline
 # Remove private state only when you mean to:
 # rm -rf ~/.local/share/cutline        (Linux)
 # rm -rf &quot;$LOCALAPPDATA/Cutline&quot;       (Windows PowerShell)</code></pre>
-<p>Project revisions are retained until you remove them. <code>cutline cleanup</code> only lists or removes old exports, evidence and jobs by default, never revisions.</p></div></section></main>
+<p>Project revisions are retained until you remove them. <code>cutline cleanup</code> only lists or removes old exports, evidence and jobs by default, never revisions.</p></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

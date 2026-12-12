@@ -19,53 +19,64 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / troubleshooting</p><h1>Troubleshooting</h1></div></section><section class="band"><div class="section-inner reading"><h2><code>doctor</code> says the browser is missing</h2>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / troubleshooting</p><h1>Troubleshooting</h1><p class="small-note">Browser, index, revision, DESIGN.md merge and path problems.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#doctor-says-the-browser-is-missing">doctor says the browser is missing</a></li><li class="level-2"><a href="#mcp-2-vs-mcp-2-x">mcp&lt;2 vs mcp 2.x</a></li><li class="level-2"><a href="#the-studio-looks-unstyled-or-has-no-playback">The studio looks unstyled or has no playback</a></li><li class="level-2"><a href="#search-index-is-corrupt">Search index is corrupt</a></li><li class="level-2"><a href="#revisionconflict">REVISIONCONFLICT</a></li><li class="level-2"><a href="#a-selection-import-says-the-plan-hash-does-not-match">A selection import says the plan hash does not match</a></li><li class="level-2"><a href="#design-md-already-exists">DESIGN.md already exists</a></li><li class="level-2"><a href="#paths-with-spaces">Paths with spaces</a></li><li class="level-2"><a href="#windows">Windows</a></li><li class="level-2"><a href="#permission-denied">Permission denied</a></li><li class="level-2"><a href="#remote-references-do-not-appear">Remote references do not appear</a></li><li class="level-2"><a href="#fonts-differ-from-the-reference">Fonts differ from the reference</a></li><li class="level-2"><a href="#still-stuck">Still stuck</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><h2 id="doctor-says-the-browser-is-missing"><code>doctor</code> says the browser is missing</h2>
 <p>Preview images and review need Chromium:</p>
 <pre class="code" tabindex="0"><code>uv run playwright install chromium
 # or point at an existing install
 export CHROMIUM_PATH=/path/to/chrome</code></pre>
 <p>Everything else - search, composition, exports, static HTML - works without a browser. The MCP image preview returns a clear <code>MISSING_BROWSER</code> error with this recovery command.</p>
-<h2><code>mcp&lt;2</code> vs <code>mcp</code> 2.x</h2>
+<h2 id="mcp-2-vs-mcp-2-x"><code>mcp&lt;2</code> vs <code>mcp</code> 2.x</h2>
 <p>Cutline pins the official SDK at <code>mcp==1.29.0</code>, which provides <code>mcp.server.fastmcp.FastMCP</code>. The 2.x SDK renamed it to <code>MCPServer</code>. Do not upgrade the pin without migrating both the adapter and the protocol tests. <code>uv sync --frozen</code> restores the tested version.</p>
-<h2>The studio looks unstyled or has no playback</h2>
+<h2 id="the-studio-looks-unstyled-or-has-no-playback">The studio looks unstyled or has no playback</h2>
 <ul><li>In a source checkout, run <code>pnpm --dir studio build</code> and copy the result with <code>uv run python scripts/sync_packaged_assets.py</code> if needed.</li><li>Check <code>cutline doctor</code> for <code>studio build: yes</code>.</li><li>The generated file works from <code>file://</code>; no server is required. If a corporate browser blocks inline scripts, the settled studies, copy and actions still render.</li></ul>
-<h2>Search index is corrupt</h2>
+<h2 id="search-index-is-corrupt">Search index is corrupt</h2>
 <p>The index is disposable:</p>
 <pre class="code" tabindex="0"><code>cutline catalog build</code></pre>
 <p>If that fails, Cutline falls back to deterministic in-memory lookup. Your catalogue and project revisions are not touched.</p>
-<h2><code>REVISION_CONFLICT</code></h2>
+<h2 id="revisionconflict"><code>REVISION_CONFLICT</code></h2>
 <p>Another revision was created after you read the project. Reload the latest candidates, then select again. Cutline never overwrites a newer revision.</p>
-<h2>A selection import says the plan hash does not match</h2>
+<h2 id="a-selection-import-says-the-plan-hash-does-not-match">A selection import says the plan hash does not match</h2>
 <p>The studies were regenerated after the selection was made. Importing cannot reconstruct the old plan. Reopen the latest studies and choose again. Copy edits in the imported file are preserved as data only after an explicit recompile.</p>
-<h2><code>DESIGN.md already exists</code></h2>
+<h2 id="design-md-already-exists"><code>DESIGN.md already exists</code></h2>
 <p>Export with <code>--out-dir</code> writes <code>DESIGN.candidate.md</code> and <code>DESIGN.diff</code> instead of replacing your file. Re-run with <code>--merge-design</code> to merge explicitly. Token conflicts are recorded in <code>DESIGN.merge.json</code>; existing values win until you decide otherwise.</p>
-<h2>Paths with spaces</h2>
+<h2 id="paths-with-spaces">Paths with spaces</h2>
 <p>Quote the path in every shell. Use <code>--root &quot;/path with spaces/project&quot;</code> and pass absolute paths only where the CLI documents them. MCP tool arguments never accept arbitrary absolute destinations.</p>
-<h2>Windows</h2>
+<h2 id="windows">Windows</h2>
 <ul><li>Use PowerShell quoting: <code>cutline --root &quot;C:\Users\me\My Project&quot; ...</code>.</li><li>If the client runs natively on Windows, register the Windows <code>cutline.exe</code>.</li><li>If the client runs in WSL, register the WSL executable and WSL paths. Do not mix them.</li><li><code>CUTLINE_DATA_DIR</code> may be set to a short path if your user directory is deep.</li></ul>
-<h2>Permission denied</h2>
+<h2 id="permission-denied">Permission denied</h2>
 <p>Cutline creates private state with mode 0700 on POSIX. If the directory is owned by another user, choose a new location:</p>
 <pre class="code" tabindex="0"><code>export CUTLINE_DATA_DIR=&quot;$HOME/.local/share/cutline&quot;</code></pre>
 <p>Do not run the server with elevated privileges.</p>
-<h2>Remote references do not appear</h2>
+<h2 id="remote-references-do-not-appear">Remote references do not appear</h2>
 <p>Remote research is off by default. Check <code>cutline doctor</code> and <a href="providers.html">providers.md</a>. A provider failure returns local results with a warning; it does not block composition.</p>
-<h2>Fonts differ from the reference</h2>
+<h2 id="fonts-differ-from-the-reference">Fonts differ from the reference</h2>
 <p>Cutline uses system font stacks. A different operating system will render different glyphs. That is expected; no web font is requested. Use a bundled font only if you record its redistribution rights.</p>
-<h2>Still stuck</h2>
-<p>Include the exact command, the exit code, the redacted error code and <code>cutline doctor --json</code> output in an issue. Never paste an API key, a private brief or a full captured page.</p></div></section></main>
+<h2 id="still-stuck">Still stuck</h2>
+<p>Include the exact command, the exit code, the redacted error code and <code>cutline doctor --json</code> output in an issue. Never paste an API key, a private brief or a full captured page.</p></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

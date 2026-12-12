@@ -56,3 +56,25 @@ Section references: Manna (how-it-works), Pre-stealth (how-it-works), Solea (how
 ## Collection status
 
 These are research references, not reviewed catalogue records. The public live-reference gate in `docs/BUILD_STATUS.md` remains open.
+
+## Hero and navigation pass
+
+Second round, same day. Queries: `search_sections(section_type=cta-hero, limit=6)`, `search_sections(section_type=header-navigation, limit=6)`, `search_inspiration(style=typographic, limit=6)`, `search_inspiration(style=minimal, genre=landing-page, limit=6)`, `search_inspiration(style=minimal, genre=portfolio, limit=6)`.
+
+| Reference | Link | Principle observed |
+|---|---|---|
+| Manna | https://www.mannadesign.net | Large editorial statement left, a short paragraph and one action right, then the work. The headline is not boxed into a card. |
+| REBAR | https://www.rebarbizops.com | A hero that is both a claim and a product demonstration; original illustration carries the personality. |
+| Northeast Tomato | https://www.northeasttomato.com | A centered product scene with a serif headline and exactly one red action. |
+| Pre-stealth | https://pre-stealth.com | A narrative scene with a small copy card; the illustration is the setting, not decoration around a template. |
+| Muesli | https://www.muesli.ing/ | A quiet two-line promise, then the actual interface. Small nav, small CTA. |
+| Solea | https://solea-dj.com/ | Very large type against a dense, project-specific technical artwork. |
+| Rinat Seif | https://seifrinat.com | A compact paper-toned masthead: tiny mono links, a small outlined contact action. |
+| Fonting | https://www.fonting.co | A minimal nav with one dark pill; no floating card or heavy shadow. |
+| Clips | https://plastic.audio/clips | A slim dark nav with a single lime accent and compact links. |
+| SUPORTE | https://suportecomunica.com.br | All-caps mono navigation on a hairline bar; identity from spacing, not size. |
+| Kyrylo Orlov | https://www.kyryloorlov.com | Typographic identity can be the whole hero when the content is a person. |
+| Gaspard Courrier | https://gaspardcourrier.com | A modular type collage; strong personality without a product screenshot. |
+| Once Again | https://www.onceagain.au | Type and a real object share the frame; the words are part of the image. |
+
+Adopted: a slim numbered masthead with a scroll cutline, a full-width hero statement with a small supporting column, and a two-specimen shelf that shows real Cutline output rather than a banner. Rejected: oversized floating pill navigation, hero cards that hide the proof in a narrow half-column, and copying any reference's type or layout wholesale.

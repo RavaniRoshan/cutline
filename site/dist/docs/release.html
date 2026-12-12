@@ -19,27 +19,37 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / release</p><h1>Release report</h1></div></section><section class="band"><div class="section-inner reading"><p><strong>Cutline 0.1.0 · development release candidate · 11 December 2026</strong></p>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / release</p><h1>Release report</h1><p class="small-note">Final sign-off, test results, release readiness and remaining risks.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html" aria-current="page">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#shortest-working-command">Shortest working command</a></li><li class="level-2"><a href="#where-the-results-are">Where the results are</a></li><li class="level-2"><a href="#reproduce-the-verification">Reproduce the verification</a></li><li class="level-2"><a href="#test-results">Test results</a></li><li class="level-2"><a href="#actual-catalogue-counts">Actual catalogue counts</a></li><li class="level-2"><a href="#final-sign-off-checklist">Final sign-off checklist</a></li><li class="level-2"><a href="#release-readiness">Release readiness</a></li><li class="level-2"><a href="#remaining-risks">Remaining risks</a></li><li class="level-2"><a href="#conclusion">Conclusion</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><p><strong>Cutline 0.1.0 · development release candidate · 11 December 2026</strong></p>
 <p>Prepared locally. Nothing was published.</p>
-<h2>Shortest working command</h2>
+<h2 id="shortest-working-command">Shortest working command</h2>
 <p>From a source checkout with the development dependencies installed:</p>
 <pre class="code" tabindex="0"><code>uv run cutline demo --fixture backstop --offline</code></pre>
 <p>From an installed wheel:</p>
 <pre class="code" tabindex="0"><code>cutline demo --fixture backstop --offline</code></pre>
-<h2>Where the results are</h2>
+<h2 id="where-the-results-are">Where the results are</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Artifact</th><th>Path</th></tr></thead><tbody>
 <tr><td>The two studies</td><td><code>artifacts/demo-backstop/studies.html</code></td></tr>
 <tr><td>The complete page</td><td><code>artifacts/demo-backstop/preview.html</code></td></tr>
@@ -51,7 +61,7 @@
 <tr><td>Wheel / source archive</td><td><code>dist/cutline-0.1.0-py3-none-any.whl</code>, <code>dist/cutline-0.1.0.tar.gz</code></td></tr>
 </tbody></table></div>
 <p>All HTML works from <code>file://</code> with no network. The two studies share the product facts, copy and primary action. The page embeds a working local budget example.</p>
-<h2>Reproduce the verification</h2>
+<h2 id="reproduce-the-verification">Reproduce the verification</h2>
 <pre class="code" tabindex="0"><code>uv sync --all-extras --frozen
 pnpm --dir studio install --frozen-lockfile
 pnpm --dir studio build
@@ -66,7 +76,7 @@ uv run python scripts/benchmark.py</code></pre>
 uv pip install --python /tmp/cutline-fresh/.venv/bin/python dist/cutline-0.1.0-py3-none-any.whl
 cd /tmp/cutline-fresh
 .venv/bin/cutline demo --fixture backstop --offline</code></pre>
-<h2>Test results</h2>
+<h2 id="test-results">Test results</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Suite</th><th>Result</th></tr></thead><tbody>
 <tr><td>Python (unit, contracts, integration, adversarial, browser)</td><td><strong>197 passed, 1 skipped</strong> (the optional live One Page Love smoke test)</td></tr>
 <tr><td>Studio TypeScript (Vitest)</td><td><strong>6 passed</strong></td></tr>
@@ -79,7 +89,7 @@ cd /tmp/cutline-fresh
 <tr><td>Accessibility scans (axe, studio and Backstop page)</td><td>no serious or critical violations; automated scans do not certify accessibility</td></tr>
 </tbody></table></div>
 <p>Performance on this machine (AMD Ryzen 7 4800H, WSL2 Linux, Python 3.12.3): local search p95 <strong>65.5 ms</strong> on 10,000 synthetic records over 100 warm queries; two-study composition median <strong>15.51 ms</strong>; portable two-study HTML <strong>121,627 bytes</strong>; page runtime <strong>2,962 bytes gzip</strong>. Full details in <code>docs/performance.md</code>.</p>
-<h2>Actual catalogue counts</h2>
+<h2 id="actual-catalogue-counts">Actual catalogue counts</h2>
 <p>From <code>cutline catalog validate</code>:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Measure</th><th>Count</th></tr></thead><tbody>
 <tr><td>Original studies</td><td>12</td></tr>
@@ -92,7 +102,7 @@ cd /tmp/cutline-fresh
 <tr><td>Live motion observations</td><td>0</td></tr>
 </tbody></table></div>
 <p>The public live-reference collection is <strong>OPEN</strong>: 0/30 live domains, 0/60 live lessons, 0/8 live section roles, 0/12 motion observations. Authored examples are never counted as live references. Synthetic performance records never enter these counts.</p>
-<h2>Final sign-off checklist</h2>
+<h2 id="final-sign-off-checklist">Final sign-off checklist</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>#</th><th>Requirement</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
 <tr><td>1</td><td>Start with one product sentence and no URLs, keys or paid gallery account</td><td><strong>PASS</strong></td><td><code>tests/integration/test_service.py::test_one_sentence_with_no_urls_composes_two_studies</code>; offline demo</td></tr>
 <tr><td>2</td><td>Search offline, see provenance, recover from a disabled provider</td><td><strong>PASS</strong></td><td>Local catalogue search; provider-disabled test keeps local results with a warning</td></tr>
@@ -112,7 +122,7 @@ cd /tmp/cutline-fresh
 <tr><td>16</td><td>Final report gives the shortest command, study/full-page locations, test results, risks and release gates</td><td><strong>PASS</strong></td><td>This document</td></tr>
 </tbody></table></div>
 <p>No checklist item is marked PASS on the strength of a mock or an unchecked screenshot. Items 3, 15 and the live collection have a deliberately open external portion, stated in their scope.</p>
-<h2>Release readiness</h2>
+<h2 id="release-readiness">Release readiness</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Gate</th><th>Status</th><th>What remains</th></tr></thead><tbody>
 <tr><td>Offline core workflow</td><td><strong>READY</strong></td><td>none</td></tr>
 <tr><td>Two-study studio and full page</td><td><strong>READY</strong></td><td>none</td></tr>
@@ -127,10 +137,11 @@ cd /tmp/cutline-fresh
 <tr><td>Windows and macOS</td><td><strong>NOT RUN locally</strong></td><td>CI matrix; only WSL2 Linux was exercised here</td></tr>
 <tr><td>Public publication</td><td><strong>OWNER ACTION</strong></td><td>package/domain availability and release decision</td></tr>
 </tbody></table></div>
-<h2>Remaining risks</h2>
+<h2 id="remaining-risks">Remaining risks</h2>
 <ul><li>System fonts differ between machines, so pixel-level visual comparisons need a fixed platform and an approved baseline.</li><li>Only Chromium was exercised locally. Firefox/WebKit behavior, especially SVG transforms and focus rings, is unverified.</li><li>The One Page Love adapter has mock coverage but no live provider evidence.</li><li>Human preference, comprehension and accessibility-with-users results do not exist. The harness is ready; the claims are not.</li><li>The live reference collection is a development build. The offline original collection is complete and separately counted.</li><li>Windows file locking and path handling are documented and included in CI, but not proven on this machine.</li><li>Video evidence decoding is not enabled; frame-sequence import is.</li></ul>
-<h2>Conclusion</h2>
-<p>The runnable product and its local evidence are complete: 197 Python tests, 6 studio tests, a fresh wheel install, a real MCP client, reviewed defect fixtures, four full pages, a static site and reproducible performance measurements. A broader release claim still depends on the external collection, human evaluation and cross-browser/cross-platform checks listed above.</p></div></section></main>
+<h2 id="conclusion">Conclusion</h2>
+<p>The runnable product and its local evidence are complete: 197 Python tests, 6 studio tests, a fresh wheel install, a real MCP client, reviewed defect fixtures, four full pages, a static site and reproducible performance measurements. A broader release claim still depends on the external collection, human evaluation and cross-browser/cross-platform checks listed above.</p></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

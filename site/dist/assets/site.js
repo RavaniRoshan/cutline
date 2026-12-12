@@ -43,3 +43,31 @@
     });
   });
 })();
+
+/* A cutline of progress under the masthead. Passive, rAF-throttled. */
+(() => {
+  const bar = document.getElementById("scroll-progress-bar");
+  if (!bar) return;
+  let queued = 0;
+  const update = () => {
+    queued = 0;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+  };
+  const queue = () => {
+    if (!queued) queued = requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue, { passive: true });
+  update();
+})();
+
+/* Close the mobile menu after a choice. */
+(() => {
+  const menu = document.querySelector(".nav-menu");
+  if (!menu) return;
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => menu.removeAttribute("open"));
+  });
+})();

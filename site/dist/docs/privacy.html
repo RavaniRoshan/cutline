@@ -19,42 +19,53 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / privacy</p><h1>Privacy</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline is local-first and has no analytics, telemetry or hosted account.</p>
-<h2>What is stored locally</h2>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / privacy</p><h1>Privacy</h1><p class="small-note">Local state, browser isolation, retention and removal.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html" aria-current="page">Privacy</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#what-is-stored-locally">What is stored locally</a></li><li class="level-2"><a href="#what-leaves-the-machine">What leaves the machine</a></li><li class="level-2"><a href="#browser-review">Browser review</a></li><li class="level-2"><a href="#resource-limits">Resource limits</a></li><li class="level-2"><a href="#removal-and-retention">Removal and retention</a></li><li class="level-2"><a href="#secrets">Secrets</a></li><li class="level-2"><a href="#your-data-directory">Your data directory</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><p>Cutline is local-first and has no analytics, telemetry or hosted account.</p>
+<h2 id="what-is-stored-locally">What is stored locally</h2>
 <ul><li>Project briefs and immutable revision artifacts under <code>.cutline/</code> or the private data directory.</li><li>Selections, exported bundles, evidence packs, review job reports and logs.</li><li>A disposable SQLite search index built from the packaged catalogue.</li><li>Removal tombstones in the data directory.</li></ul>
 <p>Private files are created with user-only permissions where the platform supports it. Public artifact IDs never encode a personal filesystem path.</p>
-<h2>What leaves the machine</h2>
+<h2 id="what-leaves-the-machine">What leaves the machine</h2>
 <p>Nothing, by default. The local workflow makes no network request.</p>
 <p>If an administrator enables an optional reference provider, only a normalized <code>PublicQuery</code> is sent. See <a href="providers.html">providers.md</a>. The provider has its own logs and terms.</p>
 <p>The host coding agent is a separate product. If you give it repository context, its provider&#x27;s policy applies to that conversation. Cutline itself does not transmit the repository for ranking.</p>
-<h2>Browser review</h2>
+<h2 id="browser-review">Browser review</h2>
 <ul><li>A fresh browser context is used for every scenario.</li><li>No personal cookies, saved credentials or browser profile are loaded.</li><li>Only the configured target origin and allowed routes may be reached.</li><li>Service workers, downloads and popups are blocked.</li><li>Evidence screenshots stay in the local job directory and expire with the job.</li></ul>
-<h2>Resource limits</h2>
+<h2 id="resource-limits">Resource limits</h2>
 <p>Defaults: one active browser job per project, two contexts, 30 seconds per scenario, 180 seconds per job, 25 MiB per evidence import, 100 MiB expanded, 25 megapixels per image and 120 frames. Temporary captures expire after seven days unless kept.</p>
-<h2>Removal and retention</h2>
+<h2 id="removal-and-retention">Removal and retention</h2>
 <ul><li><code>cutline catalog remove --id &lt;record-id&gt; --dry-run</code> lists dependants first. Applying writes a local tombstone; the record disappears from new searches and exports. Existing exported files are not rewritten.</li><li><code>cutline cleanup --project &lt;id&gt; --dry-run</code> lists old exports, evidence and jobs with age and size. Only those categories are removed.</li><li>Project revisions are kept until you delete them. Delete a project directory only when you mean to destroy its history.</li><li>A contributor removal request uses the template in <code>docs/contributing.md</code>. Cutline never sends or publishes such a request automatically.</li></ul>
-<h2>Secrets</h2>
+<h2 id="secrets">Secrets</h2>
 <p>Provider credentials belong in environment variables or the OS credential store. They are never written into artifacts, manifests, reports or crash messages. Share exports exclude the brief, plan, selection-options, logs and any media without recorded permission.</p>
-<h2>Your data directory</h2>
+<h2 id="your-data-directory">Your data directory</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Platform</th><th>Default</th></tr></thead><tbody>
 <tr><td>Linux/WSL</td><td><code>$XDG_DATA_HOME/cutline</code> or <code>~/.local/share/cutline</code></td></tr>
 <tr><td>macOS</td><td><code>~/Library/Application Support/Cutline</code></td></tr>
 <tr><td>Windows</td><td><code>%LOCALAPPDATA%\Cutline</code></td></tr>
 </tbody></table></div>
-<p>Set <code>CUTLINE_DATA_DIR</code> to choose another private location.</p></div></section></main>
+<p>Set <code>CUTLINE_DATA_DIR</code> to choose another private location.</p></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

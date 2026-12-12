@@ -19,20 +19,22 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="index.html#directions">Directions</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="motion.html">Motion</a></li><li><a href="docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="motion.html"><span class="index">03</span>Motion</a></li><li><a href="docs/index.html"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="index.html#directions">Directions</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="motion.html">Motion</a></li><li><a href="docs/index.html">Docs</a></li><li><a class="nav-cta" href="docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="motion.html"><span class="index">03</span>Motion</a></li><li><a href="docs/index.html"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero"><div class="section-inner"><p class="eyebrow">404</p><h1>That page is not here.</h1><p class="hero-lede">Return to the <a href="index.html">product site</a> or the <a href="gallery.html">gallery</a>.</p></div></section></main>
+<main id="main"><section class="page-hero error-hero"><div class="section-inner"><p class="eyebrow">404 / Not found</p><h1>That page was cut.</h1><p class="hero-lede">The address does not exist in this build. Return to the product site, browse the gallery, or read the quick start.</p><div class="hero-actions"><a class="button" href="index.html">Back to the site <span class="arrow" aria-hidden="true">→</span></a><a class="text-action" href="gallery.html">Browse the gallery</a></div></div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>

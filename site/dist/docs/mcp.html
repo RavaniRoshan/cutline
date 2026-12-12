@@ -19,26 +19,36 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li></ul></nav>
+    <span class="nav-status">Art direction for coding agents</span>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a>
+      <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
       <details class="nav-menu">
-        <summary>Menu</summary>
-        <div class="menu-panel"><ul><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a class="nav-cta" href="../docs/quickstart.html">Get started <span class="dot" aria-hidden="true">→</span></a></li></ul></div>
+        <summary aria-label="Menu">Menu</summary>
+        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
       </details>
     </div>
   </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
-<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / mcp</p><h1>MCP reference</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline uses the official Python SDK over stdio. Standard output is reserved for protocol messages; diagnostics go to stderr. Register it with the client:</p>
+<main id="main">
+<section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / mcp</p><h1>MCP reference</h1><p class="small-note">The ten tools, resources, error contract and limits.</p></div></section>
+<section class="band"><div class="docs-layout">
+  <aside class="docs-rail" aria-label="Documentation">
+    <a class="rail-home" href="index.html">All documentation</a>
+    <nav aria-label="Documentation pages"><ul><li><a href="quickstart.html">Quick start</a></li><li><a href="cli.html">CLI reference</a></li><li><a href="mcp.html" aria-current="page">MCP reference</a></li><li><a href="providers.html">Providers</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="contributing.html">Contributing</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="shadcn-astro.html">Astro + shadcn</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Build status</a></li><li><a href="release.html">Release report</a></li></ul></nav>
+    <p class="mini-label rail-label">On this page</p><nav aria-label="On this page"><ul class="rail-toc"><li class="level-2"><a href="#tools-10">Tools 10</a></li><li class="level-2"><a href="#resources">Resources</a></li><li class="level-2"><a href="#error-contract">Error contract</a></li><li class="level-2"><a href="#limits">Limits</a></li></ul></nav>
+  </aside>
+  <article class="reading docs-reading"><p>Cutline uses the official Python SDK over stdio. Standard output is reserved for protocol messages; diagnostics go to stderr. Register it with the client:</p>
 <pre class="code" tabindex="0"><code>codex mcp add cutline -- cutline serve --stdio
 claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre>
 <p>Client-neutral configuration:</p>
 <pre class="code" tabindex="0"><code>{&quot;mcpServers&quot;: {&quot;cutline&quot;: {&quot;command&quot;: &quot;cutline&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;]}}}</code></pre>
 <p>Verify the current client syntax before release; client commands change.</p>
-<h2>Tools (10)</h2>
+<h2 id="tools-10">Tools (10)</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Tool</th><th>Inputs</th><th>Result</th><th>Effect</th></tr></thead><tbody>
 <tr><td><code>find_directions</code></td><td><code>brief</code>, optional <code>section</code>, <code>facets</code>, <code>constraints</code></td><td>2–3 ranked directions with reason, tradeoff, linked studies and legacy fields</td><td>Read local</td></tr>
 <tr><td><code>search_references</code></td><td><code>query</code>, optional <code>section</code>, <code>purpose</code>, <code>filters</code>, <code>limit=4</code>, <code>providers=[&quot;local&quot;]</code></td><td>Results by job, provenance, fit, limitation, availability</td><td>Local; optional enabled provider</td></tr>
@@ -52,11 +62,11 @@ claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre>
 <tr><td><code>check_motion</code></td><td><code>horizontal_overflow_px</code>, <code>action_ready_ms</code>, <code>reduced_motion_travel_px</code>, <code>simultaneous_focal_effects</code>, <code>result_readable_without_js</code></td><td>Fixes, unmeasured checks, status</td><td>Pure validation</td></tr>
 </tbody></table></div>
 <p>Every image result has a text alternative. Text-only clients can use the same tool sequence. Image output is capped at three frames by default.</p>
-<h2>Resources</h2>
+<h2 id="resources">Resources</h2>
 <p>Optional read-only resources with opaque URIs:</p>
 <ul><li><code>cutline://projects/{project_id}/selection</code></li><li><code>cutline://projects/{project_id}/timeline</code></li><li><code>cutline://projects/{project_id}/manifest</code></li></ul>
 <p>Project scope is checked on every read. A client that cannot dereference resources can use <code>draft_brief</code> or <code>export_bundle</code> for compact text and file handles.</p>
-<h2>Error contract</h2>
+<h2 id="error-contract">Error contract</h2>
 <p>Tool errors are structured JSON in the error content:</p>
 <pre class="code" tabindex="0"><code>{
   &quot;code&quot;: &quot;REVISION_CONFLICT&quot;,
@@ -68,8 +78,9 @@ claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre>
 }</code></pre>
 <p>Codes: <code>INVALID_INPUT</code>, <code>NO_MATCH</code>, <code>SOURCE_UNAVAILABLE</code>, <code>RIGHTS_RESTRICTED</code>, <code>INCOMPATIBLE_MIX</code>, <code>MISSING_BROWSER</code>, <code>TARGET_DENIED</code>, <code>TIMEOUT</code>, <code>BUDGET_EXCEEDED</code>, <code>REVISION_CONFLICT</code>, <code>ARTIFACT_EXPIRED</code>.</p>
 <p>Protocol violations use SDK-native errors. A partial success with local fallback returns a normal result plus warnings. Stack traces, tokens and executable instructions from untrusted content are never returned.</p>
-<h2>Limits</h2>
-<ul><li>No arbitrary absolute file destination is accepted through a tool argument.</li><li>One active browser review job per project.</li><li>Review jobs expire after seven days and have a 180-second budget.</li><li><code>compose_studies</code> is idempotent when the same request uses the same idempotency key.</li></ul></div></section></main>
+<h2 id="limits">Limits</h2>
+<ul><li>No arbitrary absolute file destination is accepted through a tool argument.</li><li>One active browser review job per project.</li><li>Review jobs expire after seven days and have a 180-second budget.</li><li><code>compose_studies</code> is idempotent when the same request uses the same idempotency key.</li></ul></article>
+</div></section></main>
 <footer class="site-footer">
   <div class="footer-inner">
     <div>
