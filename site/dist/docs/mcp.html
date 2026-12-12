@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The ten tools, resources, error contract and limits.">
+<title>MCP reference · Cutline</title>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
+    <span class="header-note">Local-first · Apache-2.0</span>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / mcp</p><h1>MCP reference</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline uses the official Python SDK over stdio. Standard output is reserved for protocol messages; diagnostics go to stderr. Register it with the client:</p>
+<pre class="code"><code>codex mcp add cutline -- cutline serve --stdio
+claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre>
+<p>Client-neutral configuration:</p>
+<pre class="code"><code>{&quot;mcpServers&quot;: {&quot;cutline&quot;: {&quot;command&quot;: &quot;cutline&quot;, &quot;args&quot;: [&quot;serve&quot;, &quot;--stdio&quot;]}}}</code></pre>
+<p>Verify the current client syntax before release; client commands change.</p>
+<h2>Tools (10)</h2>
+<div class=table-wrap><table><thead><tr><th>Tool</th><th>Inputs</th><th>Result</th><th>Effect</th></tr></thead><tbody>
+<tr><td><code>find_directions</code></td><td><code>brief</code>, optional <code>section</code>, <code>facets</code>, <code>constraints</code></td><td>2–3 ranked directions with reason, tradeoff, linked studies and legacy fields</td><td>Read local</td></tr>
+<tr><td><code>search_references</code></td><td><code>query</code>, optional <code>section</code>, <code>purpose</code>, <code>filters</code>, <code>limit=4</code>, <code>providers=[&quot;local&quot;]</code></td><td>Results by job, provenance, fit, limitation, availability</td><td>Local; optional enabled provider</td></tr>
+<tr><td><code>inspect_reference</code></td><td><code>reference_id</code>, `detail=summary</td><td>full<code>, </code>include_image=false`</td><td>Observations, text alternative, rights, evidence, permitted image</td><td>Read</td></tr>
+<tr><td><code>compose_studies</code></td><td><code>brief</code> object or summary string, <code>mode</code>, optional <code>direction_ids</code>, <code>reference_ids</code>, <code>expected_revision</code>, <code>idempotency_key</code></td><td>Revision, two candidate IDs, differences, recommendation, local handle</td><td>Creates a draft revision</td></tr>
+<tr><td><code>preview_direction</code></td><td><code>direction</code>, optional <code>timeline</code>, <code>project_id</code>, <code>revision</code>, <code>candidate_id</code>, <code>viewport</code></td><td>One image or up to three ordered frames, each labeled with ms and alt text</td><td>Local render</td></tr>
+<tr><td><code>select_direction</code></td><td><code>project_id</code>, <code>expected_revision</code>, <code>candidate_id</code>, optional <code>mix</code>, <code>reason</code></td><td>Validated choice, revision, incompatibilities, plan hash</td><td>Writes a selection</td></tr>
+<tr><td><code>draft_brief</code></td><td>Legacy seven arguments <strong>or</strong> <code>project_id</code> + <code>revision</code>, optional <code>include</code></td><td>DESIGN.md, MOTION.md, compact page outline, legacy beats or content handles</td><td>Compile in memory</td></tr>
+<tr><td><code>export_bundle</code></td><td><code>project_id</code>, <code>revision</code>, <code>profile</code>, <code>formats</code></td><td>Manifest, relative handles, hashes, exclusions, warnings</td><td>Writes a controlled export</td></tr>
+<tr><td><code>review_build</code></td><td><code>project_id</code>, <code>revision</code>, configured <code>target_id</code>, optional <code>routes</code>, <code>viewports</code>, <code>mode</code>, <code>job_id</code></td><td>Job handle, status, grouped findings, retest details</td><td>Starts or reads a bounded local browser job</td></tr>
+<tr><td><code>check_motion</code></td><td><code>horizontal_overflow_px</code>, <code>action_ready_ms</code>, <code>reduced_motion_travel_px</code>, <code>simultaneous_focal_effects</code>, <code>result_readable_without_js</code></td><td>Fixes, unmeasured checks, status</td><td>Pure validation</td></tr>
+</tbody></table></div>
+<p>Every image result has a text alternative. Text-only clients can use the same tool sequence. Image output is capped at three frames by default.</p>
+<h2>Resources</h2>
+<p>Optional read-only resources with opaque URIs:</p>
+<ul><li><code>cutline://projects/{project_id}/selection</code></li><li><code>cutline://projects/{project_id}/timeline</code></li><li><code>cutline://projects/{project_id}/manifest</code></li></ul>
+<p>Project scope is checked on every read. A client that cannot dereference resources can use <code>draft_brief</code> or <code>export_bundle</code> for compact text and file handles.</p>
+<h2>Error contract</h2>
+<p>Tool errors are structured JSON in the error content:</p>
+<pre class="code"><code>{
+  &quot;code&quot;: &quot;REVISION_CONFLICT&quot;,
+  &quot;message&quot;: &quot;Selection refers to an older study.&quot;,
+  &quot;retryable&quot;: false,
+  &quot;current_revision&quot;: 3,
+  &quot;recovery&quot;: &quot;Reload the latest candidates before selecting.&quot;,
+  &quot;evidence&quot;: []
+}</code></pre>
+<p>Codes: <code>INVALID_INPUT</code>, <code>NO_MATCH</code>, <code>SOURCE_UNAVAILABLE</code>, <code>RIGHTS_RESTRICTED</code>, <code>INCOMPATIBLE_MIX</code>, <code>MISSING_BROWSER</code>, <code>TARGET_DENIED</code>, <code>TIMEOUT</code>, <code>BUDGET_EXCEEDED</code>, <code>REVISION_CONFLICT</code>, <code>ARTIFACT_EXPIRED</code>.</p>
+<p>Protocol violations use SDK-native errors. A partial success with local fallback returns a normal result plus warnings. Stack traces, tokens and executable instructions from untrusted content are never returned.</p>
+<h2>Limits</h2>
+<ul><li>No arbitrary absolute file destination is accepted through a tool argument.</li><li>One active browser review job per project.</li><li>Review jobs expire after seven days and have a 180-second budget.</li><li><code>compose_studies</code> is idempotent when the same request uses the same idempotency key.</li></ul></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
+    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Milestone gates, verified evidence, open external dependencies and remaining human checks.">
+<title>Build status · Cutline</title>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
+    <span class="header-note">Local-first · Apache-2.0</span>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / status</p><h1>Build status</h1></div></section><section class="band"><div class="section-inner reading"><p>Checkpoint for resuming after a context compaction or a new session. Last updated 2026-12-11 (final local release candidate).</p>
+<h2>Baseline</h2>
+<ul><li>The repository started with <code>plan.md</code> and the earlier prototype in <code>Cutline-MCP/cutline/</code> (<code>server.py</code>, <code>Cutline.html</code>, <code>render.py</code>, <code>test_mcp.py</code>, Backstop frames, nine curated links, the old SKILL.md).</li><li>There was no root git repository, package metadata, lockfile or test runner.</li><li>Legacy baseline, run in the supplied prototype directory with the new Python 3.12 environment: <code>.venv/bin/python test_mcp.py</code> → <strong>PASS</strong>, four tools through a real stdio client. <code>render.py</code> was not run because it rewrites the supplied PNG frames; the prototype was left intact.</li><li>The prototype is retained unchanged as a versioned fixture. <code>plan.md</code> is authoritative.</li></ul>
+<h2>Environment</h2>
+<ul><li>Python 3.12.3, uv 0.12.22, Node 24, pnpm 10.15, Chromium from the local Playwright cache.</li><li><code>mcp==1.29.0</code> is pinned deliberately: the 2.x SDK renamed FastMCP to MCPServer. The adapter and protocol tests target the pinned SDK.</li><li>Data directory: platform default, overridable with <code>CUTLINE_DATA_DIR</code>.</li><li>No paid API, gallery account or network call is required for the local workflow.</li></ul>
+<h2>Milestones</h2>
+<div class=table-wrap><table><thead><tr><th>Milestone</th><th>Status</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>M0 Baseline and toolchain</td><td><strong>PASS</strong></td><td><code>pyproject.toml</code>, <code>uv.lock</code>, <code>studio/pnpm-lock.yaml</code>, schema generation + drift test, CI workflow, ADRs, canonical fixtures, legacy baseline.</td></tr>
+<tr><td>M1 First complete local example</td><td><strong>PASS</strong></td><td><code>cutline demo --fixture backstop --offline</code> produces <code>studies.html</code>, <code>preview.html</code>, DESIGN/MOTION/PAGE, tokens, timeline, brief and manifest. Offline <code>file://</code> checks at 320–1440 px.</td></tr>
+<tr><td>M2 Catalog and discovery</td><td><strong>PARTIAL</strong></td><td>12 original studies, 12 original lessons, 7 offline section roles, 6 directions, 11 recipes, FTS5 + in-memory fallback, removal tombstones, provider adapter with mocked failure tests. Public live collection remains <strong>OPEN</strong> (0/30 live domains, 0/60 live lessons, 0/8 live section roles, 0/12 live motion observations).</td></tr>
+<tr><td>M3 Directions and story engine</td><td><strong>PASS</strong></td><td>Six direction families, five purposes, at least two treatments per purpose, 12 studies, mobile/reduced/no-JS states, timing validation and fallbacks.</td></tr>
+<tr><td>M4 Interactive studio</td><td><strong>PASS</strong></td><td>Two studies, linked or independent clocks, play/pause/replay/scrub/still, keyboard and touch tests, copy edits applied to both studies, plan-hash-validated selection import/export, timing/motion mixing, filterable catalogue and study detail pages. Incompatible layout/palette/type swaps return a documented fallback.</td></tr>
+<tr><td>M5 Full-page compiler</td><td><strong>PASS</strong></td><td>Four complete examples (Backstop, review tool, design studio, workshop) with distinct directions. Shared plan compiler, token resolution, portable previews, attribution, Markdown validation, DESIGN.md merge and cross-file consistency tests.</td></tr>
+<tr><td>M6 Agent interfaces</td><td><strong>PASS</strong></td><td>Ten stdio MCP tools (legacy four preserved), real SDK client tests, CLI for every essential operation, SKILL.md, client examples, project scoping, resources and cancellation validation. A real client also ran against the installed wheel from outside the repository.</td></tr>
+<tr><td>M7 Browser review and repair</td><td><strong>PASS (local)</strong></td><td>Isolated worker process, exact-origin policy, stable rule IDs, evidence crops, job start/status/cancel, one job per project. All seven seeded defects are found and their repaired pages pass. Visual drift stays <strong>UNKNOWN</strong> without an approved baseline.</td></tr>
+<tr><td>M8 Evaluation and hardening</td><td><strong>PARTIAL</strong></td><td>189 tests pass including browser, property, security, accessibility, protocol and packaging checks. Performance measured. Eval viewer/scorer/report prepared with no human ratings. Controlled A/B/C comparison is <strong>NOT RUN</strong>.</td></tr>
+<tr><td>M9 Packaging and release</td><td><strong>PASS (local)</strong></td><td>Wheel and sdist built; fresh-venv install outside the working tree verified; CLI, demo, catalogue and MCP client exercised from the wheel; static site built with all internal links checked; docs and release report written. Public publication is an owner action.</td></tr>
+</tbody></table></div>
+<h2>Verified final results</h2>
+<ul><li><code>pytest -q</code>: <strong>189 passed</strong> (includes 28 browser-marked tests).</li><li><code>pnpm --dir studio test</code>: <strong>6 passed</strong>. <code>pnpm --dir studio run typecheck</code>: pass.</li><li><code>python scripts/generate_schemas.py --check</code>: no drift.</li><li><code>python site/build.py --check</code>: 28 pages, all internal targets exist, no external asset referenced.</li><li><code>cutline catalog validate</code>: all counts from records; public gate reported open.</li><li>Performance (<code>docs/performance.md</code>, this machine: AMD Ryzen 7 4800H, WSL2 Linux, Python 3.12.3):</li><li>Local search p95: <strong>65.5 ms</strong> over 100 warm queries on 10,000 synthetic records (target &lt; 200 ms). p50 47.47 ms, max 70.49 ms.</li><li>Two-study composition median: <strong>15.51 ms</strong> (target &lt; 1000 ms).</li><li>Two-study portable HTML: <strong>121,627 bytes</strong> (target ≤ 2 MiB).</li><li>Page runtime gzip: <strong>2,962 bytes</strong> (target ≤ 40 KiB).</li><li>Synthetic records stay inside the benchmark process and are excluded from public counts.</li><li>Browser review of the generated Backstop page: 0 fails; 1 honest unknown (<code>VISUAL.DRIFT</code>, no approved baseline).</li><li>Real stdio client against the installed wheel: 10 tools; directions, search, check_motion, compose, select, export and draft all succeeded; image preview failed closed with <code>MISSING_BROWSER</code> when Playwright was absent.</li></ul>
+<h2>Known limits / external dependencies</h2>
+<ul><li><strong>Public live reference collection:</strong> requires a curator to open real sites and record permission-aware observations. None were invented. Open.</li><li><strong>One Page Love live integration:</strong> adapter implemented and mock-tested; no live provider run in this build.</li><li><strong>Human evaluation:</strong> two independent reference reviewers and three ratings per brief for the A/B/C comparison have not been performed. The harness says NOT RUN.</li><li><strong>Visual drift:</strong> no approved same-platform baseline.</li><li><strong>Firefox and WebKit:</strong> CI intent only; only Chromium ran locally.</li><li><strong>Windows and macOS:</strong> documented and in the CI matrix, but not exercised on this machine (WSL2 Linux).</li><li><strong>Video evidence:</strong> frame-sequence import is implemented; local video decoding is not enabled in this build.</li><li><strong>Public publication, package name and domain availability:</strong> owner actions.</li></ul>
+<h2>Next task</h2>
+<p>Owner review of the release report, then publication decisions. If continuing development, the highest-value work is the real live reference collection and the human comparison study, not more UI surface.</p></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
+    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

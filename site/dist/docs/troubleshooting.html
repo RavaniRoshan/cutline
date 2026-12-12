@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Browser, index, revision, DESIGN.md merge and path problems.">
+<title>Troubleshooting · Cutline</title>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
+    <span class="header-note">Local-first · Apache-2.0</span>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / troubleshooting</p><h1>Troubleshooting</h1></div></section><section class="band"><div class="section-inner reading"><h2><code>doctor</code> says the browser is missing</h2>
+<p>Preview images and review need Chromium:</p>
+<pre class="code"><code>uv run playwright install chromium
+# or point at an existing install
+export CHROMIUM_PATH=/path/to/chrome</code></pre>
+<p>Everything else - search, composition, exports, static HTML - works without a browser. The MCP image preview returns a clear <code>MISSING_BROWSER</code> error with this recovery command.</p>
+<h2><code>mcp&lt;2</code> vs <code>mcp</code> 2.x</h2>
+<p>Cutline pins the official SDK at <code>mcp==1.29.0</code>, which provides <code>mcp.server.fastmcp.FastMCP</code>. The 2.x SDK renamed it to <code>MCPServer</code>. Do not upgrade the pin without migrating both the adapter and the protocol tests. <code>uv sync --frozen</code> restores the tested version.</p>
+<h2>The studio looks unstyled or has no playback</h2>
+<ul><li>In a source checkout, run <code>pnpm --dir studio build</code> and copy the result with <code>uv run python scripts/sync_packaged_assets.py</code> if needed.</li><li>Check <code>cutline doctor</code> for <code>studio build: yes</code>.</li><li>The generated file works from <code>file://</code>; no server is required. If a corporate browser blocks inline scripts, the settled studies, copy and actions still render.</li></ul>
+<h2>Search index is corrupt</h2>
+<p>The index is disposable:</p>
+<pre class="code"><code>cutline catalog build</code></pre>
+<p>If that fails, Cutline falls back to deterministic in-memory lookup. Your catalogue and project revisions are not touched.</p>
+<h2><code>REVISION_CONFLICT</code></h2>
+<p>Another revision was created after you read the project. Reload the latest candidates, then select again. Cutline never overwrites a newer revision.</p>
+<h2>A selection import says the plan hash does not match</h2>
+<p>The studies were regenerated after the selection was made. Importing cannot reconstruct the old plan. Reopen the latest studies and choose again. Copy edits in the imported file are preserved as data only after an explicit recompile.</p>
+<h2><code>DESIGN.md already exists</code></h2>
+<p>Export with <code>--out-dir</code> writes <code>DESIGN.candidate.md</code> and <code>DESIGN.diff</code> instead of replacing your file. Re-run with <code>--merge-design</code> to merge explicitly. Token conflicts are recorded in <code>DESIGN.merge.json</code>; existing values win until you decide otherwise.</p>
+<h2>Paths with spaces</h2>
+<p>Quote the path in every shell. Use <code>--root &quot;/path with spaces/project&quot;</code> and pass absolute paths only where the CLI documents them. MCP tool arguments never accept arbitrary absolute destinations.</p>
+<h2>Windows</h2>
+<ul><li>Use PowerShell quoting: <code>cutline --root &quot;C:\Users\me\My Project&quot; ...</code>.</li><li>If the client runs natively on Windows, register the Windows <code>cutline.exe</code>.</li><li>If the client runs in WSL, register the WSL executable and WSL paths. Do not mix them.</li><li><code>CUTLINE_DATA_DIR</code> may be set to a short path if your user directory is deep.</li></ul>
+<h2>Permission denied</h2>
+<p>Cutline creates private state with mode 0700 on POSIX. If the directory is owned by another user, choose a new location:</p>
+<pre class="code"><code>export CUTLINE_DATA_DIR=&quot;$HOME/.local/share/cutline&quot;</code></pre>
+<p>Do not run the server with elevated privileges.</p>
+<h2>Remote references do not appear</h2>
+<p>Remote research is off by default. Check <code>cutline doctor</code> and <a href="providers.html">providers.md</a>. A provider failure returns local results with a warning; it does not block composition.</p>
+<h2>Fonts differ from the reference</h2>
+<p>Cutline uses system font stacks. A different operating system will render different glyphs. That is expected; no web font is requested. Use a bundled font only if you record its redistribution rights.</p>
+<h2>Still stuck</h2>
+<p>Include the exact command, the exit code, the redacted error code and <code>cutline doctor --json</code> output in an issue. Never paste an API key, a private brief or a full captured page.</p></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
+    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

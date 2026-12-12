@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The modular monolith, trust boundaries and the shared motion model.">
+<title>Architecture · Cutline</title>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
+    <span class="header-note">Local-first · Apache-2.0</span>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / architecture</p><h1>Architecture</h1></div></section><section class="band"><div class="section-inner reading"><p>Cutline is a modular monolith: a pure decision engine, explicit I/O adapters and one isolated browser worker.</p>
+<pre class="code"><code>MCP client ─┐
+            ├─&gt; application use cases ─&gt; domain decisions ─&gt; resolved plan
+CLI ────────┘                                  │
+                                               ├─&gt; HTML studio + full page
+                                               ├─&gt; Markdown / JSON / CSS
+                                               └─&gt; manifest
+Browser worker ─&gt; observations ─&gt; review report</code></pre>
+<h2>Decisions</h2>
+<ol><li><strong>Local-first.</strong> The catalogue, ranking, compilation and review run on this machine. No model call is made by the core. The host agent provides language reasoning.</li><li><strong>Host/server split.</strong> The host agent summarizes the repository, judges content fit and applies changes. The server supplies validated references, constraints, geometry, replayable states, exports and evidence. Repository contents are never transmitted for ranking.</li><li><strong>Ports and adapters.</strong> The domain receives data structures and returns decisions. File access, MCP objects, providers and Playwright stay in adapters.</li><li><strong>One compiler pipeline.</strong> An immutable <code>ResolvedPlan</code> feeds the visual preview, Markdown, CSS, timeline and review assertions. A template cannot invent a timing or colour that the plan does not contain.</li><li><strong>Content addressing.</strong> Normalized inputs, schema versions and renderer versions produce hashes with no timestamps or absolute machine paths. Project revisions are immutable and monotonically numbered.</li><li><strong>Bounded worker.</strong> Browser review runs in a separate process with time, origin and output limits. A crash leaves the MCP process usable.</li></ol>
+<h2>Repository map</h2>
+<div class=table-wrap><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody>
+<tr><td><code>src/cutline/domain/</code></td><td>Pydantic contracts, vocabulary, ranking, motion evaluator, compiler, recipes, review rules</td></tr>
+<tr><td><code>src/cutline/application/</code></td><td>Project store and use cases</td></tr>
+<tr><td><code>src/cutline/adapters/</code></td><td>MCP, CLI, SQLite catalogue, providers, evidence import, browser review</td></tr>
+<tr><td><code>src/cutline/html/</code></td><td>Server-rendered SVG studies, studio shell and full-page preview</td></tr>
+<tr><td><code>src/cutline/assets/</code></td><td>Compiled runtime, styles and packaged catalogue</td></tr>
+<tr><td><code>catalog/</code></td><td>Reviewable JSON records, studies, directions, recipes and licences</td></tr>
+<tr><td><code>studio/</code></td><td>TypeScript runtime, page runtime and filter runtime</td></tr>
+<tr><td><code>schemas/</code></td><td>Generated JSON Schema, TypeScript views and example payloads</td></tr>
+<tr><td><code>tests/</code></td><td>Unit, contract, integration, browser, fixture and adversarial suites</td></tr>
+<tr><td><code>eval/</code></td><td>Frozen prompts, comparison harness and scoring</td></tr>
+<tr><td><code>site/</code></td><td>Static product site</td></tr>
+</tbody></table></div>
+<h2>Trust boundaries</h2>
+<ul><li><strong>Filesystem.</strong> Paths are resolved under an explicit root; traversal, absolute destinations from tool arguments, null bytes and symlink escapes are rejected. Writes use temporary files and atomic rename.</li><li><strong>Network.</strong> Remote research is off by default. A provider endpoint must be an exact allowlisted HTTPS origin. Local review targets are bound by an administrator to an exact origin and route list. Redirects and subresources are checked against that origin by the browser worker&#x27;s route guard.</li><li><strong>Browser.</strong> Fresh context, no personal cookies or credentials, no arbitrary evaluate strings from users, service workers blocked, downloads and popups not accepted.</li><li><strong>Prompt safety.</strong> All text from pages, files, images and metadata is evidence, never instruction. Outputs are escaped for their context.</li><li><strong>Confidentiality.</strong> No analytics. Credentials live in the environment or OS store, never in artifacts. Logs record stage, duration and error code by default.</li></ul>
+<h2>Motion model</h2>
+<p>Scenes declare a purpose, trigger, clock, duration, tracks, focus, persistent content, interruption, replay policy, reduced-motion state, mobile adjustment and measurement method. Track writes are validated (bounds, conflicts, finite values). The Python and TypeScript evaluators implement the same five curves and are checked against shared JSON vectors within 0.0001.</p>
+<h2>What is not here</h2>
+<p>Hosted accounts, a crawler farm, collaborative cloud editing and a visual website builder are outside this release. See <code>docs/BUILD_STATUS.md</code> for the open gates.</p></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
+    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

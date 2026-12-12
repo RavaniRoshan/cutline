@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Every essential operation without a chat client, with exit codes and examples.">
+<title>CLI reference · Cutline</title>
+<link rel="stylesheet" href="../assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
+    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions">Directions</a></li><li><a href="../gallery.html">Gallery</a></li><li><a href="../motion.html">Motion</a></li><li><a href="../docs/index.html">Docs</a></li><li><a href="../docs/quickstart.html">Install</a></li></ul></nav>
+    <span class="header-note">Local-first · Apache-2.0</span>
+  </div>
+</header>
+<main id="main"><section class="page-hero doc-hero"><div class="section-inner"><p class="eyebrow"><a href="index.html">Docs</a> / cli</p><h1>CLI reference</h1></div></section><section class="band"><div class="section-inner reading"><pre class="code"><code>cutline [--json] [--debug] [--root ROOT] COMMAND ...</code></pre>
+<p><code>--json</code> emits parseable JSON on stdout. Progress and diagnostics go to stderr. Exit codes: <code>0</code> success, <code>2</code> invalid invocation or input, <code>3</code> unavailable required dependency, <code>4</code> failed review gate, <code>5</code> internal error.</p>
+<h2>Core commands</h2>
+<pre class="code"><code>cutline init --root .
+cutline doctor
+cutline search &quot;developer tool that stops spending&quot; --section hero --offline --limit 4
+cutline compose --brief examples/backstop/brief.json --pair signal,plate
+cutline select --project backstop-example --revision 1 --candidate c-signal-boundary-trace
+cutline draft --project backstop-example --revision 2
+cutline export --project backstop-example --revision 2 --profile share
+cutline demo --fixture backstop --offline
+cutline serve --stdio</code></pre>
+<p><code>select</code> accepts <code>--timing authored|brisk|considered</code> and <code>--motion auto|static|reduced</code>. A layout, palette or type swap alone is rejected with a compatible fallback.</p>
+<p><code>export</code> options:</p>
+<ul><li><code>--profile share|private</code> (share excludes brief, plans, selection-options and unlicensed media).</li><li><code>--formats html,md,json,css,zip</code>.</li><li><code>--out-dir DIR</code> copies the export into an authorized directory.</li><li><code>--merge-design</code> explicitly merges an existing DESIGN.md after writing a candidate and diff.</li><li><code>--strict</code> exits 4 if a file conflict is left unresolved.</li></ul>
+<h2>Catalogue</h2>
+<pre class="code"><code>cutline catalog validate [--strict]
+cutline catalog build [--output PATH]
+cutline catalog add --file my-record.json
+cutline catalog remove --id &lt;record-id&gt; --dry-run
+cutline catalog remove --id &lt;record-id&gt; --yes</code></pre>
+<p><code>validate</code> reports actual counts, open public-collection gates and warnings. <code>build</code> writes a disposable FTS index and manifest. <code>add</code> stages a record as <code>pending</code>. <code>remove</code> writes a local tombstone only after the dry run.</p>
+<h2>Evidence and evaluation</h2>
+<pre class="code"><code>cutline import evidence --manifest frames/manifest.json --project my-project
+cutline import selection --file selection.json
+cutline cleanup --project my-project --dry-run
+cutline eval prepare --offline [--out artifacts/eval]</code></pre>
+<p>Evidence import accepts timestamped PNG/JPEG frames only in this build. Video decoding is not enabled; see <code>docs/BUILD_STATUS.md</code>.</p>
+<h2>Review</h2>
+<pre class="code"><code>cutline review --project my-project --revision 2 --target demo</code></pre>
+<p>The target must be <code>demo</code>/local or an administrator-configured exact origin. The command starts a bounded local browser job and prints its grouped findings. Exit 4 means a blocking finding or a blocked job.</p>
+<h2>Demo fixtures</h2>
+<p><code>--fixture</code> accepts <code>backstop</code>, <code>s01-request-budget</code>, <code>s02-storage-capacity</code>, <code>s03-code-review</code>, <code>s04-plan-options</code>, <code>s05-plaintext-edit</code>, <code>s06-data-cleanup</code>, <code>s07-build-pipeline</code>, <code>s08-onboarding</code>, <code>s09-studio-work</code>, <code>s10-local-workshop</code>, <code>s11-learning-feedback</code> or <code>s12-research-article</code>.</p>
+<p>Output defaults to <code>artifacts/demo-&lt;fixture&gt;/</code> and includes the two-study studio, the full-page preview, the reference catalogue, DESIGN/MOTION/PAGE, tokens, timeline, brief and a manifest.</p>
+<h2>Client registration</h2>
+<pre class="code"><code>codex mcp add cutline -- cutline serve --stdio
+claude mcp add --transport stdio cutline -- cutline serve --stdio</code></pre>
+<p>Use absolute executable and project paths for source installs, and quote paths containing spaces.</p></div></section></main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div><span class="brand small"><i aria-hidden="true"></i>Cutline</span><p class="footer-note">An open-source art direction and motion design assistant for coding agents. Working title.</p></div>
+    <nav aria-label="Footer"><ul class="footer-links"><li><a href="../docs/index.html">Documentation</a></li><li><a href="../docs/quickstart.html">Installation</a></li><li><a href="../docs/contributing.html">Contributing</a></li><li><a href="../docs/privacy.html">Privacy</a></li><li><a href="../docs/providers.html">Providers</a></li><li><a href="../docs/changelog.html">Changelog</a></li></ul></nav>
+    <div class="footer-meta"><span>Original work licensed Apache-2.0. No third-party gallery media bundled.</span><span>No analytics. No account required.</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

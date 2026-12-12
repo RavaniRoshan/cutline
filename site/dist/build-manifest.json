@@ -1,0 +1,32 @@
+{
+  "pages": 29,
+  "counts": {
+    "original_studies": 12,
+    "original_recipes": 11,
+    "live_domains": 0,
+    "live_lessons": 0,
+    "visual_evidence": 0,
+    "motion_observations": 0,
+    "section_roles": 0,
+    "offline_section_roles": 7,
+    "industries": 0,
+    "total_reference_records": 12,
+    "original_lessons": 12,
+    "directions": 6
+  },
+  "public_collection_gate": {
+    "status": "open",
+    "open": [
+      "live domains: 0/30",
+      "live section lessons: 0/60",
+      "section roles: 0/8",
+      "motion observations: 0/12"
+    ],
+    "note": "The offline original collection is complete and counted separately. The public live-reference collection is a development build until the listed gates are met."
+  },
+  "catalog_version": "8a08575771c642c6",
+  "notes": [
+    "All counts come from catalog records.",
+    "No external assets or fonts are referenced."
+  ]
+}
