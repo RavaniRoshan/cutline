@@ -1,6 +1,8 @@
 /* Progressive enhancement for the static Cutline site. */
 (() => {
   const root = document.documentElement;
+
+  /* Theme -------------------------------------------------------------- */
   const toggle = document.getElementById("theme-toggle");
   const storageKey = "cutline-theme";
   const read = () => {
@@ -9,7 +11,7 @@
   const save = (value) => {
     try { localStorage.setItem(storageKey, value); } catch { /* private mode */ }
   };
-  const apply = (dark, persist) => {
+  const applyTheme = (dark, persist) => {
     root.classList.toggle("dark", dark);
     if (toggle) {
       toggle.setAttribute("aria-pressed", String(dark));
@@ -18,10 +20,11 @@
     if (persist) save(dark ? "dark" : "light");
   };
   const stored = read();
-  if (stored === "dark" || stored === "light") apply(stored === "dark", false);
-  else if (matchMedia("(prefers-color-scheme: dark)").matches) apply(true, false);
-  toggle?.addEventListener("click", () => apply(!root.classList.contains("dark"), true));
+  if (stored === "dark" || stored === "light") applyTheme(stored === "dark", false);
+  else if (matchMedia("(prefers-color-scheme: dark)").matches) applyTheme(true, false);
+  toggle?.addEventListener("click", () => applyTheme(!root.classList.contains("dark"), true));
 
+  /* Copy ---------------------------------------------------------------- */
   document.querySelectorAll("[data-copy-target]").forEach((button) => {
     button.addEventListener("click", async () => {
       const target = document.getElementById(button.dataset.copyTarget || "");
@@ -42,32 +45,105 @@
       setTimeout(() => { button.textContent = original; }, 1800);
     });
   });
-})();
 
-/* A cutline of progress under the masthead. Passive, rAF-throttled. */
-(() => {
+  /* Scroll cutline ------------------------------------------------------ */
   const bar = document.getElementById("scroll-progress-bar");
-  if (!bar) return;
-  let queued = 0;
-  const update = () => {
-    queued = 0;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    bar.style.transform = `scaleX(${progress})`;
+  if (bar) {
+    let queued = 0;
+    const update = () => {
+      queued = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const progress = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+    const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", queue, { passive: true });
+    update();
+  }
+
+  /* Command bar --------------------------------------------------------- */
+  const command = document.getElementById("command");
+  const search = document.getElementById("command-search");
+  const list = document.getElementById("command-list");
+  const empty = document.getElementById("command-empty");
+  const summary = command?.querySelector("summary");
+  const items = () => Array.from(list?.querySelectorAll("a") ?? []);
+  const visible = () => items().filter((link) => !link.closest("li")?.hidden);
+  const filter = () => {
+    const query = (search?.value ?? "").trim().toLowerCase();
+    let shown = 0;
+    for (const link of items()) {
+      const match = !query || (link.textContent ?? "").toLowerCase().includes(query);
+      const row = link.closest("li");
+      if (row) row.hidden = !match;
+      if (match) shown += 1;
+    }
+    if (empty) empty.hidden = shown !== 0;
   };
-  const queue = () => {
-    if (!queued) queued = requestAnimationFrame(update);
+  const openCommand = () => {
+    if (!command) return;
+    command.open = true;
+    if (search) {
+      search.value = "";
+      filter();
+      requestAnimationFrame(() => search.focus());
+    }
   };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue, { passive: true });
-  update();
+  const closeCommand = () => {
+    if (!command) return;
+    command.open = false;
+    summary?.focus();
+  };
+  command?.addEventListener("toggle", () => {
+    if (command.open) {
+      filter();
+      search?.focus();
+    }
+  });
+  search?.addEventListener("input", filter);
+  search?.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") { event.preventDefault(); visible()[0]?.focus(); }
+    if (event.key === "Escape") { event.preventDefault(); closeCommand(); }
+  });
+  list?.addEventListener("keydown", (event) => {
+    const links = visible();
+    const index = links.indexOf(document.activeElement);
+    if (event.key === "ArrowDown") { event.preventDefault(); links[Math.min(index + 1, links.length - 1)]?.focus(); }
+    if (event.key === "ArrowUp") { event.preventDefault(); if (index <= 0) search?.focus(); else links[index - 1]?.focus(); }
+    if (event.key === "Home") { event.preventDefault(); links[0]?.focus(); }
+    if (event.key === "End") { event.preventDefault(); links[links.length - 1]?.focus(); }
+    if (event.key === "Escape") { event.preventDefault(); closeCommand(); }
+  });
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (command?.open) closeCommand(); else openCommand();
+    }
+  });
+  items().forEach((link) => link.addEventListener("click", () => { if (command) command.open = false; }));
+  document.addEventListener("click", (event) => {
+    if (command?.open && !command.contains(event.target)) command.open = false;
+  });
 })();
 
-/* Close the mobile menu after a choice. */
+/* Hero mini studio: a two-direction switch with a no-JS fallback. */
 (() => {
-  const menu = document.querySelector(".nav-menu");
-  if (!menu) return;
-  menu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => menu.removeAttribute("open"));
-  });
+  const studio = document.querySelector("[data-mini-studio]");
+  if (!studio) return;
+  const buttons = Array.from(studio.querySelectorAll("[data-mini-toggle]"));
+  const cards = Array.from(studio.querySelectorAll("[data-mini-card]"));
+  const live = document.getElementById("mini-live");
+  const names = { a: "A, boundary trace", b: "B, instrument scale" };
+  const apply = (key, announce) => {
+    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.miniToggle === key));
+    for (const card of cards) card.dataset.active = String(card.dataset.miniCard === key);
+    if (announce && live) live.textContent = `Showing ${names[key] || key}.`;
+  };
+  for (const button of buttons) {
+    button.disabled = false;
+    button.addEventListener("click", () => apply(button.dataset.miniToggle, true));
+  }
+  studio.dataset.enhanced = "true";
+  apply("a", false);
 })();

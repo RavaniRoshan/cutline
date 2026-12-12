@@ -195,11 +195,25 @@ def layout(
     current: str | None = None,
 ) -> str:
     up = "../" * depth
-    nav_items = "".join(
-        f'<li><a href="{up}{href}"{" aria-current=\"page\"" if current == label else ""}><span class="index">0{index + 1}</span>{esc(label)}</a></li>'
-        for index, (label, href) in enumerate(NAV)
+    command_links = [
+        ("Home", "index.html", "Site"),
+        *[(label, href, "Site") for label, href in NAV],
+        ("Quick start", "docs/quickstart.html", "Docs"),
+        ("CLI", "docs/cli.html", "Docs"),
+        ("MCP", "docs/mcp.html", "Docs"),
+        ("Astro + shadcn", "docs/shadcn-astro.html", "Docs"),
+        ("Providers", "docs/providers.html", "Docs"),
+        ("Privacy", "docs/privacy.html", "Docs"),
+        ("Contributing", "docs/contributing.html", "Docs"),
+        ("Troubleshooting", "docs/troubleshooting.html", "Docs"),
+        ("Release report", "docs/release.html", "Project"),
+        ("Build status", "docs/status.html", "Project"),
+        ("Changelog", "docs/changelog.html", "Project"),
+    ]
+    command_items = "".join(
+        f'<li><a href="{up}{href}" data-command-item{" aria-current=\"page\"" if current and (current == label or (current == "Docs" and label == "Documentation")) else ""}><span>{esc(label)}</span><em>{esc(kind)}</em></a></li>'
+        for label, href, kind in command_links
     )
-    menu_items = nav_items + f'<li><a class="menu-cta" href="{up}docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li>'
     footer_cols = "".join(
         f'<div class="footer-col"><h3>{esc(group)}</h3><ul class="footer-links">'
         + "".join(f'<li><a href="{up}{href}">{esc(label)}</a></li>' for label, href in links)
@@ -225,25 +239,29 @@ def layout(
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="header-inner">
+  <div class="command-bar">
     <a class="brand" href="{up}index.html"><i aria-hidden="true"></i>Cutline</a>
-    <span class="nav-status">Art direction for coding agents</span>
-    <nav aria-label="Primary"><ul class="nav">{nav_items}</ul></nav>
+    <details class="command" id="command">
+      <summary><span class="command-icon" aria-hidden="true">⌘</span><span class="command-label">Jump to a page</span><kbd>K</kbd></summary>
+      <div class="command-panel">
+        <div class="command-search-row"><label class="visually-hidden" for="command-search">Filter pages</label><input id="command-search" type="search" placeholder="Filter pages…" autocomplete="off"><span class="command-hint">ESC</span></div>
+        <ul class="command-list" id="command-list">{command_items}</ul>
+        <p class="command-note" id="command-empty" hidden>No page matches.</p>
+        <p class="command-note">Arrow keys move · Enter opens · ⌘K or Ctrl+K</p>
+      </div>
+    </details>
+    <span class="command-meta">Art direction / coding agents</span>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
       <a class="nav-cta" href="{up}docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
-      <details class="nav-menu">
-        <summary aria-label="Menu">Menu</summary>
-        <div class="menu-panel"><nav aria-label="Menu"><ul>{menu_items}</ul></nav></div>
-      </details>
     </div>
   </div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 </header>
 <main id="main">{body}</main>
-<footer class="site-footer">
+<footer class="site-footer" id="site-index">
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Cutline</div>
@@ -407,7 +425,8 @@ def build() -> dict[str, Any]:
         for d in (directions[key] for key in direction_order)
     )
     install = "uv sync --all-extras --frozen && uv run cutline demo --fixture backstop --offline"
-    slips = study_slip("s01-request-budget", 0, "A", "slip-a") + study_slip("s01-request-budget", 1, "B", "slip-b")
+    slip_a = study_slip("s01-request-budget", 0, "A", "slip-a")
+    slip_b = study_slip("s01-request-budget", 1, "B", "slip-b")
     direction_order = ["signal", "plate", "press", "atelier", "workbench", "story"]
     direction_cards = "".join(
         f"""<li class="direction-card">
@@ -433,34 +452,40 @@ def build() -> dict[str, Any]:
         for name, role, swatch in mapping
     )
     home_body = f"""
-<section class="hero">
+<section class="hero hero-play">
+  <span class="hero-orbit" aria-hidden="true"></span>
   <div class="hero-inner">
-    <div class="hero-eyebrow">
-      <span class="eyebrow-pill">Open source · local-first · for coding agents</span>
-      <span class="hero-index">Design review desk / 01</span>
-    </div>
-    <div class="hero-masthead">
-      <h1>Give your coding agent an <em>art director.</em></h1>
-      <div class="hero-aside">
-        <p class="hero-lede">One sentence about a product becomes two materially different studies, a recorded choice, and a complete page plan your agent can build. No URLs, accounts or paid gallery required.</p>
-        <div class="hero-actions">
-          <a class="button" href="#try">Try the studies <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="text-action" href="docs/quickstart.html">Read the quick start</a>
-        </div>
-        <div class="install-block">
-          <p class="mini-label">Verified in this source checkout</p>
-          <div class="command-row"><code id="install-command" tabindex="0" aria-label="Install command">{esc(install)}</code><button class="copy" type="button" data-copy-target="install-command">Copy</button></div>
-          <p class="command-note">A browser is optional for text, exports and the CLI. No API key is needed.</p>
-        </div>
+    <div class="hero-meta"><span>01 / Design review desk</span><span>Open source · local-first · Apache-2.0</span></div>
+    <div class="hero-center">
+      <h1>Give your coding agent an <span class="underline-wrap"><em>art director.</em><svg class="hero-underline" viewBox="0 0 420 18" aria-hidden="true" focusable="false"><path d="M4 12 C 92 3, 176 17, 258 8 S 364 5, 416 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+      <p class="hero-lede">One sentence about a product becomes two materially different studies, a recorded choice, and a complete page plan your agent can build. No URLs, accounts or paid gallery required.</p>
+      <div class="hero-actions">
+        <a class="button" href="#try">Try the studies <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="text-action" href="docs/quickstart.html">Read the quick start</a>
+      </div>
+      <div class="install-block">
+        <p class="mini-label">Verified in this source checkout</p>
+        <div class="command-row"><code id="install-command" tabindex="0" aria-label="Install command">{esc(install)}</code><button class="copy" type="button" data-copy-target="install-command">Copy</button></div>
+        <p class="command-note">A browser is optional for text, exports and the CLI. No API key is needed.</p>
       </div>
     </div>
-    <div class="hero-shelf-wrap">
-      <div class="hero-shelf">
-        <span class="study-chip">Same brief · same CTA</span>
-        {slips}
+    <div class="mini-studio" data-mini-studio>
+      <div class="mini-studio-bar">
+        <span class="mini-studio-title">Mini studio / 01</span>
+        <div class="mini-toggle" role="group" aria-label="Choose a direction">
+          <button type="button" data-mini-toggle="a" aria-pressed="true" disabled>A / Trace</button>
+          <button type="button" data-mini-toggle="b" aria-pressed="false" disabled>B / Instrument</button>
+        </div>
+        <span class="mini-studio-note">Same brief · same CTA</span>
       </div>
-      <div class="hero-shelf-caption"><span>Fig. 01 · Two directions from one sentence</span><span>Authored timings · offline · 390 / 1440 px</span></div>
+      <div class="mini-stage">
+        <div class="mini-card" data-mini-card="a">{slip_a}</div>
+        <div class="mini-card" data-mini-card="b">{slip_b}</div>
+      </div>
+      <div class="mini-caption"><span>Fig. 01 · Two directions from one sentence</span><span>Authored · offline · 390 / 1440</span></div>
+      <p class="visually-hidden" id="mini-live" role="status" aria-live="polite"></p>
     </div>
+    <div class="hero-meta hero-meta-bottom"><span>12 studies · 6 directions · 10 MCP tools</span><span>Working title · no live reference claimed</span></div>
   </div>
 </section>
 <div class="metric-band" aria-label="Actual catalogue counts">
@@ -749,43 +774,70 @@ def build() -> dict[str, Any]:
         write(OUT / "studies" / f"{study_id}.html", layout(study.headline, body, depth=1, description=study.summary, current="Gallery"))
 
     # -- motion index -----------------------------------------------------
-    motion_sections = []
-    jump_links = []
-    for motion_index, study_id in enumerate(studies, start=1):
+    motion_rows = []
+    animated = static_count = tracks_total = 0
+    for study_id in studies:
         study = get_study(study_id)
-        jump_links.append(f'<li><a href="#{esc(study_id)}"><span class="n">{motion_index:02d}</span>{esc(study.product)}</a></li>')
-        rows = []
         for candidate in study.candidates[:2]:
             direction = get_direction(candidate.direction_id)
             visual = render_visual(study, candidate, direction)
             scene = visual.scene
+            number = len(motion_rows) + 1
             if scene:
-                tracks = "".join(
-                    f"<tr><td><code>{esc(track.target)}</code></td><td>{esc(track.property)}</td><td>{track.start_ms} ms</td><td>{track.duration_ms} ms</td><td><code>{esc(track.ease)}</code></td></tr>"
+                animated += 1
+                tracks_total += len(scene.tracks)
+                track_rows = "".join(
+                    f'<tr><td><code>{esc(track.target)}</code></td><td>{esc(track.property)}</td><td>{track.start_ms} ms</td><td>{track.duration_ms} ms</td><td><code>{esc(track.ease)}</code></td></tr>'
                     for track in scene.tracks
                 )
-                detail = f'<p class="small-note">{esc(scene.reason)}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Motion tracks"><table><thead><tr><th>Target</th><th>Property</th><th>Start</th><th>Duration</th><th>Ease</th></tr></thead><tbody>{tracks}</tbody></table></div><p class="small-note">Trigger {esc(scene.trigger.kind)} · {scene.duration_ms} ms total · reduced: {esc(scene.reduced.mode)} · interruption: {esc(scene.interruption)} · replay: {esc(scene.replay)}</p>'
+                detail = f"""
+                  <p class="small-note">{esc(scene.reason)}</p>
+                  <div class="table-wrap" tabindex="0" role="region" aria-label="Motion tracks"><table><thead><tr><th>Target</th><th>Property</th><th>Start</th><th>Duration</th><th>Ease</th></tr></thead><tbody>{track_rows}</tbody></table></div>
+                  <p class="small-note">Trigger <code>{esc(scene.trigger.kind)}</code> · {scene.duration_ms} ms · interrupted by <code>{esc(scene.interruption)}</code> · replay <code>{esc(scene.replay)}</code> · reduced motion settles with 0 px travel.</p>"""
+                meta = f"{scene.duration_ms} ms · {len(scene.tracks)} tracks"
+                source = "animated"
             else:
-                detail = '<p class="small-note">Static composition, compared as a still. No decorative entrance.</p>'
-            rows.append(f'<li><h3>{esc(candidate.label)}</h3><p class="mini-label">{esc(direction.name)} · {esc(candidate.treatment_id)}</p>{detail}<p class="small-note"><strong>Fallback:</strong> {esc(direction.fallback)}</p></li>')
-        motion_sections.append(
-            f'<section class="motion-group" id="{esc(study_id)}"><div class="motion-rail"><span class="motion-number">{motion_index:02d}</span><p class="eyebrow">{esc(study.purpose.value)} · {esc(study.evidence_kind.value)}</p><h2>{esc(study.headline)}</h2><p class="small-note">{esc(study.summary)}</p><a class="text-action" href="studies/{esc(study_id)}.html">Study</a></div><ul class="motion-list">{"".join(rows)}</ul></section>'
-        )
+                static_count += 1
+                detail = '<p class="small-note">Static composition, compared as a still. No decorative entrance was added.</p>'
+                meta = "static · no timeline"
+                source = "static"
+            search = " ".join([study.product, study.headline, candidate.label, candidate.treatment_id, direction.name, study.purpose.value, *study.desired_feeling])
+            motion_rows.append(
+                f"""
+            <li class="motion-row" data-catalog-card data-search="{esc(search.lower())}" data-section="{esc(direction.id.value)}" data-purpose="{esc(study.purpose.value)}" data-feeling="{esc('|'.join(study.desired_feeling))}" data-source="{source}">
+              <details>
+                <summary><span class="motion-row-number">{number:02d}</span><span class="motion-row-main"><strong>{esc(study.product)} / {esc(candidate.label)}</strong><em>{esc(study.purpose.value)} · {esc(direction.name)} · {esc(candidate.treatment_id)}</em></span><span class="motion-row-meta">{esc(meta)}</span><span class="motion-row-toggle" aria-hidden="true"></span></summary>
+                <div class="motion-row-body">
+                  {detail}
+                  <p class="small-note"><strong>Fallback:</strong> {esc(direction.fallback)}</p>
+                  <p class="small-note"><strong>Evidence:</strong> authored by Cutline. No external site was measured.</p>
+                  <a class="text-action" href="studies/{esc(study_id)}.html">Open the study</a>
+                </div>
+              </details>
+            </li>"""
+            )
     motion_body = f"""
-<section class="page-hero motion-hero">
+<section class="page-hero motion-hero motion-hero-compact">
   <div class="section-inner motion-hero-inner">
-    <div><p class="eyebrow">Motion reference</p><h1>Every timing has a reason and a fallback.</h1><p class="hero-lede">Authored Cutline defaults, not observations of a reference site. Reduced motion settles each scene and keeps the labeled result. No perpetual loop runs after the final frame.</p></div>
-    <nav class="motion-jump" aria-label="Studies"><p class="mini-label" style="color:#B8B1A6">Jump to a study</p><ol>{''.join(jump_links)}</ol></nav>
+    <div><p class="eyebrow">Motion reference</p><h1>Every timing has a reason and a fallback.</h1><p class="hero-lede">A compact index of every authored scene: trigger, duration, tracks, easing, interruption and reduced-motion result. Nothing here is a measurement of a reference site.</p></div>
+    <dl class="motion-stats"><div><dt>Scenes</dt><dd>{len(motion_rows)}</dd></div><div><dt>Tracks</dt><dd>{tracks_total}</dd></div><div><dt>Observed</dt><dd>0</dd></div></dl>
   </div>
 </section>
-<section class="band motion-legend"><div class="section-inner"><div class="legend-grid">
-  <div class="legend-item"><strong>Authored</strong><span>Proposed by Cutline. Not a measurement of any site.</span></div>
-  <div class="legend-item"><strong>Observed</strong><span>Browser, DOM or event evidence from this run.</span></div>
-  <div class="legend-item"><strong>Unknown</strong><span>No measurement. It is not a pass and not a failure.</span></div>
-  <div class="legend-item"><strong>The table</strong><span>Target, property, start, duration and named easing for each track.</span></div>
-</div></div></section>
-<section class="band"><div class="section-inner">{''.join(motion_sections)}</div></section>"""
-    write(OUT / "motion.html", layout("Motion reference", motion_body, description="Authored motion sequences with reasons, timings and fallbacks.", current="Motion"))
+<section class="band"><div class="section-inner">
+<form class="filters motion-filters" id="catalog-filters" role="search" aria-label="Filter motion scenes">
+  <div class="field"><label for="catalog-search">Search</label><input id="catalog-search" type="search" name="q" placeholder="trace, gauge, onboarding…" autocomplete="off"></div>
+  <div class="field"><label for="filter-section">Direction</label><select id="filter-section" name="section"><option value="">All</option>{''.join(f'<option value="{esc(key)}">{esc(value.name)}</option>' for key, value in directions.items())}</select></div>
+  <div class="field"><label for="filter-purpose">Purpose</label><select id="filter-purpose" name="purpose"><option value="">All</option>{''.join(f'<option value="{esc(value)}">{esc(value)}</option>' for value in purposes)}</select></div>
+  <div class="field"><label for="filter-source">Kind</label><select id="filter-source" name="source"><option value="">All</option><option value="animated">Animated</option><option value="static">Static</option></select></div>
+  <button type="button" id="catalog-reset">Reset</button>
+</form>
+<p class="catalog-count" id="catalog-count" role="status">{len(motion_rows)} of {len(motion_rows)} scenes · {animated} animated · {static_count} static</p>
+<noscript><p class="small-note">Filters need JavaScript. Every scene is listed and expandable.</p></noscript>
+<ul class="motion-index">{''.join(motion_rows)}</ul>
+<p class="empty-state" id="catalog-empty" hidden>No scene matches those filters.</p>
+<p class="small-note">Start and duration are authored milliseconds, not browser measurements. Ease names map to the shared five-curve evaluator. A missing measurement stays unknown; a static scene is not a failed animation.</p>
+</div></section>"""
+    write(OUT / "motion.html", layout("Motion reference", motion_body, description="A compact index of authored motion scenes with reasons, timings and fallbacks.", current="Motion", extra_scripts='<script src="assets/cutline-catalog.js"></script>'))
 
     # -- docs -------------------------------------------------------------
     doc_sources = {

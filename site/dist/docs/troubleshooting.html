@@ -17,19 +17,23 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="header-inner">
+  <div class="command-bar">
     <a class="brand" href="../index.html"><i aria-hidden="true"></i>Cutline</a>
-    <span class="nav-status">Art direction for coding agents</span>
-    <nav aria-label="Primary"><ul class="nav"><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li></ul></nav>
+    <details class="command" id="command">
+      <summary><span class="command-icon" aria-hidden="true">⌘</span><span class="command-label">Jump to a page</span><kbd>K</kbd></summary>
+      <div class="command-panel">
+        <div class="command-search-row"><label class="visually-hidden" for="command-search">Filter pages</label><input id="command-search" type="search" placeholder="Filter pages…" autocomplete="off"><span class="command-hint">ESC</span></div>
+        <ul class="command-list" id="command-list"><li><a href="../index.html" data-command-item><span>Home</span><em>Site</em></a></li><li><a href="../index.html#directions" data-command-item><span>Directions</span><em>Site</em></a></li><li><a href="../gallery.html" data-command-item><span>Gallery</span><em>Site</em></a></li><li><a href="../motion.html" data-command-item><span>Motion</span><em>Site</em></a></li><li><a href="../docs/index.html" data-command-item aria-current="page"><span>Docs</span><em>Site</em></a></li><li><a href="../docs/quickstart.html" data-command-item><span>Quick start</span><em>Docs</em></a></li><li><a href="../docs/cli.html" data-command-item><span>CLI</span><em>Docs</em></a></li><li><a href="../docs/mcp.html" data-command-item><span>MCP</span><em>Docs</em></a></li><li><a href="../docs/shadcn-astro.html" data-command-item><span>Astro + shadcn</span><em>Docs</em></a></li><li><a href="../docs/providers.html" data-command-item><span>Providers</span><em>Docs</em></a></li><li><a href="../docs/privacy.html" data-command-item><span>Privacy</span><em>Docs</em></a></li><li><a href="../docs/contributing.html" data-command-item><span>Contributing</span><em>Docs</em></a></li><li><a href="../docs/troubleshooting.html" data-command-item><span>Troubleshooting</span><em>Docs</em></a></li><li><a href="../docs/release.html" data-command-item><span>Release report</span><em>Project</em></a></li><li><a href="../docs/status.html" data-command-item><span>Build status</span><em>Project</em></a></li><li><a href="../docs/changelog.html" data-command-item><span>Changelog</span><em>Project</em></a></li></ul>
+        <p class="command-note" id="command-empty" hidden>No page matches.</p>
+        <p class="command-note">Arrow keys move · Enter opens · ⌘K or Ctrl+K</p>
+      </div>
+    </details>
+    <span class="command-meta">Art direction / coding agents</span>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 0 0 12.5Z" fill="currentColor"/></svg>
       </button>
       <a class="nav-cta" href="../docs/quickstart.html">Start <span aria-hidden="true">↗</span></a>
-      <details class="nav-menu">
-        <summary aria-label="Menu">Menu</summary>
-        <div class="menu-panel"><nav aria-label="Menu"><ul><li><a href="../index.html#directions"><span class="index">01</span>Directions</a></li><li><a href="../gallery.html"><span class="index">02</span>Gallery</a></li><li><a href="../motion.html"><span class="index">03</span>Motion</a></li><li><a href="../docs/index.html" aria-current="page"><span class="index">04</span>Docs</a></li><li><a class="menu-cta" href="../docs/quickstart.html">Get started <span aria-hidden="true">↗</span></a></li></ul></nav></div>
-      </details>
     </div>
   </div>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
@@ -77,7 +81,7 @@ export CHROMIUM_PATH=/path/to/chrome</code></pre>
 <h2 id="still-stuck">Still stuck</h2>
 <p>Include the exact command, the exit code, the redacted error code and <code>cutline doctor --json</code> output in an issue. Never paste an API key, a private brief or a full captured page.</p></article>
 </div></section></main>
-<footer class="site-footer">
+<footer class="site-footer" id="site-index">
   <div class="footer-inner">
     <div>
       <div class="footer-brand">Cutline</div>
