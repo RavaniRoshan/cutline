@@ -229,6 +229,17 @@ def layout(
 <meta name="theme-color" content="#F2470C">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 <meta name="description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cutline">
+<meta property="og:title" content="{esc(title)} · Cutline">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:image" content="https://ravaniroshan.github.io/cutline/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)} · Cutline">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="https://ravaniroshan.github.io/cutline/assets/og.png">
 <title>{esc(title)} · Cutline</title>
 <link rel="stylesheet" href="{up}assets/theme.css">
 <link rel="stylesheet" href="{up}assets/fonts.css">
@@ -405,7 +416,7 @@ def build() -> dict[str, Any]:
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     (OUT / "assets").mkdir()
-    for name in ("site.css", "theme.css", "fonts.css", "site.js", "favicon.svg"):
+    for name in ("site.css", "theme.css", "fonts.css", "site.js", "favicon.svg", "og.png"):
         shutil.copyfile(SRC / name, OUT / "assets" / name)
     shutil.copytree(SRC / "fonts", OUT / "assets" / "fonts")
     shutil.copyfile(package_assets_dir() / "cutline-catalog.js", OUT / "assets" / "cutline-catalog.js")
@@ -922,7 +933,15 @@ def build() -> dict[str, Any]:
             description="Not found.",
         ),
     )
-    write(OUT / "robots.txt", "User-agent: *\nDisallow:\n")
+    write(OUT / "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://ravaniroshan.github.io/cutline/sitemap.xml\n")
+    base_url = "https://ravaniroshan.github.io/cutline/"
+    sitemap_pages = sorted(path.relative_to(OUT).as_posix() for path in OUT.rglob("*.html"))
+    write(
+        OUT / "sitemap.xml",
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>{base_url}{esc(page)}</loc></url>\n" for page in sitemap_pages)
+        + "</urlset>\n",
+    )
     report = {
         "pages": sum(1 for _ in OUT.rglob("*.html")),
         "counts": counts.as_dict(),
