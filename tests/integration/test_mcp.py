@@ -60,10 +60,27 @@ def test_server_surface_and_legacy_four(tmp_path: Path, repo_root: Path):
     async def body(client: ClientSession) -> None:
         tools = (await client.list_tools()).tools
         names = {tool.name for tool in tools}
-        required = {"find_directions", "preview_direction", "draft_brief", "check_motion"}
-        assert required <= names
-        assert len(tools) == 10
-        assert len(tools) <= 12
+        legacy_ten = {
+            "find_directions",
+            "search_references",
+            "inspect_reference",
+            "compose_studies",
+            "preview_direction",
+            "select_direction",
+            "draft_brief",
+            "export_bundle",
+            "review_build",
+            "check_motion",
+        }
+        new_four = {
+            "inspect_motion_live",
+            "extract_reference_dna",
+            "list_projects",
+            "verify_design_contract",
+        }
+        assert legacy_ten <= names
+        assert new_four <= names
+        assert len(tools) == 14
         for key, query in [("plate", "editorial education"), ("press", "bold launch"), ("signal", "api budget")]:
             result = await client.call_tool("find_directions", {"brief": query})
             assert not result.isError, result
@@ -203,5 +220,151 @@ def test_concurrent_calls_and_clean_shutdown(tmp_path: Path, repo_root: Path):
         )
         assert not first.isError
         assert not second.isError
+
+    _run(tmp_path, repo_root, body)
+
+
+def test_list_projects_resources_and_prompts(tmp_path: Path, repo_root: Path):
+    import json
+
+    brief = backstop_brief().model_dump(mode="json")
+
+    async def body(client: ClientSession) -> None:
+        empty = await client.call_tool("list_projects", {})
+        assert not empty.isError
+        assert empty.structuredContent["count"] == 0
+
+        composed = await client.call_tool(
+            "compose_studies",
+            {"brief": brief, "mode": "guided", "direction_ids": ["signal", "plate"]},
+        )
+        assert not composed.isError
+        rev = composed.structuredContent["revision"]
+        candidate = composed.structuredContent["candidates"][0]["candidate_id"]
+        selected = await client.call_tool(
+            "select_direction",
+            {"project_id": brief["project_id"], "expected_revision": rev, "candidate_id": candidate},
+        )
+        assert not selected.isError
+        sel_rev = selected.structuredContent["revision"]
+
+        listed = await client.call_tool("list_projects", {})
+        assert not listed.isError
+        assert listed.structuredContent["count"] == 1
+        assert listed.structuredContent["projects"][0]["project_id"] == brief["project_id"]
+        assert listed.structuredContent["projects"][0]["current_revision"] == sel_rev
+
+        # Resources: projects, revision, revision/{artifact}
+        res_projects = await client.read_resource("cutline://projects")
+        projects_json = json.loads(res_projects.contents[0].text)
+        assert projects_json["projects"][0]["project_id"] == brief["project_id"]
+
+        res_rev = await client.read_resource(f"cutline://projects/{brief['project_id']}/revisions/{sel_rev}")
+        rev_json = json.loads(res_rev.contents[0].text)
+        artifact_names = {item["name"] for item in rev_json["artifacts"]}
+        assert "DESIGN.md" in artifact_names
+        assert "plan.json" in artifact_names
+
+        res_artifact = await client.read_resource(
+            f"cutline://projects/{brief['project_id']}/revisions/{sel_rev}/DESIGN.md"
+        )
+        assert "Backstop" in res_artifact.contents[0].text
+
+        # Traversal or hidden file must fail
+        from mcp.shared.exceptions import McpError
+
+        with pytest.raises(McpError):
+            await client.read_resource(
+                f"cutline://projects/{brief['project_id']}/revisions/{sel_rev}/..%2Fbrief.json"
+            )
+        with pytest.raises(McpError):
+            await client.read_resource(
+                f"cutline://projects/{brief['project_id']}/revisions/{sel_rev}/.hidden"
+            )
+
+        # Prompts
+        prompts = (await client.list_prompts()).prompts
+        prompt_names = {p.name for p in prompts}
+        assert {"art_direct_page", "compare_and_select", "review_and_repair"} <= prompt_names
+        got = await client.get_prompt("art_direct_page", {"brief": "API budget limiter"})
+        assert got.messages
+        assert "find_directions" in got.messages[0].content.text
+        got2 = await client.get_prompt("compare_and_select", {"project_id": brief["project_id"]})
+        assert "select_direction" in got2.messages[0].content.text
+        got3 = await client.get_prompt("review_and_repair", {"project_id": brief["project_id"]})
+        assert "verify_design_contract" in got3.messages[0].content.text
+
+    _run(tmp_path, repo_root, body)
+
+
+@pytest.mark.browser
+def test_browser_mcp_tools_motion_dna_and_contract(tmp_path: Path, repo_root: Path, chromium_path: Path):
+    import json
+
+    brief = backstop_brief().model_dump(mode="json")
+
+    async def body(client: ClientSession) -> None:
+        composed = await client.call_tool(
+            "compose_studies",
+            {"brief": brief, "mode": "guided", "direction_ids": ["signal", "plate"]},
+        )
+        assert not composed.isError
+        rev = composed.structuredContent["revision"]
+        candidate = composed.structuredContent["candidates"][0]["candidate_id"]
+        selected = await client.call_tool(
+            "select_direction",
+            {"project_id": brief["project_id"], "expected_revision": rev, "candidate_id": candidate},
+        )
+        assert not selected.isError
+        sel_rev = selected.structuredContent["revision"]
+
+        # 1. inspect_motion_live
+        motion = await client.call_tool(
+            "inspect_motion_live",
+            {
+                "project_id": brief["project_id"],
+                "revision": sel_rev,
+                "target_id": "demo",
+                "sample_ms": [0, 150],
+                "viewport": "640x420",
+            },
+        )
+        assert not motion.isError, motion
+        images = [item for item in motion.content if item.type == "image" and item.mimeType == "image/png"]
+        texts = [item for item in motion.content if item.type == "text"]
+        assert len(images) == 1
+        motion_payload = json.loads(texts[0].text)
+        assert motion_payload["frame_timestamps_ms"] == [0, 150]
+        assert any(f["rule"] == "MOTION.LAYOUT_THRASH" for f in motion_payload["findings"])
+
+        # 2. extract_reference_dna
+        dna = await client.call_tool(
+            "extract_reference_dna",
+            {
+                "name": "Backstop Signal DNA",
+                "project_id": brief["project_id"],
+                "revision": sel_rev,
+                "target_id": "demo",
+                "save_as": "backstop-signal-dna",
+            },
+        )
+        assert not dna.isError, dna
+        assert dna.structuredContent["saved_slug"] == "backstop-signal-dna"
+        assert dna.structuredContent["dna"]["surface_architecture"]["surface"] == "#101414"
+
+        # 3. verify_design_contract
+        contract = await client.call_tool(
+            "verify_design_contract",
+            {
+                "project_id": brief["project_id"],
+                "revision": sel_rev,
+                "target_id": "demo",
+                "viewports": [1440],
+            },
+        )
+        assert not contract.isError, contract
+        assert contract.structuredContent["counts"]["fail"] == 0, contract.structuredContent["findings"]
+        rules = {f["rule"] for f in contract.structuredContent["findings"]}
+        assert {"CONTRACT.TOKENS", "CONTRACT.STATES", "VISUAL.DRIFT"} <= rules
 
     _run(tmp_path, repo_root, body)

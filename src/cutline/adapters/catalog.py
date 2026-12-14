@@ -9,7 +9,7 @@ import shutil
 import sqlite3
 import tempfile
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -76,6 +76,7 @@ class CatalogData:
     licenses: dict[str, LicenseRecord]
     studies: dict[str, StudyDefinition]
     version: str
+    custom_directions: dict[str, DirectionRecord] = field(default_factory=dict)
 
     def counts(self) -> CatalogCounts:
         live_sites = {
@@ -198,9 +199,46 @@ def load_catalog(directory: Path | None = None) -> CatalogData:
         except Exception as error:
             raise CutlineError("INVALID_INPUT", f"Invalid study record {path.name}: {error}") from error
         studies[study.id] = study
-    data = CatalogData(sites, sections, directions, recipes, licenses, studies, catalog_version())
+    custom_directions: dict[str, DirectionRecord] = {}
+    for path, payload in _read_json_files(custom_directions_dir()):
+        try:
+            custom_direction = DirectionRecord.model_validate(payload)
+        except Exception as error:
+            raise CutlineError("INVALID_INPUT", f"Invalid custom direction record {path.name}: {error}") from error
+        slug = str(custom_direction.extensions.get("cutline.custom-slug") or path.stem)
+        custom_directions[slug] = custom_direction
+    data = CatalogData(
+        sites,
+        sections,
+        directions,
+        recipes,
+        licenses,
+        studies,
+        catalog_version(),
+        custom_directions=custom_directions,
+    )
     validate_catalog(data)
     return data
+
+
+def custom_directions_dir() -> Path:
+    from cutline.paths import default_data_dir
+
+    return default_data_dir() / "catalog" / "custom_directions"
+
+
+def save_custom_direction(slug: str, record: DirectionRecord) -> Path:
+    from cutline.paths import atomic_write_text, private_dir, safe_join
+
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,63}", slug):
+        raise CutlineError(
+            "INVALID_INPUT",
+            "Custom direction slug must be lowercase alphanumeric and hyphens (1-64 chars).",
+        )
+    directory = private_dir(custom_directions_dir())
+    path = safe_join(directory, f"{slug}.json")
+    atomic_write_text(path, record.model_dump_json(indent=2) + "\n")
+    return path
 
 
 def validate_catalog(data: CatalogData) -> list[str]:

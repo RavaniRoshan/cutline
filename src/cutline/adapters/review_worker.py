@@ -15,8 +15,10 @@ from pathlib import Path
 
 from cutline.adapters.review import (
     JOB_TIMEOUT_S,
+    ReviewOutcome,
     ReviewSpec,
     build_report,
+    load_plan_tokens,
     render_review_md,
     report_counts,
     review_html_file,
@@ -54,6 +56,7 @@ def _spec_from_revision(store: ProjectStore, project_id: str, revision: int, vie
     if store.has_artifact(project_id, revision, "selection.json"):
         with contextlib.suppress(json.JSONDecodeError):
             plan_digest = json.loads(store.read(project_id, revision, "selection.json")).get("plan_hash") or plan_digest
+    plan_tokens = load_plan_tokens(store, project_id, revision) or None
     return ReviewSpec(
         target_id="local",
         widths=viewports,
@@ -68,6 +71,9 @@ def _spec_from_revision(store: ProjectStore, project_id: str, revision: int, vie
         plan_digest=str(plan_digest),
         build_digest=hashlib.sha256(preview).hexdigest(),
         route="/",
+        plan_tokens=plan_tokens,
+        baseline_store=store,
+        project_id=project_id,
     )
 
 
@@ -77,29 +83,56 @@ def run(job_dir: Path) -> int:
     project_id = request["project_id"]
     revision = int(request["revision"])
     viewports = [int(width) for width in request.get("viewports", [390, 768, 1440])]
+    requested_routes = [str(r) for r in request.get("routes") or ["/"]]
     expected_job_dir = store.project_dir(project_id) / "jobs" / request["job_id"]
     if job_dir.resolve() != expected_job_dir.resolve():
         raise SystemExit("job directory is outside the project store")
     started = _now()
     _status(job_dir, {"status": "running", "started_at": started, "updated_at": started, "progress": "building the review spec"})
     spec = _spec_from_revision(store, project_id, revision, viewports)
+    spec.routes = requested_routes
     evidence = job_dir / "evidence"
     evidence.mkdir(exist_ok=True)
+    merged_findings = []
+    merged_notes: list[str] = []
+    merged_captures: list[dict] = []
+    user_agent = ""
     if request.get("allowed_origin"):
-        url = request["allowed_origin"].rstrip("/") + request["routes"][0]
-        _status(job_dir, {"status": "running", "started_at": started, "updated_at": _now(), "progress": f"reviewing {url}"})
-        outcome = review_url(
-            url,
-            spec,
-            evidence,
-            allowed_origin=request["allowed_origin"],
-            allowed_routes=request.get("allowed_routes", ["/"]),
-            widths=viewports,
-        )
+        origin = str(request["allowed_origin"]).rstrip("/")
+        allowed_routes = request.get("allowed_routes", ["/"])
+        for route in requested_routes:
+            spec.route = route
+            url = origin + route
+            _status(job_dir, {"status": "running", "started_at": started, "updated_at": _now(), "progress": f"reviewing {url}"})
+            part = review_url(
+                url,
+                spec,
+                evidence,
+                allowed_origin=request["allowed_origin"],
+                allowed_routes=allowed_routes,
+                widths=viewports,
+            )
+            merged_findings.extend(part.findings)
+            merged_notes.extend(part.notes)
+            merged_captures.extend(part.settled_captures)
+            if not user_agent and part.user_agent:
+                user_agent = part.user_agent
+        spec.route = requested_routes[0]
     else:
         preview = store.project_dir(project_id) / "revisions" / str(revision) / "preview.html"
+        spec.route = requested_routes[0]
         _status(job_dir, {"status": "running", "started_at": started, "updated_at": _now(), "progress": "reviewing the local preview"})
-        outcome = review_html_file(preview, spec, evidence, widths=viewports)
+        part = review_html_file(preview, spec, evidence, widths=viewports)
+        merged_findings.extend(part.findings)
+        merged_notes.extend(part.notes)
+        merged_captures.extend(part.settled_captures)
+        user_agent = part.user_agent
+
+    outcome = ReviewOutcome(merged_findings, merged_notes, user_agent or "Chromium (local Playwright)", merged_captures)
+    atomic_write_text(
+        job_dir / "captures.json",
+        json.dumps({"job_id": request["job_id"], "captures": merged_captures}, indent=2) + "\n",
+    )
     report = build_report(
         job_id=request["job_id"],
         project_id=project_id,
@@ -120,6 +153,7 @@ def run(job_dir: Path) -> int:
             "progress": "complete",
             "counts": counts,
             "review_status": report.status,
+            "routes": requested_routes,
         },
     )
     return 0

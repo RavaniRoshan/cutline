@@ -338,7 +338,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         "public_collection_gate": data.public_collection_gate(),
         "studio_build": {"built": studio_built, "path": str(runtime) if studio_built else None},
         "browser": {"available": browser is not None, "executable": browser, "reason": browser_error},
-        "providers": {"remote_research_default": False, "configured": []},
+        "providers": {"remote_research_default": False, "configured": ProviderRegistry.from_env().names()},
         "troubleshooting": [
             "If the studio is missing, run: pnpm --dir studio build (source checkout only).",
             "If the browser is missing, run: uv run playwright install chromium.",
@@ -522,11 +522,151 @@ def cmd_import_evidence(args: argparse.Namespace) -> int:
 def cmd_review(args: argparse.Namespace) -> int:
     from cutline.adapters.review import review_project
 
+    if not args.project:
+        raise CutlineError("INVALID_INPUT", "--project is required for cutline review.")
     service = _service(args)
-    result = review_project(service, project_id=args.project, revision=args.revision, target_id=args.target, mode=args.mode)
-    _emit(args, result, f"review {result.get('status')}: {result.get('counts')}")
+    routes = [item.strip() for item in args.routes.split(",") if item.strip()] if args.routes else None
+    viewports = [int(item.strip()) for item in args.viewports.split(",") if item.strip()] if args.viewports else None
+    result = review_project(
+        service,
+        project_id=args.project,
+        revision=args.revision,
+        target_id=args.target,
+        routes=routes,
+        viewports=viewports,
+        mode=args.mode,
+        job_id=args.job_id,
+    )
+    _emit(args, result, f"review {result.get('status') or result.get('mode')}: {result.get('counts') or result.get('approved_count', '')}")
     if result.get("status") == "blocked" or result.get("counts", {}).get("blocker", 0):
         return EXIT_REVIEW
+    return EXIT_OK
+
+
+def cmd_review_baseline_approve(args: argparse.Namespace) -> int:
+    from cutline.adapters.review import approve_review_baseline
+
+    store = _store(args)
+    result = approve_review_baseline(store, args.project, args.job_id)
+    _emit(args, result, f"approved {result['approved_count']} baseline(s) from {args.job_id}")
+    return EXIT_OK
+
+
+def cmd_review_baseline_list(args: argparse.Namespace) -> int:
+    store = _store(args)
+    baselines = store.list_baselines(args.project)
+    payload = {"project_id": args.project, "baselines": baselines, "count": len(baselines)}
+    lines = [f"{b['route']} @ {b['width']}px ({b['platform']} · {b['sha256'][:10]})" for b in baselines]
+    _emit(args, payload, "\n".join(lines) or "No approved baselines.")
+    return EXIT_OK
+
+
+def cmd_review_baseline_clear(args: argparse.Namespace) -> int:
+    store = _store(args)
+    cleared = store.clear_baselines(args.project)
+    payload = {"project_id": args.project, "cleared": cleared}
+    _emit(args, payload, f"cleared {cleared} baseline(s) for {args.project}")
+    return EXIT_OK
+
+
+def cmd_target_add(args: argparse.Namespace) -> int:
+    store = _store(args)
+    routes = [item.strip() for item in args.routes.split(",") if item.strip()] if args.routes else ["/"]
+    configured = store.configure_target(args.project, args.id, args.origin, routes)
+    payload = {"project_id": args.project, "target_id": args.id, **configured}
+    _emit(args, payload, f"configured target {args.id} -> {configured['origin']} ({', '.join(configured['routes'])})")
+    return EXIT_OK
+
+
+def cmd_target_list(args: argparse.Namespace) -> int:
+    store = _store(args)
+    if not store.exists(args.project):
+        raise CutlineError("NO_MATCH", f"Unknown project {args.project}.")
+    targets = store.targets(args.project)
+    payload = {"project_id": args.project, "targets": targets}
+    lines = [f"{tid}  {info['origin']}  {', '.join(info.get('routes', ['/']))}" for tid, info in sorted(targets.items())]
+    _emit(args, payload, "\n".join(lines) or "No targets configured.")
+    return EXIT_OK
+
+
+def cmd_target_remove(args: argparse.Namespace) -> int:
+    store = _store(args)
+    removed = store.remove_target(args.project, args.id)
+    if not removed:
+        raise CutlineError("NO_MATCH", f"Target {args.id} is not configured for project {args.project}.")
+    payload = {"project_id": args.project, "target_id": args.id, "removed": True}
+    _emit(args, payload, f"removed target {args.id} from {args.project}")
+    return EXIT_OK
+
+
+def cmd_motion_inspect(args: argparse.Namespace) -> int:
+    from cutline.adapters.motion_lab import inspect_motion_project
+    from cutline.paths import atomic_write
+
+    service = _service(args)
+    samples = [int(item.strip()) for item in args.samples.split(",") if item.strip()] if args.samples else None
+    result = inspect_motion_project(
+        service,
+        project_id=args.project,
+        revision=args.revision,
+        target_id=args.target,
+        route=args.route,
+        trigger=args.trigger,
+        selector=args.selector,
+        sample_ms=samples,
+        viewport=args.viewport,
+    )
+    out_file: str | None = None
+    if args.out:
+        out_path = _authorized(args.out, args.root)
+        atomic_write(out_path, result["contact_sheet_png"])
+        out_file = str(out_path)
+    payload = {
+        "project_id": result["project_id"],
+        "revision": result["revision"],
+        "target_id": result["target_id"],
+        "frame_timestamps_ms": result["frame_timestamps_ms"],
+        "summary_text": result["summary_text"],
+        "telemetry": result["telemetry"],
+        "findings": result["findings"],
+        "contact_sheet_bytes": len(result["contact_sheet_png"]),
+        "out": out_file,
+    }
+    text = result["summary_text"] + (f"\ncontact sheet: {out_file}" if out_file else "")
+    _emit(args, payload, text)
+    if any(f["status"] == "fail" for f in result["findings"]):
+        return EXIT_REVIEW
+    return EXIT_OK
+
+
+def cmd_dna_extract(args: argparse.Namespace) -> int:
+    from cutline.adapters.dna_extractor import extract_dna_for_project, extract_dna_from_html
+
+    if args.file:
+        if args.url or args.project:
+            raise CutlineError("INVALID_INPUT", "Pass only one of --file, --url, or --project.")
+        path = _authorized(args.file, args.root)
+        result = extract_dna_from_html(path, name=args.name, save_as=args.save_as)
+    else:
+        service = _service(args)
+        result = extract_dna_for_project(
+            service,
+            name=args.name,
+            project_id=args.project,
+            revision=args.revision,
+            target_id=args.target,
+            route=args.route,
+            url=args.url,
+            save_as=args.save_as,
+        )
+    dna = result["dna"]
+    lines = [
+        f"DNA {result['name']}: ratio {dna['typography']['h1_to_body_ratio']}x · surface {dna['surface_architecture']['surface']} · action {dna['surface_architecture']['action']}",
+        f"motion: {dna['motion_signature']['mode']} ({dna['motion_signature']['durations_ms']} ms)",
+    ]
+    if result.get("saved_handle"):
+        lines.append(f"saved: {result['saved_handle']}")
+    _emit(args, result, "\n".join(lines))
     return EXIT_OK
 
 
@@ -647,12 +787,44 @@ def build_parser() -> argparse.ArgumentParser:
     imp_ev.add_argument("--project", required=True)
     imp_ev.set_defaults(func=cmd_import_evidence)
 
-    review = sub.add_parser("review", help="run a bounded local browser review")
-    review.add_argument("--project", required=True)
+    review = sub.add_parser("review", help="run a bounded local browser review or manage visual baselines")
+    review.add_argument("--project")
     review.add_argument("--revision", type=int)
     review.add_argument("--target", default="demo")
-    review.add_argument("--mode", choices=["start", "status", "cancel"], default="start")
+    review.add_argument("--routes", help="comma-separated routes, e.g. /,/pricing")
+    review.add_argument("--viewports", help="comma-separated widths, e.g. 390,768,1440")
+    review.add_argument("--job-id", help="job ID for status, cancel, or approve_baseline")
+    review.add_argument("--mode", choices=["start", "status", "cancel", "approve_baseline"], default="start")
     review.set_defaults(func=cmd_review)
+    review_sub = review.add_subparsers(dest="review_command", required=False)
+    rev_baseline = review_sub.add_parser("baseline", help="manage approved visual baselines")
+    rev_baseline_sub = rev_baseline.add_subparsers(dest="baseline_command", required=True)
+    bl_approve = rev_baseline_sub.add_parser("approve", help="approve screenshots from a completed review job")
+    bl_approve.add_argument("--project", required=True)
+    bl_approve.add_argument("--job-id", required=True)
+    bl_approve.set_defaults(func=cmd_review_baseline_approve)
+    bl_list = rev_baseline_sub.add_parser("list", help="list approved visual baselines")
+    bl_list.add_argument("--project", required=True)
+    bl_list.set_defaults(func=cmd_review_baseline_list)
+    bl_clear = rev_baseline_sub.add_parser("clear", help="clear approved visual baselines")
+    bl_clear.add_argument("--project", required=True)
+    bl_clear.set_defaults(func=cmd_review_baseline_clear)
+
+    target_cmd = sub.add_parser("target", help="manage configured local review targets")
+    target_sub = target_cmd.add_subparsers(dest="target_command", required=True)
+    target_add = target_sub.add_parser("add", help="bind a target ID to an exact origin and routes")
+    target_add.add_argument("--project", required=True)
+    target_add.add_argument("--id", required=True)
+    target_add.add_argument("--origin", required=True)
+    target_add.add_argument("--routes", default="/", help="comma-separated allowed routes, e.g. /,/pricing")
+    target_add.set_defaults(func=cmd_target_add)
+    target_list = target_sub.add_parser("list", help="list configured targets for a project")
+    target_list.add_argument("--project", required=True)
+    target_list.set_defaults(func=cmd_target_list)
+    target_remove = target_sub.add_parser("remove", help="remove a configured target")
+    target_remove.add_argument("--project", required=True)
+    target_remove.add_argument("--id", required=True)
+    target_remove.set_defaults(func=cmd_target_remove)
 
     eval_cmd = sub.add_parser("eval", help="evaluation harness")
     eval_sub = eval_cmd.add_subparsers(dest="eval_command", required=True)
@@ -660,6 +832,33 @@ def build_parser() -> argparse.ArgumentParser:
     eval_prepare.add_argument("--offline", action="store_true")
     eval_prepare.add_argument("--out")
     eval_prepare.set_defaults(func=cmd_eval_prepare)
+
+    motion_cmd = sub.add_parser("motion", help="live motion oscilloscope")
+    motion_sub = motion_cmd.add_subparsers(dest="motion_command", required=True)
+    motion_inspect = motion_sub.add_parser("inspect", help="inspect live motion and stitch a filmstrip")
+    motion_inspect.add_argument("--project", required=True)
+    motion_inspect.add_argument("--revision", type=int)
+    motion_inspect.add_argument("--target", default="demo")
+    motion_inspect.add_argument("--route", default="/")
+    motion_inspect.add_argument("--trigger", choices=["load", "click", "hover", "scroll"], default="load")
+    motion_inspect.add_argument("--selector")
+    motion_inspect.add_argument("--samples", help="comma-separated timestamps in ms, e.g. 0,150,350,700,1200")
+    motion_inspect.add_argument("--viewport", help="WIDTHxHEIGHT, e.g. 640x480")
+    motion_inspect.add_argument("--out", help="write stitched PNG contact sheet to this authorized path")
+    motion_inspect.set_defaults(func=cmd_motion_inspect)
+
+    dna_cmd = sub.add_parser("dna", help="rights-safe reference DNA decompiler")
+    dna_sub = dna_cmd.add_subparsers(dest="dna_command", required=True)
+    dna_extract = dna_sub.add_parser("extract", help="extract mathematical typography, surface, rhythm, and motion tokens")
+    dna_extract.add_argument("--name", required=True, help="human-readable direction name")
+    dna_extract.add_argument("--url", help="external https:// URL (requires CUTLINE_DNA_ALLOW_URL=1)")
+    dna_extract.add_argument("--file", help="authorized local HTML file")
+    dna_extract.add_argument("--project", help="configured project ID")
+    dna_extract.add_argument("--revision", type=int)
+    dna_extract.add_argument("--target", default="demo")
+    dna_extract.add_argument("--route", default="/")
+    dna_extract.add_argument("--save-as", help="save validated custom direction slug into local library")
+    dna_extract.set_defaults(func=cmd_dna_extract)
     return parser
 
 

@@ -156,3 +156,60 @@ def test_export_out_dir_never_silently_replaces_design(tmp_path: Path, capsys):
     assert "Keep the handmade grid." in merged
     decisions = json.loads((out_dir / "DESIGN.merge.json").read_text())
     assert any(row["path"] == "colors.surface" and row["decision"] == "kept-existing" for row in decisions)
+
+
+def test_target_baseline_and_doctor_providers_cli(tmp_path: Path, capsys, monkeypatch):
+    # Doctor reports configured providers dynamically
+    monkeypatch.setenv("CUTLINE_ONEPAGELOVE_ENABLED", "1")
+    code, doc = run_json(capsys, ["--json", "doctor"])
+    assert code == 0
+    assert doc["providers"]["configured"] == ["onepagelove"]
+
+    # Target add / list / remove
+    code, added = run_json(
+        capsys,
+        [
+            "--json",
+            "--root",
+            str(tmp_path),
+            "target",
+            "add",
+            "--project",
+            "cli-demo",
+            "--id",
+            "localapp",
+            "--origin",
+            "http://127.0.0.1:4321",
+            "--routes",
+            "/,/pricing",
+        ],
+    )
+    assert code == 0
+    assert added["origin"] == "http://127.0.0.1:4321"
+    assert added["routes"] == ["/", "/pricing"]
+
+    code, listed = run_json(capsys, ["--json", "--root", str(tmp_path), "target", "list", "--project", "cli-demo"])
+    assert code == 0
+    assert "localapp" in listed["targets"]
+
+    code, removed = run_json(
+        capsys,
+        ["--json", "--root", str(tmp_path), "target", "remove", "--project", "cli-demo", "--id", "localapp"],
+    )
+    assert code == 0
+    assert removed["removed"] is True
+
+    # Review baseline list & clear
+    code, bl_list = run_json(
+        capsys,
+        ["--json", "--root", str(tmp_path), "review", "baseline", "list", "--project", "cli-demo"],
+    )
+    assert code == 0
+    assert bl_list["count"] == 0
+
+    code, bl_clear = run_json(
+        capsys,
+        ["--json", "--root", str(tmp_path), "review", "baseline", "clear", "--project", "cli-demo"],
+    )
+    assert code == 0
+    assert bl_clear["cleared"] == 0

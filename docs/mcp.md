@@ -15,7 +15,7 @@ Client-neutral configuration:
 
 Verify the current client syntax before release; client commands change.
 
-## Tools (10)
+## Tools (14)
 
 | Tool | Inputs | Result | Effect |
 |---|---|---|---|
@@ -27,20 +27,35 @@ Verify the current client syntax before release; client commands change.
 | `select_direction` | `project_id`, `expected_revision`, `candidate_id`, optional `mix`, `reason` | Validated choice, revision, incompatibilities, plan hash | Writes a selection |
 | `draft_brief` | Legacy seven arguments **or** `project_id` + `revision`, optional `include` | DESIGN.md, MOTION.md, compact page outline, legacy beats or content handles | Compile in memory |
 | `export_bundle` | `project_id`, `revision`, `profile`, `formats` | Manifest, relative handles, hashes, exclusions, warnings | Writes a controlled export |
-| `review_build` | `project_id`, `revision`, configured `target_id`, optional `routes`, `viewports`, `mode`, `job_id` | Job handle, status, grouped findings, retest details | Starts or reads a bounded local browser job |
+| `review_build` | `project_id`, `revision`, configured `target_id`, optional `routes`, `viewports`, `mode` (`start`, `status`, `cancel`, `approve_baseline`), `job_id` | Job handle, status, grouped findings, retest details, or approved baseline metadata | Starts/polls a bounded local browser job or locks visual baselines |
 | `check_motion` | `horizontal_overflow_px`, `action_ready_ms`, `reduced_motion_travel_px`, `simultaneous_focal_effects`, `result_readable_without_js` | Fixes, unmeasured checks, status | Pure validation |
+| `inspect_motion_live` | `project_id`, optional `revision`, `target_id`, `route`, `trigger` (`load`, `click`, `hover`, `scroll`), `selector`, `sample_ms`, `viewport` | Structured CLS/layout-thrash/reduced-motion findings, text summary, and stitched contact-sheet PNG filmstrip | Local browser capture |
+| `extract_reference_dna` | `name`, either `project_id` (+ optional `revision`, `target_id`, `route`) or external `https://` `url`, optional `save_as` | Rights-safe typography ratios, surface contrast, spacing rhythm, motion signature, and schema-valid custom `DirectionRecord` (zero copy/HTML/assets saved) | Local browser probe; optional private library save |
+| `list_projects` | none | List of projects with current revisions, configured target IDs, and approved baseline counts | Read local |
+| `verify_design_contract` | `project_id`, optional `revision`, `target_id`, `routes`, `viewports` | Live `CONTRACT.TOKENS`, `CONTRACT.STATES`, and `VISUAL.DRIFT` findings against the locked `ResolvedPlan` and approved baselines | Local browser check |
 
-Every image result has a text alternative. Text-only clients can use the same tool sequence. Image output is capped at three frames by default.
+Every image result has a text alternative. Text-only clients can use the same tool sequence.
 
-## Resources
+## Resources (6)
 
 Optional read-only resources with opaque URIs:
 
-- `cutline://projects/{project_id}/selection`
-- `cutline://projects/{project_id}/timeline`
-- `cutline://projects/{project_id}/manifest`
+- `cutline://projects` — list of projects in the configured store
+- `cutline://projects/{project_id}/selection` — latest validated selection JSON
+- `cutline://projects/{project_id}/timeline` — latest compiled timeline JSON
+- `cutline://projects/{project_id}/manifest` — compact manifest of the latest revision
+- `cutline://projects/{project_id}/revisions/{revision}` — artifact manifest for a specific immutable revision
+- `cutline://projects/{project_id}/revisions/{revision}/{artifact}` — flat text artifact from a specific revision (rejects path traversal and hidden files)
 
 Project scope is checked on every read. A client that cannot dereference resources can use `draft_brief` or `export_bundle` for compact text and file handles.
+
+## Prompts (3)
+
+Reusable agent workflow prompts exposed over MCP:
+
+- `art_direct_page` (`brief`, optional `section="hero"`) — discover directions, gather references, compose two studies, and present tradeoffs
+- `compare_and_select` (`project_id`, optional `revision`) — inspect composed candidates, preview both directions, and record a validated selection
+- `review_and_repair` (`project_id`, optional `target_id="demo"`) — run contract verification, motion oscilloscope, and full browser review, then repair findings and approve baselines
 
 ## Error contract
 
@@ -64,6 +79,7 @@ Protocol violations use SDK-native errors. A partial success with local fallback
 ## Limits
 
 - No arbitrary absolute file destination is accepted through a tool argument.
+- External URL DNA extraction requires `https://`, `CUTLINE_DNA_ALLOW_URL=1`, and blocks loopback, link-local, and RFC1918 addresses.
 - One active browser review job per project.
 - Review jobs expire after seven days and have a 180-second budget.
 - `compose_studies` is idempotent when the same request uses the same idempotency key.

@@ -1,1 +1,0 @@
-These WOFF2 files are the Latin subsets of Plus Jakarta Sans, Lora, Fraunces and IBM Plex Mono, served by Google Fonts and self-hosted here so the site makes no external font request. Each family is licensed under the SIL Open Font License 1.1; the licence texts are beside this file.

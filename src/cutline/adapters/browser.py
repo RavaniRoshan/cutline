@@ -19,6 +19,9 @@ from cutline.domain.models import CutlineError
 
 
 def _playwright_cache() -> Path:
+    env_cache = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+    if env_cache and env_cache != "0":
+        return Path(env_cache).expanduser()
     if sys.platform.startswith("win"):
         return Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "ms-playwright"
     if sys.platform == "darwin":

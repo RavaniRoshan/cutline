@@ -246,6 +246,119 @@ class ProjectStore:
             atomic_write_text(path, json.dumps(data, indent=2) + "\n")
             return data["targets"][target_id]
 
+    def remove_target(self, project_id: str, target_id: str) -> bool:
+        with self.lock(project_id):
+            if not self.exists(project_id):
+                raise CutlineError("NO_MATCH", f"Unknown project {project_id}.")
+            path = self.project_dir(project_id) / "targets.json"
+            data = self._read_json(path) if path.exists() else {"targets": {}}
+            targets = data.setdefault("targets", {})
+            if target_id not in targets:
+                return False
+            del targets[target_id]
+            atomic_write_text(path, json.dumps(data, indent=2) + "\n")
+            return True
+
+    # -- visual baselines --------------------------------------------------
+    def baselines_dir(self, project_id: str) -> Path:
+        return private_dir(self.project_dir(project_id) / "baselines")
+
+    @staticmethod
+    def _baseline_key(route: str, width: int) -> str:
+        return f"{route}@{int(width)}"
+
+    @staticmethod
+    def _baseline_filename(route: str, width: int) -> str:
+        slug = re.sub(r"[^a-z0-9]+", "-", route.strip("/").lower()).strip("-")[:24] or "root"
+        digest = canonical_hash(route)[:8]
+        return f"baseline-{slug}-{digest}-{int(width)}.png"
+
+    def save_baseline(
+        self,
+        project_id: str,
+        *,
+        route: str,
+        width: int,
+        png_bytes: bytes,
+        browser: str,
+        browser_version: str,
+        platform_name: str,
+        source_job_id: str | None = None,
+    ) -> dict[str, Any]:
+        import hashlib
+
+        if not route.startswith("/") or ".." in route or "\x00" in route:
+            raise CutlineError("INVALID_INPUT", f"Unsafe baseline route: {route!r}")
+        if not (240 <= int(width) <= 4320):
+            raise CutlineError("INVALID_INPUT", "Baseline viewport width must be between 240 and 4320.")
+        with self.lock(project_id):
+            if not self.exists(project_id):
+                raise CutlineError("NO_MATCH", f"Unknown project {project_id}.")
+            directory = self.baselines_dir(project_id)
+            filename = self._baseline_filename(route, width)
+            png_path = safe_join(directory, filename)
+            atomic_write(png_path, png_bytes)
+            index_path = safe_join(directory, "baselines.json")
+            data = self._read_json(index_path) if index_path.exists() else {"baselines": {}}
+            entry = {
+                "key": self._baseline_key(route, width),
+                "route": route,
+                "width": int(width),
+                "file": filename,
+                "sha256": hashlib.sha256(png_bytes).hexdigest(),
+                "bytes": len(png_bytes),
+                "browser": browser,
+                "browser_version": browser_version,
+                "platform": platform_name,
+                "source_job_id": source_job_id,
+                "approved_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            }
+            data.setdefault("baselines", {})[entry["key"]] = entry
+            atomic_write_text(index_path, json.dumps(data, indent=2) + "\n")
+            return entry
+
+    def load_baseline(self, project_id: str, *, route: str, width: int) -> tuple[dict[str, Any], bytes] | None:
+        directory = self.project_dir(project_id) / "baselines"
+        index_path = directory / "baselines.json"
+        if not index_path.exists():
+            return None
+        data = self._read_json(index_path)
+        entry = data.get("baselines", {}).get(self._baseline_key(route, width))
+        if not isinstance(entry, dict) or not entry.get("file"):
+            return None
+        png_path = safe_join(directory, str(entry["file"]))
+        if not png_path.exists():
+            return None
+        return entry, png_path.read_bytes()
+
+    def list_baselines(self, project_id: str) -> list[dict[str, Any]]:
+        if not self.exists(project_id):
+            raise CutlineError("NO_MATCH", f"Unknown project {project_id}.")
+        index_path = self.project_dir(project_id) / "baselines" / "baselines.json"
+        if not index_path.exists():
+            return []
+        data = self._read_json(index_path)
+        rows = list(data.get("baselines", {}).values())
+        return sorted(rows, key=lambda row: (str(row.get("route", "")), int(row.get("width", 0))))
+
+    def clear_baselines(self, project_id: str) -> int:
+        with self.lock(project_id):
+            if not self.exists(project_id):
+                raise CutlineError("NO_MATCH", f"Unknown project {project_id}.")
+            directory = self.project_dir(project_id) / "baselines"
+            if not directory.exists():
+                return 0
+            index_path = directory / "baselines.json"
+            count = 0
+            if index_path.exists():
+                data = self._read_json(index_path)
+                count = len(data.get("baselines", {}))
+            for child in list(directory.iterdir()):
+                if child.is_file() and child.suffix == ".png":
+                    child.unlink(missing_ok=True)
+            atomic_write_text(index_path, json.dumps({"baselines": {}}, indent=2) + "\n")
+            return count
+
     # -- idempotency -------------------------------------------------------
     def _idempotency_path(self, project_id: str) -> Path:
         return self.project_dir(project_id) / "idempotency.json"
