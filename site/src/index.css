@@ -277,14 +277,18 @@ body {
 @media (max-width: 640px) {
   .site-dock {
     bottom: 10px;
-    max-width: calc(100vw - 16px);
-  }
-  .site-dock .dock-label {
-    display: none;
+    max-width: calc(100vw - 12px);
   }
   .site-dock a,
   .site-dock button {
-    padding: 8px 10px;
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  .site-dock a:nth-of-type(4),
+  .site-dock a:nth-of-type(6) {
+    display: none;
   }
 }
 

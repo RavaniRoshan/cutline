@@ -186,3 +186,5 @@ h2{letter-spacing:-.8px}
 .message-title b{font-weight:600}
 .phone-screen .island:after{content:'';position:absolute;width:6px;height:6px;right:5px;top:6px;border-radius:50%;background:radial-gradient(circle,#1a284f,#040404 70%)}
 }
+
+@scope (.the-sdk-and-backend-that-root){@media (max-width:1023px){.card{overflow:hidden}}@media (max-width:767px){.art{width:min(350px,100%);max-width:100%}}}

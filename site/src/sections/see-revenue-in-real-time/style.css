@@ -270,3 +270,11 @@ figcaption{height:36px}
 @media(max-width:767px){.stat{width:auto}}
 .eyebrow,.heading>a,.tabs p,.tabs small,blockquote,figcaption,.stat p,.stat a{letter-spacing:-.02em}
 }
+
+@scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.metric-head>span{min-width:0;overflow-wrap:anywhere}}@media (max-width:900px){.tabs{grid-template-columns:1fr 1fr}}@media (max-width:767px){figure{max-width:calc(100vw - 40px)}blockquote{max-width:100%}}}
+
+@scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.metric-head small,.metric-head .delta{white-space:normal;overflow-wrap:anywhere;min-width:0}}@media (max-width:900px){.story{flex-direction:column}.stat{width:auto;max-width:100%;flex-shrink:1;border-left:0;padding-left:0;border-top:1px solid #e5e5df;padding-top:20px}.quiet{width:96px;height:96px}}}
+
+@scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.tabs button small{width:auto}}@media (max-width:900px){.story{display:flex}}}
+
+@scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.tabs button:not(:first-child) small{width:auto}}}

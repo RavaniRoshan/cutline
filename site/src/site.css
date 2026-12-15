@@ -3269,4 +3269,14 @@ h1 em, h2 em, .page-hero em, .serif-title { font-style: normal; }
   .clone-top, .clone-columns, .clone-bottom { padding-left: 20px; padding-right: 20px; }
   .clone-columns { flex-wrap: wrap; }
   .clone-col { flex: 1 1 42%; border-left: 0; padding: 24px 8px; }
+  .command-panel { left: 16px; right: 16px; width: auto; transform: none; }
+}
+@media (max-width: 640px) {
+  .nav-github { display: none; }
+  .command-bar { gap: 8px; padding: 0 14px; }
+  .brand { font-size: 1.05rem; }
+  .brand-mark { width: 28px; height: 28px; }
+  .nav-try { padding: 8px 12px; }
+  .dock-pill { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); border-radius: 26px; }
+  .dock-btn .dock-label { display: none; }
 }

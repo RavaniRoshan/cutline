@@ -390,3 +390,9 @@ html.dark .revenueos-for-subscription-root .site-header a,html.dark .revenueos-f
 html.dark .revenueos-for-subscription-root .nav-items>button:hover,html.dark .revenueos-for-subscription-root .nav-items>a:hover{background:#2a211a;color:#f9ae7c}
 html.dark .revenueos-for-subscription-root .lang{border-color:#54402c;background:transparent}
 html.dark .revenueos-for-subscription-root .button.primary{background:#bc4a12;color:#fff7ed}
+
+@scope (.revenueos-for-subscription-root){@media (max-width:767px){.hero-copy h1{font-size:clamp(30px,8.5vw,42px);line-height:1.08}}}
+
+@scope (.revenueos-for-subscription-root){@media (max-width:767px){.hero-copy h1{white-space:normal}.hero-icon{width:36px;margin:0 6px 0 10px}}}
+
+@scope (.revenueos-for-subscription-root){@media (max-width:767px){.hero-icon .mark{width:36px;height:36px}.hero-icon .mark svg{width:36px;height:36px}}}
