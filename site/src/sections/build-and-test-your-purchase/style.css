@@ -245,3 +245,7 @@ aside{margin-top:25px}
 .journey-scene{transition:top .8s cubic-bezier(.165,.84,.44,1)}
 .journey:hover .journey-scene,.journey:focus-visible .journey-scene{top:6px}
 }
+
+@scope (.build-and-test-your-purchase-root){.card h3,.card p{position:relative;z-index:3}@media (max-width:767px){.journey-scene .phone:first-child,.journey-scene .phone:last-child,.journey-scene .wire{display:none}.journey-scene{justify-content:center}}}
+
+@scope (.build-and-test-your-purchase-root){@media (max-width:767px){.journey-scene>*{display:none}.journey-scene>*:nth-child(2){display:block}}}

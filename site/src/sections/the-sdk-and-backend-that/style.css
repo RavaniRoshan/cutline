@@ -188,3 +188,5 @@ h2{letter-spacing:-.8px}
 }
 
 @scope (.the-sdk-and-backend-that-root){@media (max-width:1023px){.card{overflow:hidden}}@media (max-width:767px){.art{width:min(350px,100%);max-width:100%}}}
+
+@scope (.the-sdk-and-backend-that-root){.gradient-bg,.gradient-glint,.pixels{filter:hue-rotate(115deg)}.sdk-stores .store{white-space:nowrap}}

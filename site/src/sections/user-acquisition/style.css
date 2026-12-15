@@ -188,3 +188,5 @@ h1 br{display:none}}
 @media(prefers-reduced-motion:reduce){.mobile-ring rect{animation:none;stroke-dashoffset:0}
 .mobile-reveal{transition:none}}
 }
+
+@scope (.user-acquisition-root){.backdrop{filter:hue-rotate(115deg)}.scene-wrap,.attribution{background:linear-gradient(180deg,#fdf6ee,#fbe9d9)}}

@@ -190,3 +190,5 @@ article[data-expanded=false] a{pointer-events:auto}}
 :scope{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media(max-width:1023px){article[data-expanded=false]{transform:translateX(calc(var(--slide)*(.92 - 1)/2))}}
 }
+
+@scope (.more-ways-to-grow-root){.glow{filter:hue-rotate(115deg)}}

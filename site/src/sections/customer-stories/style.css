@@ -101,3 +101,5 @@ blockquote{font-size:19px;line-height:26.125px;min-height:0}
 }
 
 @scope (.customer-stories-root){.cover-bg{filter:hue-rotate(115deg)}}
+
+@scope (.customer-stories-root){.mark{opacity:.16}}

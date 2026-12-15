@@ -278,3 +278,5 @@ figcaption{height:36px}
 @scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.tabs button small{width:auto}}@media (max-width:900px){.story{display:flex}}}
 
 @scope (.see-revenue-in-real-time-root){@media (max-width:1100px){.tabs button:not(:first-child) small{width:auto}}}
+
+@scope (.see-revenue-in-real-time-root){.analytics-stage:after{filter:hue-rotate(115deg)}}
