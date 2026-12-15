@@ -8,7 +8,7 @@ import markUrl from "../logo-mark.svg";
 export default function Logo({ variant = "dark", markSize = 30, fontSize = 25 }) {
   const ink = variant === "light" ? "#FFF7ED" : "#1A1718";
   return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+    <span className="cutline-logo" style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
       <img
         src={markUrl}
         alt=""
@@ -18,6 +18,7 @@ export default function Logo({ variant = "dark", markSize = 30, fontSize = 25 })
         style={{ display: "block", borderRadius: `${markSize * 0.25}px` }}
       />
       <span
+        className="cutline-logo-text"
         style={{
           fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
           fontWeight: 800,

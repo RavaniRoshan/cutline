@@ -158,7 +158,7 @@ pages); renderer mechanics differ, the visible system does not:
 | Header | Glass pill bar: logo lockup, Home/Directions/Gallery/Motion/Docs, ⌘K palette, theme toggle, GitHub pill |
 | Command palette | Same page list and ⌘K/Ctrl+K behaviour (`build.py` items = `CommandPalette.jsx` items) |
 | Dock | Fixed bottom glass pill, sound gated off by default; theme persisted under the same `cutline-theme` key on every page |
-| Scheme | Colour scheme is a property of the surface, not the page: light content pages, dark bands/footers, per-surface overrides |
+| Scheme | Colour scheme is a property of the surface, not the page: light content pages, dark bands/footers, per-surface overrides. The shared `cutline-theme` toggle flips content pages fully and the homepage shell (header, dock, dialog, palette); captured homepage sections keep their authored schemes |
 | Containers | Campaign sections 1080 px; content pages 1320 px (`--page`) — two named roles, not drift |
 | Shaders | One dot-field system: content-page canvases (`dot-shader.js`, `data-dot-shader`) are driven by the shared `CutlineAsciiMath` field (energy/phase/legibility mask); the homepage hero paints the same dot field natively on its dark band. DPR ≤ 1.5, off-screen paused, reduced-motion settled frame |
 | Motion engine | Content pages: GSAP ScrollTrigger (`motion-gsap.js`, config exported for tests). Homepage: CSS/rAF. Shared tokens only: `--ease: cubic-bezier(.16,1,.3,1)`, 180/720/1260 ms beats, transform/opacity only |

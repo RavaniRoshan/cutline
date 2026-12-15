@@ -92,9 +92,9 @@ export default function CommandPalette() {
                   boxSizing: "border-box",
                   padding: "12px 14px",
                   borderRadius: "12px",
-                  border: "1px solid #e9d8c3",
-                  background: "#fffaf5",
-                  color: "#1a1718",
+                  border: "1px solid var(--border)",
+                  background: "var(--popover)",
+                  color: "var(--popover-foreground)",
                   fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
                   fontSize: "15px",
                   outline: "2px solid #d55e1e",
@@ -123,19 +123,19 @@ export default function CommandPalette() {
                       fontFamily: "'Plus Jakarta Sans', Arial, sans-serif",
                       fontSize: "14px",
                       fontWeight: 600,
-                      color: "#1a1718",
-                      background: i === active ? "#fbe9d9" : "transparent",
+                      color: "var(--popover-foreground)",
+                      background: i === active ? "var(--accent)" : "transparent",
                     }}
                   >
                     <span>{label}</span>
-                    <span style={{ color: "#6b5d52", fontWeight: 400, fontSize: "12px" }}>{href}</span>
+                    <span style={{ color: "var(--muted-foreground)", fontWeight: 400, fontSize: "12px" }}>{href}</span>
                   </button>
                 ))}
                 {!filtered.length && (
                   <p style={{ padding: "12px", color: "#6b5d52", fontSize: "14px" }}>No page matches.</p>
                 )}
               </div>
-              <p style={{ margin: "10px 4px 2px", color: "#6b5d52", fontSize: "12px" }}>
+              <p style={{ margin: "10px 4px 2px", color: "var(--muted-foreground)", fontSize: "12px" }}>
                 Arrow keys move · Enter opens · ⌘K or Ctrl+K · Esc closes
               </p>
             </div>

@@ -68,7 +68,7 @@ body {
 }
 
 body {
-  background: #fafaf9;
+  background: var(--background);
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
 }
 
@@ -237,8 +237,8 @@ body {
   gap: 2px;
   padding: 6px;
   border-radius: 999px;
-  border: 1px solid #e9d8c3;
-  background: color-mix(in oklab, #fafafa 84%, transparent);
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 84%, transparent);
   backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: 0 12px 32px rgb(26 23 24 / 0.14);
 }
@@ -251,7 +251,7 @@ body {
   border-radius: 999px;
   border: 0;
   background: transparent;
-  color: #1a1718;
+  color: var(--foreground);
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
   font-size: 13px;
   font-weight: 600;
@@ -261,7 +261,7 @@ body {
 }
 .site-dock a:hover,
 .site-dock button:hover {
-  background: #fbe9d9;
+  background: var(--accent);
 }
 .site-dock a:active,
 .site-dock button:active {
@@ -312,4 +312,14 @@ body {
 .footer-root {
   padding-bottom: 88px;
   background: #000;
+}
+
+/* Homepage shell follows the shared `cutline-theme` toggle: header, dock,
+   dialog and palette flip with the tokens; captured sections keep their
+   authored colour schemes (DESIGN.md: scheme per surface). */
+html.dark .cutline-logo-text {
+  color: #f7efe6 !important;
+}
+html.dark body {
+  background: #171310;
 }

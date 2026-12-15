@@ -384,3 +384,9 @@ nav{max-width:1080px;margin:auto;height:64px;display:flex;align-items:center;gap
 @scope (.revenueos-for-subscription-root){.hero-actions a{border-radius:14px !important;color:#fff7ed !important}.hero-actions a[href^="docs/quickstart"]{color:#1a1718 !important;background:transparent !important}}
 
 @scope (.revenueos-for-subscription-root){@media (max-width:767px){.viewport-frost{display:none}}}
+
+html.dark .revenueos-for-subscription-root .site-header{background:rgb(23 19 16 / 0.88);border-bottom-color:#2e241b}
+html.dark .revenueos-for-subscription-root .site-header a,html.dark .revenueos-for-subscription-root .site-header button{color:#f7efe6}
+html.dark .revenueos-for-subscription-root .nav-items>button:hover,html.dark .revenueos-for-subscription-root .nav-items>a:hover{background:#2a211a;color:#f9ae7c}
+html.dark .revenueos-for-subscription-root .lang{border-color:#54402c;background:transparent}
+html.dark .revenueos-for-subscription-root .button.primary{background:#bc4a12;color:#fff7ed}
