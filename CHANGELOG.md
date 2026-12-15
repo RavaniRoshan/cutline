@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- MCP surface grew from ten to fourteen tools (`inspect_motion_live`, `extract_reference_dna`, `list_projects`, `review_and_repair` added); marketing and documentation counts aligned to the registered server surface.
+- Single marketing site: the React homepage replaced the Python-generated homepage, and the design system was consolidated in the repo-root `DESIGN.md`.
+
 ## 0.1.0 - 2026-12-11
 
 Initial development release.

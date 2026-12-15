@@ -34,7 +34,7 @@ Every artifact comes from the same decision, so the motion can't disagree with t
 
 4.
 It runs on your machine. No account, no paid gallery, no hidden model call.
-10 MCP tools + a full CLI.
+14 MCP tools + a full CLI.
 
 If you use Astro + shadcn, it exports the shadcn variable contract and the Tailwind v4 theme bridge. Keep your blocks; change the argument.
 

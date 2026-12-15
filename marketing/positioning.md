@@ -21,7 +21,7 @@ What the beachhead actually does today, including non-vendors:
 - A shadcn/Tailwind v4 token export for Astro + shadcn projects.
 - Authored motion contracts: trigger, tracks, curves, interruption, reduced-motion result and fallback.
 - Bounded local browser review with seeded defect detection and explicit unknowns.
-- Ten MCP tools preserving the four legacy calls, plus a full CLI.
+- Fourteen MCP tools preserving the four legacy calls, plus a full CLI.
 
 ## Value themes
 

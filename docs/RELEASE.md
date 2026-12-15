@@ -64,8 +64,8 @@ cd /tmp/cutline-fresh
 | Studio TypeScript (Vitest) | **6 passed** |
 | Studio type check | pass |
 | Schema drift | no drift |
-| Static site link check | 28 pages, all internal targets exist, no external asset |
-| Fresh wheel install and real stdio MCP client | pass (10 tools; compose, select, export, draft, search, check_motion) |
+| Static site link check | 31 pages, all internal targets exist, no external asset in Python pages (React home page loads captured remote media) |
+| Fresh wheel install and real stdio MCP client | pass (14 tools registered; compose, select, export, draft, search, check_motion exercised) |
 | Browser review of the generated page | 0 fails, 1 unknown (`VISUAL.DRIFT` without a baseline) |
 | Seeded review defects | 7 of 7 found; all paired repairs pass |
 | Accessibility scans (axe, studio and Backstop page) | no serious or critical violations; automated scans do not certify accessibility |

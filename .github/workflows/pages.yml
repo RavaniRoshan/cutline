@@ -2,13 +2,7 @@ name: Deploy product site to GitHub Pages
 
 on:
   push:
-    branches: [master]
-    paths:
-      - "site/**"
-      - "catalog/**"
-      - "src/cutline/**"
-      - "studio/**"
-      - ".github/workflows/pages.yml"
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -37,11 +31,25 @@ jobs:
           node-version: 24
           cache: pnpm
           cache-dependency-path: studio/pnpm-lock.yaml
-      - run: uv sync --all-extras --frozen
-      - run: pnpm --dir studio install --frozen-lockfile
-      - run: pnpm --dir studio build
-      - run: uv run python scripts/sync_packaged_assets.py
-      - run: uv run python site/build.py --check
+      - name: Install Python dependencies
+        run: uv sync --all-extras --frozen
+      - name: Build Studio assets
+        run: |
+          pnpm --dir studio install --frozen-lockfile
+          pnpm --dir studio build
+          uv run python scripts/sync_packaged_assets.py
+      - name: Build fresh static site
+        run: |
+          rm -rf site/dist
+          uv run python site/build.py --check
+      - name: Build React homepage into site/dist
+        run: |
+          npm --prefix site install
+          npm --prefix site run build
+          grep -q 'revenueos-for-subscription-root' site/dist/react-assets/*.js
+          grep -q 'footer-root' site/dist/react-assets/*.js
+          test -f site/dist/gallery.html
+          test -f site/dist/docs/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

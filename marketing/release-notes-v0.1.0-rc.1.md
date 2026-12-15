@@ -7,7 +7,7 @@ A development pre-release. It is installable and useful, but it is not a general
 - Two-study portable studio for the same brief, with linked or independent clocks, playback, scrubbing, still mode, copy edits and plan-hash-validated selection import/export.
 - Six direction families, five story purposes and 12 original studies, with a filterable reference catalogue.
 - Full-page compiler for four distinct examples, including a working local budget example, with DESIGN.md, MOTION.md, PAGE.md, tokens.css, tokens-shadcn.css, timeline.json, preview.html and studies.html from one resolved plan.
-- Ten MCP tools over stdio (the four legacy calls preserved) and a complete CLI.
+- Fourteen MCP tools over stdio (the four legacy calls preserved) and a complete CLI.
 - Bounded local browser review with seeded defect detection and explicit unknown states.
 - Astro + shadcn token export and guide.
 

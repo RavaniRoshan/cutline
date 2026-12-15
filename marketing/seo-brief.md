@@ -12,7 +12,7 @@ No keyword volume is known. These are intents, not measured demand.
 ## Existing pages that should rank
 - `/` - product home
 - `/docs/shadcn-astro.html` - Astro + shadcn integration
-- `/docs/mcp.html` - the ten tools
+- `/docs/mcp.html` - the fourteen tools
 - `/motion.html` - motion index
 - `/gallery.html` and 12 study pages - original examples
 - `/docs/release.html` - honest status

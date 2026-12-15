@@ -32,7 +32,7 @@ Coding agents can produce a page. They are bad at choosing a direction.
 
 Cutline is a local-first art direction assistant for coding agents. One product sentence becomes two materially different studies of the same story: identical product facts, copy and CTA; different composition, visual device and motion sequence. You choose one (or record the recommendation), and it compiles the choice into a page plan, portable HTML preview, DESIGN.md, MOTION.md, PAGE.md, tokens and timeline.
 
-It runs on your machine. No account, paid gallery or hidden model call. Ten MCP tools plus a full CLI. The offline catalogue is 12 original studies across 6 directions and 5 story purposes. The live-reference collection is explicitly open at zero reviewed sources, and human preference results do not exist yet; they are not claimed.
+It runs on your machine. No account, paid gallery or hidden model call. Fourteen MCP tools plus a full CLI. The offline catalogue is 12 original studies across 6 directions and 5 story purposes. The live-reference collection is explicitly open at zero reviewed sources, and human preference results do not exist yet; they are not claimed.
 
 Motion has a reason, a trigger, curves, an interruption rule, a reduced-motion result and a fallback. Timings are authored, never presented as measurements.
 

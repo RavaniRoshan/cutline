@@ -20,7 +20,7 @@ Everything here is draft copy for the owner to send from the owner's own account
 ## Facts to keep straight
 
 - Open source, Apache-2.0, local-first, no account or paid API required.
-- 12 original studies, 6 direction families, 5 story purposes, 10 MCP tools.
+- 12 original studies, 6 direction families, 5 story purposes, 14 MCP tools.
 - The public live-reference collection is **open**: 0/30 domains, 0/60 lessons, 0/8 live section roles, 0/12 live motion observations.
 - Human reference-quality review and the controlled A/B/C comparison are **not run**.
 - All timings are authored, never measurements of a reference site.

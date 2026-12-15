@@ -1,0 +1,58 @@
+
+
+@keyframes integrations-wall-scroll{to{transform:translateX(calc(var(--step)*-1))}}
+@scope (.integrations-root){
+:scope{isolation:isolate}
+*{box-sizing:border-box}
+:scope{-webkit-font-smoothing:antialiased;margin:0;background:#070706;color:white;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:16px;line-height:24px}
+main{padding:150px 0;overflow-x:clip;min-height:668px}
+.container{width:calc(100% - 64px);max-width:1080px;margin:auto}
+.heading-block{min-height:174px}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:55px}
+.title{flex-shrink:0;align-self:flex-start}
+.eyebrow{font-size:16px;line-height:16px;font-weight:500;letter-spacing:-.32px;margin:0 0 20px;background:linear-gradient(100deg,#f59d6a,#f48450);background-clip:text;color:transparent}
+h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:40px;line-height:45px;letter-spacing:-.8px;font-weight:600;margin:0}
+.subtitle{width:390px;max-width:390px;font-weight:500;letter-spacing:-.32px;margin-bottom:2px}
+.subtitle p{margin:0;color:#a2a29a}
+.subtitle a{display:block;width:fit-content;margin-top:28px;color:white;text-decoration:none;transition:color .15s}
+.subtitle a:hover{color:#f58e5d}
+.subtitle a span{white-space:nowrap}
+.subtitle svg{fill:none;stroke:currentColor;stroke-width:1.6;margin-left:6px;position:relative;top:1px;overflow:visible}
+.arrow-line{opacity:0;transition:opacity .1s ease-out 30ms}
+.arrow-tip{transition:transform .2s cubic-bezier(.215,.61,.355,1)}
+a:hover .arrow-line{opacity:1}
+a:hover .arrow-tip{transform:translateX(3px)}
+.wall{position:relative;display:flex;overflow-x:clip;margin-top:48px;--tile:146px;--gap:32px;--step:calc((var(--tile) + var(--gap))*11)}
+.wall-lane{display:flex;width:max-content;flex-shrink:0;list-style:none;margin:0 0 0 calc(50% - (var(--tile)*5.5 + var(--gap)*5));padding:0;animation:integrations-wall-scroll 54s linear infinite}
+.wall-lane:hover,.wall-lane:focus-within{animation-play-state:paused}
+.wall-tile{position:relative;flex-shrink:0;width:var(--tile);height:var(--tile);margin-right:var(--gap)}
+.tile-lift{position:absolute;inset:0;display:grid;place-items:center;border-radius:22.6%;transition:transform .3s cubic-bezier(.36,.66,.6,1)}
+.tile-lift img{position:relative;height:auto;max-width:none;pointer-events:none}
+.tile-ink{position:absolute;inset:0;border-radius:22.6%;border:1px solid transparent;background:linear-gradient(#070706,#070706) padding-box,linear-gradient(to bottom,#202020,#9b9b9b) border-box;box-shadow:inset 0 .341px 3.748px 0 black,inset 0 -2.215px 3.748px 0 #64645d,inset 0 -4.77px 8.007px 0 #383838,inset 0 -.852px 1.533px 0 black,inset 0 -9.029px 14.821px 0 black;opacity:.79;transition:opacity .3s ease-out}
+.tile-halo{position:absolute;inset:-30%;background:radial-gradient(closest-side circle at 50% 57%,var(--tile-glow) 22%,transparent 100%);opacity:0;transition:opacity .4s ease-out}
+.tile-core{position:absolute;inset:0;border-radius:22.6%;background:linear-gradient(to top,#ffffff29,transparent 55%),radial-gradient(circle closest-side,var(--tile-glow),transparent);opacity:0;transition:opacity .5s ease-out}
+.tile-pill{position:absolute;top:100%;left:50%;margin-top:16px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff26;background:#191915;color:#fffc;font-size:14px;font-weight:500;line-height:18.2px;white-space:nowrap;opacity:0;transform:translate(-50%,-8px);transition:opacity .3s ease-out,transform .3s cubic-bezier(.36,.66,.6,1)}
+.wall-tile:hover .tile-lift{transform:translateY(-8px)}
+.wall-tile:hover .tile-halo{opacity:.55}
+.wall-tile:hover .tile-core{opacity:.35}
+.wall-tile:hover .tile-ink{opacity:1}
+.wall-tile:hover .tile-pill{opacity:1;transform:translate(-50%,0)}
+.logo-halo{filter:drop-shadow(0 0 5px var(--tile-glow))}
+.fade{position:absolute;top:-30%;bottom:-45%;width:22.5%;pointer-events:none}
+.fade.left{left:0;background:linear-gradient(to right,#070706,transparent)}
+.fade.right{right:0;background:linear-gradient(to left,#070706,transparent)}
+@media(max-width:1100px){.wall{--tile:104px;--gap:20px}
+h2{font-size:36px;line-height:41px}
+.subtitle{width:32%}
+.intro{gap:32px}}
+@media(max-width:760px){main{padding:64px 0;min-height:550px}
+.container{width:calc(100% - 40px)}
+.intro{flex-direction:column;align-items:flex-start;gap:32px}
+.subtitle{width:100%;max-width:560px}
+.heading-block{min-height:0}
+h2{font-size:32px;line-height:36px}
+.wall{--tile:88px;--gap:16px;margin-top:48px}
+.eyebrow{margin-bottom:20px}}
+}
+
+@scope (.integrations-root){.wall-tile img{width:80% !important}}

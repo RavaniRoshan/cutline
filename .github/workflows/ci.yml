@@ -80,9 +80,18 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: uv sync --all-extras --frozen
       - run: uv run cutline catalog validate --strict || true
       - run: uv run python site/build.py --check
+      - name: Build React homepage
+        run: |
+          npm --prefix site install
+          npm --prefix site run build
+          grep -q 'revenueos-for-subscription-root' site/dist/react-assets/*.js
+          test -f site/dist/gallery.html
 
   # Optional live-provider smoke test. It is manual, budgeted and never runs for
   # untrusted pull requests. Provider unavailability is reported separately from

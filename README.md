@@ -79,7 +79,7 @@ Client-neutral configuration:
 }
 ```
 
-The MCP surface is ten tools: `find_directions`, `search_references`, `inspect_reference`, `compose_studies`, `preview_direction`, `select_direction`, `draft_brief`, `export_bundle`, `review_build` and `check_motion`. Every image result has a text alternative. The companion workflow is [skills/cutline/SKILL.md](skills/cutline/SKILL.md); it also works through the CLI when the client has no MCP support.
+The MCP surface is fourteen tools: `find_directions`, `search_references`, `inspect_reference`, `compose_studies`, `preview_direction`, `select_direction`, `draft_brief`, `export_bundle`, `review_build`, `check_motion`, `inspect_motion_live`, `extract_reference_dna`, `list_projects` and `review_and_repair`. Every image result has a text alternative. The companion workflow is [skills/cutline/SKILL.md](skills/cutline/SKILL.md); it also works through the CLI when the client has no MCP support.
 
 ## What is inside
 
@@ -119,6 +119,9 @@ uv run pytest
 pnpm --dir studio test
 uv run python scripts/generate_schemas.py --check
 uv run python site/build.py --check
+npm --prefix site install
+npm --prefix site run build
+npm run dev
 ```
 
 Synthetic benchmark records stay inside their process and never enter the public catalogue. All timing values in the studies are authored, never measurements of a reference site.

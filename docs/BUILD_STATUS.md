@@ -33,10 +33,10 @@ Checkpoint for resuming after a context compaction or a new session. Last update
 
 ## Verified final results
 
-- `pytest -q`: **197 passed, 1 skipped** (30 browser-marked tests). The skipped test is the optional live One Page Love smoke test, which runs only with `CUTLINE_ONEPAGELOVE_ENABLED=1` and network access.
+- `pytest -q -m "not browser and not network"` (2026-12-15 local run): **203 passed, 1 skipped, 37 deselected**. The 2026-12-11 release-candidate record was 197 passed including browser tests. The skipped test is the optional live One Page Love smoke test, which runs only with `CUTLINE_ONEPAGELOVE_ENABLED=1` and network access.
 - `pnpm --dir studio test`: **6 passed**. `pnpm --dir studio run typecheck`: pass.
 - `python scripts/generate_schemas.py --check`: no drift.
-- `python site/build.py --check`: 28 pages, all internal targets exist, no external asset referenced.
+- `python site/build.py --check`: 31 pages, all internal targets exist, no external asset referenced. The home page is then overwritten by the Vite React build (`npm --prefix site run build`, `emptyOutDir: false`); the Python pages are untouched.
 - `cutline catalog validate`: all counts from records; public gate reported open.
 - Performance (`docs/performance.md`, this machine: AMD Ryzen 7 4800H, WSL2 Linux, Python 3.12.3):
   - Local search p95: **65.5 ms** over 100 warm queries on 10,000 synthetic records (target < 200 ms). p50 47.47 ms, max 70.49 ms.
@@ -45,7 +45,7 @@ Checkpoint for resuming after a context compaction or a new session. Last update
   - Page runtime gzip: **2,962 bytes** (target ≤ 40 KiB).
   - Synthetic records stay inside the benchmark process and are excluded from public counts.
 - Browser review of the generated Backstop page: 0 fails; 1 honest unknown (`VISUAL.DRIFT`, no approved baseline).
-- Real stdio client against the installed wheel: 10 tools; directions, search, check_motion, compose, select, export and draft all succeeded; image preview failed closed with `MISSING_BROWSER` when Playwright was absent.
+- Real stdio client against the installed wheel: 14 tools registered; directions, search, check_motion, compose, select, export and draft all succeeded; image preview failed closed with `MISSING_BROWSER` when Playwright was absent.
 
 ## Known limits / external dependencies
 

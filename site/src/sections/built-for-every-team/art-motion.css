@@ -1,0 +1,22 @@
+@scope (.built-for-every-team-root){
+:scope{isolation:isolate}
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-dev-p1{ --ra-d: 0s; transform: translateY(-30px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-dev-p2{ --ra-d: 70ms; transform: translateY(-15px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-dev-p3{ --ra-d: .14s; transform: translateY(-4px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-pr-s1{ transform: translate(-14px, -7px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-pr-s2{ transform: translate(-5px, -2.5px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-pr-s3{ --ra-d: 60ms; transform: translate(5px, -20px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-pr-s4{ transform: translate(14px, 7px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) :is(.ra-mk-l1, .ra-mk-l2, .ra-mk-l3, .ra-mk-l4, .ra-mk-l5){ transform: translateY(10px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-l1{ --ra-d: 0s; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-l2{ --ra-d: 70ms; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-l3{ --ra-d: .14s; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-l4{ --ra-d: .21s; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-l5{ --ra-d: .28s; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-mk-links{ opacity: 0.35; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) :is(.ra-ow-chip, .ra-ow-line){ transition-duration: 0.42s; transition-timing-function: cubic-bezier(0.5, 0, 0.85, 0.4); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-ow-chip{ transform: translateY(45px); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-ow-line{ opacity: 0; transform: scaleY(0); }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-ow-slot{ --ra-d: .26s; opacity: 0; transition-duration: 0.16s; }
+:scope:not([data-lite]) .role-card:is(:hover, :focus-visible) .ra-ow-tile{ animation: ra-ow-ripple .56s cubic-bezier(.65,0,.35,1)calc(.4s + var(--d,0)*70ms)1 backwards; }
+}

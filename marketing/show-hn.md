@@ -17,7 +17,7 @@ A few deliberate choices:
 - Local-first. The catalogue, ranking, compilation and review run on your machine. No model call is hidden in the core and no repository content is sent for ranking.
 - Original evidence. The offline collection is 12 original studies across 6 direction families and 5 story purposes. The public live-reference collection is explicitly open at 0 reviewed sources; I did not invent any.
 - Motion has a contract. Each scene names its reason, trigger, tracks, curves, interruption, reduced-motion result and fallback. All timings are authored, not measured from a reference site.
-- It works with text-only clients. Ten MCP tools preserve the four calls from the earlier prototype, and the CLI can do everything without MCP.
+- It works with text-only clients. Fourteen MCP tools preserve the four calls from the earlier prototype, and the CLI can do everything without MCP.
 - shadcn/Astro users can export a Tailwind v4-compatible shadcn token file.
 
 Try the studies in a browser: https://ravaniroshan.github.io/cutline/demo/studies.html

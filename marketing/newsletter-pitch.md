@@ -10,7 +10,7 @@ Hi [name],
 
 I am writing about Cutline, an open-source, local-first art direction assistant for coding agents (Apache-2.0).
 
-One product sentence becomes two materially different design directions with identical copy and CTA, then a recorded choice and a compiled page plan: preview HTML, DESIGN.md, MOTION.md, PAGE.md, tokens and a motion timeline. It has ten MCP tools and a CLI, and for Astro + shadcn projects it exports the shadcn variable contract with the Tailwind v4 theme bridge.
+One product sentence becomes two materially different design directions with identical copy and CTA, then a recorded choice and a compiled page plan: preview HTML, DESIGN.md, MOTION.md, PAGE.md, tokens and a motion timeline. It has fourteen MCP tools and a CLI, and for Astro + shadcn projects it exports the shadcn variable contract with the Tailwind v4 theme bridge.
 
 It is honest about scope: 12 original studies across 6 directions, zero reviewed live references so far, and no human preference study yet. Every timing is authored, never presented as a measurement of a reference site.
 

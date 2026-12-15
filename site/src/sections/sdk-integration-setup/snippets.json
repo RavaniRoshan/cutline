@@ -1,0 +1,6 @@
+{
+  "Claude Code": "claude mcp add --transport stdio cutline -- cutline serve --stdio",
+  "Codex": "codex mcp add cutline -- cutline serve --stdio",
+  "MCP JSON": "{\n  \"mcpServers\": {\n    \"cutline\": {\n      \"command\": \"cutline\",\n      \"args\": [\"serve\", \"--stdio\"]\n    }\n  }\n}",
+  "CLI": "uv run cutline demo --fixture backstop --offline\nuv run cutline doctor"
+}

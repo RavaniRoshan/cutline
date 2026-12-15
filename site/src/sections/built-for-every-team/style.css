@@ -1,0 +1,88 @@
+
+
+@keyframes built-for-every-team-ra-ow-ripple{0%,100%{transform:translate(0)}45%{transform:translateY(-5px)}}
+@scope (.built-for-every-team-root){
+:scope{isolation:isolate}
+*{box-sizing:border-box}
+:scope{-webkit-font-smoothing:antialiased;margin:0;background:#fafaf9;color:#080807;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+p,h1{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+main{overflow:clip}
+.roles-section{padding:120px 0 100px;width:100%;min-height:1754px}
+.container{width:calc(100% - 48px);max-width:1080px;margin:auto}
+.pin-space{height:1534px}
+.sticky{position:sticky;top:191px}
+.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:55px}
+.heading-copy{flex-shrink:0}
+.eyebrow{font-size:16px;line-height:16px;letter-spacing:-.32px;font-weight:500;width:fit-content;background:linear-gradient(110deg,#a5420b,#f7a880,#d55411);background-clip:text;color:transparent;margin-bottom:20px}
+h1{font:600 40px/45px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.8px}
+.intro{max-width:390px;font-size:16px;line-height:24px;letter-spacing:-.32px;font-weight:500;color:#63635c}
+.controls{display:flex;gap:7px;margin-top:15px}
+.controls button{width:30px;height:30px;padding:7px;border:1px solid #e5e5df;border-radius:7px;background:#fff;color:#080807;box-shadow:0 1px 2px #3636300d;display:grid;place-items:center;cursor:pointer;transition:color .2s,border-color .2s,opacity .2s}
+.controls button svg{width:14px;height:14px}
+.controls button:hover{color:#f48b57;border-color:#f48b57}
+.controls button:disabled{opacity:.4;cursor:default;color:#080807;border-color:#e5e5df}
+.rail{display:flex;gap:12px;overflow-x:hidden;margin:8px calc((1080px - 100vw)/2) -32px;padding:32px max(24px,calc((100vw - 1080px)/2));scrollbar-width:none;touch-action:pan-y;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail[data-dragging]{cursor:grabbing;user-select:none}
+.rail[data-dragging] a{cursor:grabbing}
+.role-card{position:relative;flex:0 0 350px;width:350px;min-height:384px;border-radius:20px;outline:none}
+.card-lift{position:relative;display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:384px;padding:244px 21px 22px;border:1px solid transparent;border-radius:20px;box-shadow:0 4px 8px -2px #3636301a,0 2px 4px -2px #3636300d}
+.card-background{position:absolute;inset:-1px;border:1px solid #e5e5df;border-radius:20px;background:#fff;transition:inset .8s cubic-bezier(.165,.84,.44,1),box-shadow .8s,border-color .4s;pointer-events:none}
+.card-background:before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(circle at var(--glow-x,-1000px) var(--glow-y,0px),#f8c491,#f48b57 32%,#f58e5d00 66%),linear-gradient(to bottom right,#fff,#facab1);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;opacity:0;transition:opacity .4s}
+.role-card:is(:hover,:focus-visible){z-index:2}
+.role-card:is(:hover,:focus-visible) .card-background{inset:-7px -4.5px;border-color:#fce3d6;box-shadow:0 12px 16px -4px #36363014,0 4px 6px -2px #36363008}
+.role-card:is(:hover,:focus-visible) .card-background:before{opacity:1}
+.role-card:focus-visible:after{content:'';position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 2px #bd6232;pointer-events:none}
+.art{position:absolute;top:14px;left:calc(50% - 175px);pointer-events:none}
+.card-1 .art{top:10px;left:calc(50% - 188.32px)}
+.card-2 .art{top:18px;left:calc(50% - 176.54px)}
+.card-3 .art{top:10px;left:calc(50% - 175px)}
+.art svg{display:block}
+.link-arrow{position:absolute;right:9px;top:10px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #fef2ec;background:#fffbf8;color:#f6a376;border-radius:7px;box-shadow:0 1px 2px #3636300d;transition:color .3s,background .3s,border-color .3s}
+.link-arrow svg{width:14px;height:14px;transition:width .3s,height .3s}
+.role-card:is(:hover,:focus-visible) .link-arrow{background:#f48b57;border-color:#f48b57;color:white}
+.role-card:is(:hover,:focus-visible) .link-arrow svg{width:17px;height:17px}
+.role-title{position:relative;font:600 20px/27.5px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.4px}
+.role-description{position:relative;margin-top:8px;max-width:229px;font:500 14px/21px 'Plus Jakarta Sans',sans-serif;letter-spacing:-.28px;color:#777770;transition:color .3s}
+.card-3 .role-description{max-width:254px}
+.role-card:is(:hover,:focus-visible) .role-description{color:#4b4b45}
+.role-art g[class^="ra-"]{transition:transform .56s cubic-bezier(.22,1,.36,1) var(--ra-d,0s),opacity .56s cubic-bezier(.22,1,.36,1) var(--ra-d,0s)}
+.ra-dev-p2{--ra-d:50ms}
+.ra-dev-p1{--ra-d:.1s}
+.ra-mk-l2{--ra-d:40ms}
+.ra-mk-l3{--ra-d:80ms}
+.ra-mk-l4{--ra-d:.12s}
+.ra-mk-l5{--ra-d:.16s}
+.ra-ow-line{transform-box:fill-box;transform-origin:50% 100%}
+@media(max-width:1127px){.rail{margin-left:-24px;margin-right:-24px}
+.intro{max-width:36%}
+h1{font-size:36px;line-height:1.125}
+.section-heading{gap:32px}}
+@media(max-width:1023px){.roles-section{min-height:0;padding:80px 0}
+.pin-space{height:auto}
+.sticky{position:relative!important;top:0!important}
+.section-heading{align-items:flex-start;flex-direction:column}
+.intro{max-width:560px}
+.rail{overflow-x:auto;margin-top:8px;scroll-snap-type:x mandatory}
+.role-card{scroll-snap-align:start;flex-basis:min(350px,85vw)}}
+@media(max-width:639px){.roles-section{padding:64px 0}
+.container{width:calc(100% - 32px)}
+h1{font-size:32px;line-height:36px}
+h1 br{display:none}
+.controls{display:none}
+.rail{flex-direction:column;overflow:visible;margin:32px 0 0;padding:0}
+.role-card{width:100%;flex-basis:auto}
+.intro{max-width:none}
+.heading-copy{flex-shrink:1}
+.section-heading{gap:24px}
+.role-description{max-width:254px}}
+@media(prefers-reduced-motion:reduce){*,*:before{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(max-width:639px){.roles-section{padding:64px 0 53.3333px}
+.container{width:calc(100% - 48px)}
+.section-heading{gap:32px}
+.rail{margin-top:24px}
+.role-description{max-width:229px}
+.card-3 .role-description{max-width:254px}}
+}

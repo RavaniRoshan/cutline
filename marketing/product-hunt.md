@@ -24,7 +24,7 @@ I built Cutline because coding agents are excellent at writing CSS and terrible 
 
 Give an agent a product sentence and you get the average of every landing page it has seen. Cutline makes the missing decision explicit. It composes two studies of the same story with identical copy and CTA, but different composition, visual device and motion. You pick one, and the choice compiles into a complete page plan: preview HTML, DESIGN.md, MOTION.md, PAGE.md, tokens and timeline.
 
-It is local-first and Apache-2.0. No account, no paid gallery, no hidden model call. Ten MCP tools plus a CLI. The app you install is the app in the repo.
+It is local-first and Apache-2.0. No account, no paid gallery, no hidden model call. Fourteen MCP tools plus a CLI. The app you install is the app in the repo.
 
 What is real today: 12 original studies, 6 direction families, 5 story purposes. What is open: the public live-reference collection has zero reviewed sources, and human preference results do not exist yet. I am not going to dress those up.
 

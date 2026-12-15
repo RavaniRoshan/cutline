@@ -26,14 +26,17 @@
 
   /* Copy ---------------------------------------------------------------- */
   document.querySelectorAll("[data-copy-target]").forEach((button) => {
+    let timer = 0;
+    const original = button.textContent || "Copy";
     button.addEventListener("click", async () => {
       const target = document.getElementById(button.dataset.copyTarget || "");
       if (!target) return;
-      const text = target.textContent || "";
-      const original = button.textContent;
+      const text = (target.textContent || "").trim();
+      clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(text);
         button.textContent = "Copied";
+        button.dataset.copied = "true";
       } catch {
         const range = document.createRange();
         range.selectNodeContents(target);
@@ -41,14 +44,18 @@
         selection?.removeAllRanges();
         selection?.addRange(range);
         button.textContent = "Selected";
+        button.dataset.copied = "true";
       }
-      setTimeout(() => { button.textContent = original; }, 1800);
+      timer = window.setTimeout(() => {
+        button.textContent = original;
+        delete button.dataset.copied;
+      }, 1800);
     });
   });
 
-  /* Scroll cutline ------------------------------------------------------ */
+  /* Scroll cutline (fallback when GSAP is unavailable) ------------------ */
   const bar = document.getElementById("scroll-progress-bar");
-  if (bar) {
+  if (bar && !window.gsap) {
     let queued = 0;
     const update = () => {
       queued = 0;
@@ -125,25 +132,221 @@
   document.addEventListener("click", (event) => {
     if (command?.open && !command.contains(event.target)) command.open = false;
   });
-})();
 
-/* Hero mini studio: a two-direction switch with a no-JS fallback. */
-(() => {
-  const studio = document.querySelector("[data-mini-studio]");
-  if (!studio) return;
-  const buttons = Array.from(studio.querySelectorAll("[data-mini-toggle]"));
-  const cards = Array.from(studio.querySelectorAll("[data-mini-card]"));
-  const live = document.getElementById("mini-live");
-  const names = { a: "A, boundary trace", b: "B, instrument scale" };
-  const apply = (key, announce) => {
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.miniToggle === key));
-    for (const card of cards) card.dataset.active = String(card.dataset.miniCard === key);
-    if (announce && live) live.textContent = `Showing ${names[key] || key}.`;
+  /* Accessible tablists (install box + proof stage) --------------------- */
+  const initTabs = (container) => {
+    const tablist = container.querySelector('[role="tablist"]');
+    if (!tablist) return;
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    const panels = tabs
+      .map((tab) => document.getElementById(tab.getAttribute("aria-controls") || ""))
+      .filter(Boolean);
+
+    const activate = (nextTab, focusTab, animate) => {
+      const targetId = nextTab.getAttribute("aria-controls");
+      for (const tab of tabs) {
+        const selected = tab === nextTab;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      }
+      for (const panel of panels) {
+        const show = panel.id === targetId;
+        panel.hidden = !show;
+        if (show && animate) window.CutlineMotion?.animatePanel(panel);
+      }
+      if (focusTab) nextTab.focus();
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, false, true));
+      tab.addEventListener("keydown", (event) => {
+        let nextIndex = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          nextIndex = (index + 1) % tabs.length;
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          nextIndex = (index - 1 + tabs.length) % tabs.length;
+        } else if (event.key === "Home") {
+          nextIndex = 0;
+        } else if (event.key === "End") {
+          nextIndex = tabs.length - 1;
+        }
+        if (nextIndex !== null) {
+          event.preventDefault();
+          activate(tabs[nextIndex], true, true);
+        }
+      });
+    });
+
+    container.dataset.enhanced = "true";
+    const initial = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
+    activate(initial, false, false);
   };
-  for (const button of buttons) {
-    button.disabled = false;
-    button.addEventListener("click", () => apply(button.dataset.miniToggle, true));
+
+  document.querySelectorAll("[data-install-tabs], [data-proof-tabs], [data-setup-mode-tabs]").forEach(initTabs);
+
+  /* Proof stage: Studies A / B direction switch ------------------------- */
+  const switcher = document.querySelector("[data-study-switcher]");
+  if (switcher) {
+    const buttons = Array.from(switcher.querySelectorAll("[data-study-toggle]"));
+    const cards = Array.from(switcher.querySelectorAll("[data-study-card]"));
+    const live = document.getElementById("study-switch-live");
+    const names = {
+      a: "Direction A, Signal / boundary trace",
+      b: "Direction B, Plate / instrument scale",
+    };
+    const apply = (key, announce) => {
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.studyToggle === key));
+      }
+      for (const card of cards) {
+        const active = card.dataset.studyCard === key;
+        card.hidden = !active;
+        card.dataset.active = String(active);
+        if (active && announce) window.CutlineMotion?.animatePanel(card);
+      }
+      if (announce && live) {
+        live.textContent = `Showing ${names[key] || key}.`;
+      }
+    };
+
+    buttons.forEach((button, index) => {
+      button.disabled = false;
+      button.addEventListener("click", () => apply(button.dataset.studyToggle, true));
+      button.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const next = buttons[(index + 1) % buttons.length];
+          apply(next.dataset.studyToggle, true);
+          next.focus();
+        }
+      });
+    });
+
+    switcher.dataset.enhanced = "true";
+    apply("a", false);
   }
-  studio.dataset.enhanced = "true";
-  apply("a", false);
+
+  /* Role workflow horizontal rail controls ------------------------------ */
+  document.querySelectorAll("[data-role-rail]").forEach((section) => {
+    const track = section.querySelector("[data-rail-track]");
+    const prevBtn = section.querySelector("[data-rail-prev]");
+    const nextBtn = section.querySelector("[data-rail-next]");
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const stepPx = () => Math.max(280, Math.round(track.clientWidth * 0.72));
+    const syncButtons = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = track.scrollLeft >= maxScroll;
+    };
+
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -stepPx(), behavior: "smooth" });
+    });
+    nextBtn.addEventListener("click", () => {
+      track.scrollBy({ left: stepPx(), behavior: "smooth" });
+    });
+    track.addEventListener("scroll", syncButtons, { passive: true });
+    window.addEventListener("resize", syncButtons, { passive: true });
+    syncButtons();
+  });
+
+  /* Workbench UI Library Taste Matcher ---------------------------------- */
+  const tasteBox = document.querySelector("[data-taste-matcher]");
+  if (tasteBox) {
+    const btns = Array.from(tasteBox.querySelectorAll("[data-taste-btn]"));
+    const cards = Array.from(tasteBox.querySelectorAll("[data-taste-panel]"));
+    const activateTaste = (key) => {
+      btns.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.tasteBtn === key)));
+      cards.forEach((panel) => {
+        const show = panel.dataset.tastePanel === key;
+        panel.hidden = !show;
+        if (show) window.CutlineMotion?.animatePanel(panel);
+      });
+    };
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => activateTaste(btn.dataset.tasteBtn));
+    });
+    activateTaste(btns[0]?.dataset.tasteBtn || "tactile");
+  }
+
+  /* Docs hub instant search --------------------------------------------- */
+  const hubSearch = document.querySelector("[data-docs-hub-search]");
+  if (hubSearch) {
+    const groups = Array.from(document.querySelectorAll("[data-doc-group]"));
+    const cards = Array.from(document.querySelectorAll("[data-doc-card]"));
+    const status = document.getElementById("docs-hub-status");
+    const runHubFilter = () => {
+      const q = (hubSearch.value || "").trim().toLowerCase();
+      let shown = 0;
+      for (const card of cards) {
+        const hay = card.dataset.docSearch || "";
+        const match = !q || hay.includes(q);
+        card.hidden = !match;
+        if (match) shown += 1;
+      }
+      for (const group of groups) {
+        const anyVisible = Array.from(group.querySelectorAll("[data-doc-card]")).some((c) => !c.hidden);
+        group.hidden = !anyVisible;
+      }
+      if (status) {
+        status.textContent = q
+          ? shown === 0
+            ? `No guides match "${hubSearch.value.trim()}". Try ⌘K to search all pages.`
+            : `Showing ${shown} of ${cards.length} guides`
+          : "";
+      }
+    };
+    hubSearch.addEventListener("input", runHubFilter);
+  }
+
+  /* Docs sidebar live filter -------------------------------------------- */
+  const sidebarFilter = document.querySelector("[data-docs-sidebar-filter]");
+  if (sidebarFilter) {
+    const sidebar = sidebarFilter.closest(".docs-sidebar");
+    const groups = Array.from(sidebar?.querySelectorAll("[data-sidebar-group]") ?? []);
+    const items = Array.from(sidebar?.querySelectorAll("[data-sidebar-item]") ?? []);
+    sidebarFilter.addEventListener("input", () => {
+      const q = (sidebarFilter.value || "").trim().toLowerCase();
+      for (const item of items) {
+        const label = item.dataset.sidebarLabel || "";
+        item.hidden = Boolean(q && !label.includes(q));
+      }
+      for (const group of groups) {
+        const anyVisible = Array.from(group.querySelectorAll("[data-sidebar-item]")).some((el) => !el.hidden);
+        group.hidden = !anyVisible;
+      }
+    });
+  }
+
+  /* Docs right-rail TOC scroll-spy -------------------------------------- */
+  const tocSpy = document.querySelector("[data-toc-spy]");
+  if (tocSpy) {
+    const links = Array.from(tocSpy.querySelectorAll("[data-toc-link]"));
+    const headings = links
+      .map((link) => document.getElementById(link.dataset.tocLink || ""))
+      .filter(Boolean);
+    if (headings.length && "IntersectionObserver" in window) {
+      const setActive = (id) => {
+        for (const link of links) {
+          const active = link.dataset.tocLink === id;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        }
+      };
+      setActive(headings[0].id);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visibleEntry = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (visibleEntry) setActive(visibleEntry.target.id);
+        },
+        { rootMargin: "-96px 0px -68% 0px", threshold: 0 }
+      );
+      headings.forEach((heading) => observer.observe(heading));
+    }
+  }
 })();
